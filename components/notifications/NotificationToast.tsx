@@ -48,7 +48,16 @@ export function NotificationToast() {
   const cta = activeToast.metadata?.cta || (isHi ? "विवरण देखें" : "View Details");
 
   const handleAction = () => {
-    markAsRead(activeToast.id);
+    if (!activeToast.is_read) {
+      void markAsRead(activeToast.id);
+    }
+    dismissToast();
+  };
+
+  const handleDismiss = () => {
+    if (!activeToast.is_read) {
+      void markAsRead(activeToast.id);
+    }
     dismissToast();
   };
 
@@ -92,7 +101,7 @@ export function NotificationToast() {
           {/* Dismiss Button */}
           <button
             type="button"
-            onClick={dismissToast}
+            onClick={handleDismiss}
             className="text-ink/40 hover:text-ink p-1 rounded-lg hover:bg-cream transition-colors shrink-0"
             aria-label={isHi ? "अलर्ट बंद करें" : "Dismiss alert"}
           >

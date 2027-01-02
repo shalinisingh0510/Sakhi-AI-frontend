@@ -1,37 +1,21 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useCallback } from "react";
 import { CalendarDays, Clock, Bell } from "lucide-react";
-import { calculatorsApi, type PeriodResult } from "@/lib/calculators-api";
+import { calculatorsApi, localToday } from "@/lib/calculators-api";
+import { useCalculation } from "./useCalculation";
 import { CalculatorLayout } from "./CalculatorLayout";
 import { FloStepper, FloCycleCalendar } from "./FloCalculatorWidgets";
 
 export function PeriodCalculator() {
-  const todayStr = new Date().toISOString().split("T")[0];
+  const todayStr = localToday();
   const [lastPeriodDate, setLastPeriodDate] = useState(todayStr);
   const [periodDuration, setPeriodDuration] = useState(5);
   const [cycleLength, setCycleLength] = useState(28);
   const [forecastMonths, setForecastMonths] = useState(3);
-  const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<PeriodResult | null>(null);
-
-  const handleCalculate = async (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    setLoading(true);
-    try {
-      const data = await calculatorsApi.calculatePeriod(lastPeriodDate, periodDuration, cycleLength, forecastMonths);
-      setResult(data);
-    } catch (err) {
-      console.error("Period calculation failed", err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    handleCalculate();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [forecastMonths, cycleLength, periodDuration, lastPeriodDate]);
+  const { loading, result, formRef, handleCalculate } = useCalculation(
+    useCallback(() => calculatorsApi.calculatePeriod(lastPeriodDate, periodDuration, cycleLength, forecastMonths), [forecastMonths, cycleLength, periodDuration, lastPeriodDate]),
+  );
 
   const formatDateDisplay = (dateStr: string) => {
     const d = new Date(dateStr + "T00:00:00");
@@ -85,7 +69,7 @@ export function PeriodCalculator() {
             <p className="text-xs text-ink/65 mt-0.5">Customize your cycle length and flow duration using the steppers.</p>
           </div>
 
-          <form onSubmit={handleCalculate} className="space-y-5">
+          <form ref={formRef} onSubmit={handleCalculate} className="space-y-5">
             <div>
               <label htmlFor="periodStart" className="block text-xs font-semibold uppercase tracking-wider text-ink/75 mb-1.5">
                 When Did Your Last Period Start?

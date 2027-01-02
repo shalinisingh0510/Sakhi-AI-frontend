@@ -1,36 +1,20 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useCallback } from "react";
 import { CheckCircle2, Clock, Info } from "lucide-react";
-import { calculatorsApi, type PregnancyTestResult } from "@/lib/calculators-api";
+import { calculatorsApi, localToday } from "@/lib/calculators-api";
+import { useCalculation } from "./useCalculation";
 import { CalculatorLayout } from "./CalculatorLayout";
 import { FloStepper } from "./FloCalculatorWidgets";
 
 export function PregnancyTestCalculator() {
-  const todayStr = new Date().toISOString().split("T")[0];
+  const todayStr = localToday();
   const [method, setMethod] = useState<"last_period" | "ovulation">("last_period");
   const [inputDate, setInputDate] = useState(todayStr);
   const [cycleLength, setCycleLength] = useState(28);
-  const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<PregnancyTestResult | null>(null);
-
-  const handleCalculate = async (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    setLoading(true);
-    try {
-      const data = await calculatorsApi.calculatePregnancyTest(method, inputDate, cycleLength);
-      setResult(data);
-    } catch (err) {
-      console.error("Pregnancy test calculation failed", err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    handleCalculate();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [method, inputDate, cycleLength]);
+  const { loading, result, formRef, handleCalculate } = useCalculation(
+    useCallback(() => calculatorsApi.calculatePregnancyTest(method, inputDate, cycleLength), [method, inputDate, cycleLength]),
+  );
 
   const formatDateDisplay = (dateStr: string) => {
     const d = new Date(dateStr + "T00:00:00");
@@ -105,7 +89,7 @@ export function PregnancyTestCalculator() {
             </div>
           </div>
 
-          <form onSubmit={handleCalculate} className="space-y-5">
+          <form ref={formRef} onSubmit={handleCalculate} className="space-y-5">
             <div>
               <label htmlFor="inputDate" className="block text-xs font-semibold uppercase tracking-wider text-ink/75 mb-1.5">
                 {method === "last_period" ? "First Day of Last Period" : "Date of Ovulation or Unprotected Sex"}

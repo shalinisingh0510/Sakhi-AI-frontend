@@ -1,5 +1,7 @@
 "use client";
 
+import { useTopicLabel } from "@/components/learning/useTopicLabel";
+import { useLocale, useTranslations } from "next-intl";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -12,6 +14,9 @@ interface LearnSidebarProps {
 }
 
 export function LearnSidebar({ className = "" }: LearnSidebarProps) {
+  const tr = useTranslations("LearnUI");
+  const locale = useLocale();
+  const topicLabel = useTopicLabel();
   const { token } = useAuthStore();
   const pathname = usePathname();
   const [topics, setTopics] = useState<Topic[]>([]);
@@ -49,23 +54,24 @@ export function LearnSidebar({ className = "" }: LearnSidebarProps) {
   const isTopicActive = (slug: string) => pathname.includes(`/learn/topics/${slug}`);
 
   const navItems = [
-    { href: "/learn", label: "For You", icon: Home },
-    { href: "/learn/progress", label: "My Progress", icon: BarChart2 },
-    { href: "/learn/progress#saved", label: "Saved", icon: Bookmark },
+    { href: `/${locale}/learn`, label: tr("forYou"), icon: Home },
+    { href: `/${locale}/learn/progress`, label: tr("progress"), icon: BarChart2 },
+    { href: `/${locale}/learn/progress#saved`, label: tr("saved"), icon: Bookmark },
   ];
 
   return (
     <aside
       className={`flex flex-col gap-1 ${className}`}
-      aria-label="Learn navigation"
+      aria-label={tr("nav")}
     >
       {/* Quick nav */}
       <p className="mb-2 px-3 text-[10px] font-bold uppercase tracking-widest text-ink/40">
-        LEARN
+        {tr("learn")}
       </p>
       {navItems.map(({ href, label, icon: Icon }) => {
+        const current = pathname.startsWith("/learn") ? `/${locale}${pathname}` : pathname;
         const route = href.split("#")[0];
-        const active = pathname === route || (route !== "/learn" && pathname.startsWith(route));
+        const active = current === route || (route !== `/${locale}/learn` && current.startsWith(route + "/"));
         return (
           <Link
             key={href}
@@ -86,7 +92,7 @@ export function LearnSidebar({ className = "" }: LearnSidebarProps) {
       {/* Topics */}
       <div className="mt-4">
         <p className="mb-2 px-3 text-[10px] font-bold uppercase tracking-widest text-ink/40">
-          TOPICS
+          {tr("topics")}
         </p>
 
         {loading ? (
@@ -96,7 +102,7 @@ export function LearnSidebar({ className = "" }: LearnSidebarProps) {
             ))}
           </div>
         ) : topics.length === 0 ? (
-          <p className="px-3 text-sm text-ink/40">No topics available</p>
+          <p className="px-3 text-sm text-ink/40">{tr("noTopics")}</p>
         ) : (
           <div className="space-y-0.5">
             {topics.map((topic) => {
@@ -109,7 +115,7 @@ export function LearnSidebar({ className = "" }: LearnSidebarProps) {
                   {/* Topic row */}
                   <div className="flex items-center">
                     <Link
-                      href={`/learn/topics/${topic.slug}`}
+                      href={`/${locale}/learn/topics/${topic.slug}`}
                       className={[
                         "flex flex-1 items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition-all",
                         isActive
@@ -120,13 +126,13 @@ export function LearnSidebar({ className = "" }: LearnSidebarProps) {
                       <span className="text-base" aria-hidden="true">
                         {topic.icon}
                       </span>
-                      <span className="flex-1 truncate">{topic.name}</span>
+                      <span className="flex-1 truncate">{topicLabel(topic)}</span>
                     </Link>
                     {hasSubtopics && (
                       <button
                         onClick={() => toggleTopic(topic.slug)}
                         aria-expanded={isExpanded}
-                        aria-label={`${isExpanded ? "Collapse" : "Expand"} ${topic.name} subtopics`}
+                        aria-label={isExpanded ? tr("collapse", { topic: topicLabel(topic) }) : tr("expand", { topic: topicLabel(topic) })}
                         className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100/80 hover:text-ink"
                       >
                         {isExpanded ? (
@@ -148,7 +154,7 @@ export function LearnSidebar({ className = "" }: LearnSidebarProps) {
                         return (
                           <Link
                             key={sub.id}
-                            href={`/learn/topics/${topic.slug}?subtopic=${sub.slug}`}
+                            href={`/${locale}/learn/topics/${topic.slug}?subtopic=${sub.slug}`}
                             className={[
                               "block rounded-lg px-3 py-1.5 text-xs transition-all",
                               subActive
@@ -156,7 +162,7 @@ export function LearnSidebar({ className = "" }: LearnSidebarProps) {
                                 : "text-slate-500 hover:bg-slate-100/80 hover:text-ink",
                             ].join(" ")}
                           >
-                            {sub.name}
+                            {topicLabel(sub, topic.slug)}
                           </Link>
                         );
                       })}

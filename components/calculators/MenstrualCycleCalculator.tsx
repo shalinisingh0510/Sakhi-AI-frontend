@@ -1,36 +1,20 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useCallback } from "react";
 import { Calendar, Compass, Info } from "lucide-react";
-import { calculatorsApi, type MenstrualCycleResult } from "@/lib/calculators-api";
+import { calculatorsApi, localToday } from "@/lib/calculators-api";
+import { useCalculation } from "./useCalculation";
 import { CalculatorLayout } from "./CalculatorLayout";
 import { FloStepper, FloCycleCalendar } from "./FloCalculatorWidgets";
 
 export function MenstrualCycleCalculator() {
-  const todayStr = new Date().toISOString().split("T")[0];
+  const todayStr = localToday();
   const [lastPeriodDate, setLastPeriodDate] = useState(todayStr);
   const [periodDuration, setPeriodDuration] = useState(5);
   const [cycleLength, setCycleLength] = useState(28);
-  const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<MenstrualCycleResult | null>(null);
-
-  const handleCalculate = async (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    setLoading(true);
-    try {
-      const data = await calculatorsApi.calculateMenstrualCycle(lastPeriodDate, periodDuration, cycleLength);
-      setResult(data);
-    } catch (err) {
-      console.error("Menstrual cycle calculation failed", err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    handleCalculate();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lastPeriodDate, periodDuration, cycleLength]);
+  const { loading, result, formRef, handleCalculate } = useCalculation(
+    useCallback(() => calculatorsApi.calculateMenstrualCycle(lastPeriodDate, periodDuration, cycleLength), [lastPeriodDate, periodDuration, cycleLength]),
+  );
 
   const formatDateDisplay = (dateStr: string) => {
     const d = new Date(dateStr + "T00:00:00");
@@ -90,7 +74,7 @@ export function MenstrualCycleCalculator() {
             <p className="text-xs text-ink/65 mt-0.5">Customize your cycle length and bleeding duration using steppers.</p>
           </div>
 
-          <form onSubmit={handleCalculate} className="space-y-5">
+          <form ref={formRef} onSubmit={handleCalculate} className="space-y-5">
             <div>
               <label htmlFor="periodStart" className="block text-xs font-semibold uppercase tracking-wider text-ink/75 mb-1.5">
                 When Did Your Last Period Start?

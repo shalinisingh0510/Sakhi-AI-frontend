@@ -42,6 +42,19 @@ function renew(token: string, refresh: string) {
   return promise;
 }
 
+function getNetworkErrorMessage(): string {
+  if (typeof document !== "undefined") {
+    const isMarathiCookie = /(?:^|;\s*)NEXT_LOCALE=mr(?:;|$)/.test(document.cookie);
+    const isMarathiPath =
+      typeof window !== "undefined" &&
+      (window.location.pathname === "/mr" || window.location.pathname.startsWith("/mr/"));
+    if (isMarathiCookie || isMarathiPath) {
+      return "सर्व्हरशी संपर्क साधता आला नाही. कृपया तुमचे कनेक्शन तपासा.";
+    }
+  }
+  return "Unable to reach the server. Check your connection.";
+}
+
 export async function request<T>(endpoint: string, options: RequestOptions = {}, retry = true): Promise<T> {
   const { method = "GET", body, token } = options;
 
@@ -61,7 +74,7 @@ export async function request<T>(endpoint: string, options: RequestOptions = {},
       body: multipart ? body : body !== undefined ? JSON.stringify(body) : undefined,
     });
   } catch {
-    throw new ApiError("Unable to reach the server. Check your connection.");
+    throw new ApiError(getNetworkErrorMessage());
   }
 
   if (token && token === initial.token) {

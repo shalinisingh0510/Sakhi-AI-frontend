@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { type LearningContent } from "@/lib/api";
 import { Clock, FileText, ArrowRight, ShieldCheck, Languages } from "lucide-react";
@@ -7,36 +8,37 @@ import { BookmarkButton } from "@/components/learning/BookmarkButton";
 export function getCategoryBadge(category: string, audience?: string) {
   const normCat = (category || "").toLowerCase();
   if (audience === "TEEN") {
-    return { label: "Ages 10–18", className: "bg-[#FEF9E7] text-[#8A6A12] border border-[#FBECC2]" };
+    return { label: "teen", className: "bg-[#FEF9E7] text-[#8A6A12] border border-[#FBECC2]" };
   }
   if (normCat.includes("period") || normCat.includes("menstrual")) {
-    return { label: "Foundational", className: "bg-[#FFF4EC] text-[#9A5B2D] border border-[#FEE3D0]" };
+    return { label: "foundation", className: "bg-[#FFF4EC] text-[#9A5B2D] border border-[#FEE3D0]" };
   }
   if (normCat.includes("pcos") || normCat.includes("pcod")) {
-    return { label: "Hormonal Health", className: "bg-[#F4EFF8] text-[#69428B] border border-[#E4D7ED]" };
+    return { label: "hormones", className: "bg-[#F4EFF8] text-[#69428B] border border-[#E4D7ED]" };
   }
   if (normCat.includes("pregnancy") || normCat.includes("maternal")) {
-    return { label: "Practical Guide", className: "bg-[#EEF7F2] text-[#2F6D4E] border border-[#D5EEDB]" };
+    return { label: "guide", className: "bg-[#EEF7F2] text-[#2F6D4E] border border-[#D5EEDB]" };
   }
   if (normCat.includes("puberty") || normCat.includes("growing")) {
-    return { label: "Ages 10–18", className: "bg-[#FEF9E7] text-[#8A6A12] border border-[#FBECC2]" };
+    return { label: "teen", className: "bg-[#FEF9E7] text-[#8A6A12] border border-[#FBECC2]" };
   }
   if (normCat.includes("fitness")) {
-    return { label: "Vitality & Strength", className: "bg-[#F2F7F2] text-[#346F43] border border-[#D8ECD9]" };
+    return { label: "strength", className: "bg-[#F2F7F2] text-[#346F43] border border-[#D8ECD9]" };
   }
   if (normCat.includes("nutrition")) {
-    return { label: "Vitality", className: "bg-[#F2F7F2] text-[#346F43] border border-[#D8ECD9]" };
+    return { label: "vitality", className: "bg-[#F2F7F2] text-[#346F43] border border-[#D8ECD9]" };
   }
   if (normCat.includes("reproductive")) {
-    return { label: "Reproductive Care", className: "bg-[#FDF0F2] text-[#9E394A] border border-[#F8D2D7]" };
+    return { label: "reproductive", className: "bg-[#FDF0F2] text-[#9E394A] border border-[#F8D2D7]" };
   }
   if (normCat.includes("mental")) {
-    return { label: "Mind & Body", className: "bg-[#FBF1F6] text-[#863768] border border-[#F2D7E6]" };
+    return { label: "mind", className: "bg-[#FBF1F6] text-[#863768] border border-[#F2D7E6]" };
   }
-  return { label: "Foundational", className: "bg-[#FBF1F6] text-[#863768] border border-[#F2D7E6]" };
+  return { label: "foundation", className: "bg-[#FBF1F6] text-[#863768] border border-[#F2D7E6]" };
 }
 
 export function LearningArticleCard({ content, href }: { content: LearningContent; href: string }) {
+  const tr = useTranslations("LearnUI");
   const readTime = calculateReadingTime(content.body || []);
   const badge = getCategoryBadge(content.category, content.audience);
 
@@ -61,7 +63,7 @@ export function LearningArticleCard({ content, href }: { content: LearningConten
           {/* Floating Pill Top-Left (Category/Type) */}
           <div className="absolute top-2.5 left-2.5">
             <span className={`inline-flex items-center rounded-md px-2.5 py-0.5 text-[11px] font-bold tracking-tight shadow-2xs backdrop-blur-sm ${badge.className}`}>
-              {badge.label}
+              {tr(badge.label)}
             </span>
           </div>
 
@@ -69,7 +71,7 @@ export function LearningArticleCard({ content, href }: { content: LearningConten
           <div className="absolute top-2.5 right-2.5">
             <span className="inline-flex items-center gap-1 rounded-md bg-white/90 backdrop-blur-md px-2 py-0.5 text-[10px] font-bold text-slate-700 shadow-2xs border border-white/70">
               <Languages size={11} className="text-berry" />
-              <span>2 Langs</span>
+              <span>{tr("langs")}</span>
             </span>
           </div>
         </div>
@@ -80,15 +82,15 @@ export function LearningArticleCard({ content, href }: { content: LearningConten
           <div className="mb-2 flex items-center justify-between text-[11px] font-medium text-slate-400">
             <div className="flex items-center gap-1.5">
               <Clock size={12} className="text-slate-400" />
-              <span>{readTime} min read</span>
+              <span>{tr("reading", { minutes: readTime })}</span>
               <span className="text-slate-300">•</span>
               <span className="flex items-center gap-1 text-slate-500 font-medium">
-                <FileText size={11} className="text-berry" /> Article
+                <FileText size={11} className="text-berry" /> {tr("article")}
               </span>
             </div>
             {content.medical_review_status === "MEDICALLY_REVIEWED" && (
               <span className="flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">
-                <ShieldCheck size={11} /> Verified
+                <ShieldCheck size={11} /> {tr("verified")}
               </span>
             )}
           </div>
@@ -108,7 +110,7 @@ export function LearningArticleCard({ content, href }: { content: LearningConten
           {/* Footer */}
           <div className="mt-auto pt-3 flex items-center justify-between border-t border-slate-100">
             <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#3F1F36] group-hover:text-berry transition-colors">
-              Start Learning <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
+              {tr("start")} <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
             </span>
             <BookmarkButton contentId={content.id} size={16} className="p-1 text-slate-400 hover:text-berry" />
           </div>

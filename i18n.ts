@@ -8,8 +8,17 @@ export default getRequestConfig(async ({ locale: override, requestLocale }) => {
     ? (locale as Locale) 
     : defaultLocale;
 
+  const messages = (await import(`./messages/${validLocale}.json`)).default;
+  // Only fall back for sections that have not been translated in this locale.
+  const defaults = (await import('./messages/en.json')).default;
   return {
     locale: validLocale,
-    messages: (await import(`./messages/${validLocale}.json`)).default,
+    messages: {
+      ...messages,
+      LearnUI: messages.LearnUI ?? defaults.LearnUI,
+      HomeUI: messages.HomeUI ?? defaults.HomeUI,
+      FooterUI: messages.FooterUI ?? defaults.FooterUI,
+      LanguageMenu: messages.LanguageMenu ?? defaults.LanguageMenu,
+    },
   };
 });

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Bookmark } from "lucide-react";
 import { learnApi } from "@/lib/api";
@@ -21,6 +22,7 @@ export function BookmarkButton({
   showLabel = false,
   size = 18 
 }: BookmarkButtonProps) {
+  const tr = useTranslations("LearnUI");
   const { token } = useAuthStore();
   const { openAuthModal } = useAuthModalStore();
   const [isSaved, setIsSaved] = useState(initialSaved);
@@ -54,7 +56,7 @@ export function BookmarkButton({
     <button
       onClick={handleToggle}
       disabled={loading}
-      aria-label={isSaved ? "Remove bookmark" : "Bookmark"}
+      aria-label={isSaved ? tr("removeBookmark") : tr("bookmark")}
       className={`flex items-center gap-2 transition-colors ${isSaved ? "text-berry" : "text-slate-400 hover:text-berry"
         } ${className}`}
     >
@@ -64,7 +66,7 @@ export function BookmarkButton({
       />
       {showLabel && (
         <span className="text-sm font-medium">
-          {isSaved ? "Saved" : "Save"}
+          {isSaved ? tr("saved") : tr("save")}
         </span>
       )}
     </button>

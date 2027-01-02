@@ -1,6 +1,9 @@
 "use client";
 
+import { useLanguageSwitch } from "@/hooks/useLanguageSwitch";
+import { useLocale, useTranslations } from "next-intl";
 import React, { useState } from "react";
+import { LocalizedLink } from "@/lib/navigation";
 import Link from "next/link";
 import {
   Shield,
@@ -28,6 +31,9 @@ const LANGUAGES: { code: SupportedLanguage; label: string; native: string }[] = 
 ];
 
 export function AppFooter() {
+  const t = useTranslations("FooterUI");
+  const locale = useLocale();
+  const switchLanguage = useLanguageSwitch();
   const { user, isAuthenticated, login, togglePanicBlur } = useAuthStore();
   const openAnonymousModal = useAnonymousModalStore((s) => s.openModal);
   const openAuthModal = useAuthModalStore((s) => s.openAuthModal);
@@ -42,7 +48,7 @@ export function AppFooter() {
     }
     setStartingAnon(true);
     try {
-      const res = await authApi.createAnonymous();
+      const res = await authApi.createAnonymous(LANGUAGES.find(l => l.code === locale)?.label.toLowerCase());
       const normalized = normalizeUser(res.user, "");
       normalized.onboardingComplete = true;
       login(normalized, res.access_token, res.refresh_token);
@@ -68,14 +74,14 @@ export function AppFooter() {
             <div>
               <div className="flex items-center justify-center md:justify-start gap-2">
                 <span className="font-display text-xl font-extrabold text-white tracking-tight">
-                  Sakhi AI
+                  {t("brand")}
                 </span>
                 <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-400 border border-emerald-500/30">
-                  Sakhi AI Privacy
+                  {t("privacyBadge")}
                 </span>
               </div>
               <p className="mt-0.5 text-sm text-slate-400 font-medium">
-                Know your body. Own your health.
+                {t("tagline")}
               </p>
             </div>
           </div>
@@ -91,8 +97,8 @@ export function AppFooter() {
               <Shield className="h-4 w-4 text-emerald-400" />
               <span>
                 {user?.isAnonymous
-                  ? "Anonymous Shield Active 🛡️"
-                  : "Track Anonymously (No Login Required)"}
+                  ? t("anonymousActive")
+                  : t("track")}
               </span>
             </button>
 
@@ -102,7 +108,7 @@ export function AppFooter() {
                 onClick={() => openAuthModal("general")}
                 className="inline-flex items-center gap-2 rounded-2xl border border-slate-700 bg-slate-800/80 hover:bg-slate-700 px-4 py-2.5 text-xs font-semibold text-white transition-all shadow-sm active:scale-98"
               >
-                <span>Sign In / Create Account</span>
+                <span>{t("signIn")}</span>
               </button>
             )}
 
@@ -110,10 +116,10 @@ export function AppFooter() {
               type="button"
               onClick={togglePanicBlur}
               className="inline-flex items-center gap-1.5 rounded-2xl border border-slate-800 bg-slate-900 px-3 py-2 text-[11px] font-medium text-slate-400 hover:text-white transition-colors"
-              title="Activate screen decoy (Alt+H)"
+              title={t("hideTitle")}
             >
               <EyeOff className="h-3.5 w-3.5" />
-              <span>Panic Hide (Alt+H)</span>
+              <span>{t("hide")}</span>
             </button>
           </div>
         </div>
@@ -125,17 +131,17 @@ export function AppFooter() {
           {/* Column 1: Sakhi AI App */}
           <div className="space-y-3">
             <h3 className="font-display text-xs font-bold uppercase tracking-wider text-rose-400">
-              Sakhi App
+              {t("app")}
             </h3>
             <ul className="space-y-2 text-slate-400">
               <li>
                 <Link href="/health/tracker" className="hover:text-white transition-colors">
-                  Period & Cycle Tracker
+                  {t("tracker")}
                 </Link>
               </li>
               <li>
                 <Link href="/chat" className="hover:text-white transition-colors flex items-center gap-1.5">
-                  <span>Sakhi AI Assistant</span>
+                  <span>{t("assistant")}</span>
                   <span className="rounded-full bg-rose-500/20 px-1.5 py-0.2 text-[9px] font-bold text-rose-300">
                     24/7
                   </span>
@@ -143,17 +149,17 @@ export function AppFooter() {
               </li>
               <li>
                 <Link href="/about" className="hover:text-white transition-colors text-berry-200 font-medium">
-                  About Us &amp; Medical Board
+                  {t("about")}
                 </Link>
               </li>
               <li>
                 <Link href="/caregivers" className="hover:text-white transition-colors">
-                  Caregiver &amp; Teen Bridge
+                  {t("bridge")}
                 </Link>
               </li>
               <li>
                 <Link href="/onboarding" className="hover:text-white transition-colors">
-                  Cycle Assessment Quiz
+                  {t("quiz")}
                 </Link>
               </li>
               <li>
@@ -163,12 +169,12 @@ export function AppFooter() {
                   className="text-left text-emerald-400 hover:text-emerald-300 transition-colors flex items-center gap-1"
                 >
                   <Shield className="h-3 w-3" />
-                  <span>Sakhi AI Anonymous Mode</span>
+                  <span>{t("anonymous")}</span>
                 </button>
               </li>
               <li>
                 <Link href="/dashboard" className="hover:text-white transition-colors">
-                  Personalized Health Feed
+                  {t("feed")}
                 </Link>
               </li>
             </ul>
@@ -177,48 +183,48 @@ export function AppFooter() {
           {/* Column 2: Calculators & Tools */}
           <div className="space-y-3">
             <h3 className="font-display text-xs font-bold uppercase tracking-wider text-teal-400">
-              Calculators & Tools
+              {t("tools")}
             </h3>
             <ul className="space-y-2 text-slate-400">
               <li>
-                <Link href="/tools/period-calculator" className="hover:text-white transition-colors">
-                  Period Calculator
-                </Link>
+                <LocalizedLink href="/tools/period-calculator" className="hover:text-white transition-colors">
+                  {t("period")}
+                </LocalizedLink>
               </li>
               <li>
-                <Link href="/tools/ovulation-calculator" className="hover:text-white transition-colors">
-                  Ovulation Calculator
-                </Link>
+                <LocalizedLink href="/tools/ovulation-calculator" className="hover:text-white transition-colors">
+                  {t("ovulation")}
+                </LocalizedLink>
               </li>
               <li>
-                <Link href="/tools/due-date-calculator" className="hover:text-white transition-colors">
-                  Pregnancy Due Date Calculator
-                </Link>
+                <LocalizedLink href="/tools/due-date-calculator" className="hover:text-white transition-colors">
+                  {t("due")}
+                </LocalizedLink>
               </li>
               <li>
-                <Link href="/tools/menstrual-cycle-calculator" className="hover:text-white transition-colors">
-                  Menstrual Cycle Rhythm
-                </Link>
+                <LocalizedLink href="/tools/menstrual-cycle-calculator" className="hover:text-white transition-colors">
+                  {t("rhythm")}
+                </LocalizedLink>
               </li>
               <li>
-                <Link href="/tools/implantation-calculator" className="hover:text-white transition-colors">
-                  Implantation Calculator
-                </Link>
+                <LocalizedLink href="/tools/implantation-calculator" className="hover:text-white transition-colors">
+                  {t("implantation")}
+                </LocalizedLink>
               </li>
               <li>
-                <Link href="/tools/hcg-calculator" className="hover:text-white transition-colors">
-                  hCG Level Estimator
-                </Link>
+                <LocalizedLink href="/tools/hcg-calculator" className="hover:text-white transition-colors">
+                  {t("hcg")}
+                </LocalizedLink>
               </li>
               <li>
-                <Link href="/tools/pregnancy-weeks-to-months-calculator" className="hover:text-white transition-colors">
-                  Weeks to Months Converter
-                </Link>
+                <LocalizedLink href="/tools/pregnancy-weeks-to-months-calculator" className="hover:text-white transition-colors">
+                  {t("weeks")}
+                </LocalizedLink>
               </li>
               <li>
-                <Link href="/tools" className="text-teal-300 hover:text-white transition-colors font-medium">
-                  View All Health Calculators →
-                </Link>
+                <LocalizedLink href="/tools" className="text-teal-300 hover:text-white transition-colors font-medium">
+                  {t("allTools")}
+                </LocalizedLink>
               </li>
             </ul>
           </div>
@@ -226,42 +232,42 @@ export function AppFooter() {
           {/* Column 3: Health Library */}
           <div className="space-y-3">
             <h3 className="font-display text-xs font-bold uppercase tracking-wider text-amber-400">
-              Health Library
+              {t("library")}
             </h3>
             <ul className="space-y-2 text-slate-400">
               <li>
                 <Link href="/learn" className="hover:text-white transition-colors">
-                  Cycle Science & Hormones
+                  {t("science")}
                 </Link>
               </li>
               <li>
                 <Link href="/learn?topic=pcos" className="hover:text-white transition-colors">
-                  PCOS / PCOD Clinical Hub
+                  {t("pcos")}
                 </Link>
               </li>
               <li>
                 <Link href="/learn?topic=endometriosis" className="hover:text-white transition-colors">
-                  Endometriosis Symptoms
+                  {t("endometriosis")}
                 </Link>
               </li>
               <li>
                 <Link href="/learn?topic=thyroid" className="hover:text-white transition-colors">
-                  Thyroid & Irregular Cycles
+                  {t("thyroid")}
                 </Link>
               </li>
               <li>
                 <Link href="/learn?topic=nutrition" className="hover:text-white transition-colors">
-                  Hormone-Balancing Nutrition
+                  {t("food")}
                 </Link>
               </li>
               <li>
                 <Link href="/learn?topic=mental-health" className="hover:text-white transition-colors">
-                  PMS, PMDD & Mood Shifts
+                  {t("mood")}
                 </Link>
               </li>
               <li>
                 <Link href="/learn" className="text-amber-300 hover:text-white transition-colors font-medium">
-                  Medically Verified Articles →
+                  {t("articles")}
                 </Link>
               </li>
             </ul>
@@ -270,11 +276,11 @@ export function AppFooter() {
           {/* Column 4: Privacy & Standards */}
           <div className="space-y-3">
             <h3 className="font-display text-xs font-bold uppercase tracking-wider text-emerald-400">
-              Privacy & Legal
+              {t("privacyLegal")}
             </h3>
             <ul className="space-y-2 text-slate-400">
               <li>
-                <span className="font-semibold text-white">Your Body, Your Data. Period.</span>
+                <span className="font-semibold text-white">{t("data")}</span>
               </li>
               <li>
                 <button
@@ -282,7 +288,7 @@ export function AppFooter() {
                   onClick={() => openAnonymousModal("shield")}
                   className="text-left text-emerald-300 hover:text-emerald-200 transition-colors"
                 >
-                  Anonymous Mode Security
+                  {t("security")}
                 </button>
               </li>
               <li>
@@ -291,27 +297,27 @@ export function AppFooter() {
                   onClick={() => openAnonymousModal("restore")}
                   className="text-left hover:text-white transition-colors"
                 >
-                  Restore with Recovery Key
+                  {t("restore")}
                 </button>
               </li>
               <li>
                 <Link href="/privacy" className="hover:text-white transition-colors">
-                  Privacy Policy
+                  {t("policy")}
                 </Link>
               </li>
               <li>
                 <Link href="/terms" className="hover:text-white transition-colors">
-                  Terms of Service
+                  {t("terms")}
                 </Link>
               </li>
               <li>
                 <span className="text-[11px] text-slate-500">
-                  Zero-Knowledge Data Decoupling
+                  {t("separation")}
                 </span>
               </li>
               <li>
                 <span className="text-[11px] text-slate-500">
-                  ISO/IEC 27001 Information Security
+                  {t("iso")}
                 </span>
               </li>
             </ul>
@@ -322,19 +328,19 @@ export function AppFooter() {
         <div className="mt-10 pt-8 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
           <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-3">
             <p className="font-display text-base font-bold text-white">4.9 ★★★★★</p>
-            <p className="text-[11px] text-slate-400 mt-0.5">500,000+ Women Worldwide</p>
+            <p className="text-[11px] text-slate-400 mt-0.5">{t("women")}</p>
           </div>
           <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-3">
-            <p className="font-display text-base font-bold text-emerald-400">100% Decoupled</p>
-            <p className="text-[11px] text-slate-400 mt-0.5">Anonymous Medical Privacy</p>
+            <p className="font-display text-base font-bold text-emerald-400">{t("decoupled")}</p>
+            <p className="text-[11px] text-slate-400 mt-0.5">{t("medical")}</p>
           </div>
           <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-3">
-            <p className="font-display text-base font-bold text-teal-400">ISO/IEC 27001</p>
-            <p className="text-[11px] text-slate-400 mt-0.5">Certified Cloud Security</p>
+            <p className="font-display text-base font-bold text-teal-400">{t("standard")}</p>
+            <p className="text-[11px] text-slate-400 mt-0.5">{t("cloud")}</p>
           </div>
           <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-3">
-            <p className="font-display text-base font-bold text-rose-400">OB/GYN Verified</p>
-            <p className="text-[11px] text-slate-400 mt-0.5">Clinical Board Guidelines</p>
+            <p className="font-display text-base font-bold text-rose-400">{t("verified")}</p>
+            <p className="text-[11px] text-slate-400 mt-0.5">{t("clinical")}</p>
           </div>
         </div>
       </div>
@@ -343,7 +349,7 @@ export function AppFooter() {
       <div className="border-t border-slate-800/90 bg-[#070D11] py-5">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center sm:text-left text-[11px] text-slate-400 leading-relaxed">
           <p>
-            <strong className="text-slate-300">Clinical & Safety Disclaimer:</strong> Sakhi AI delivers predictive menstrual cycle insights, ovulation estimations, and educational health literacy based on clinical guidelines. Content is reviewed by obstetric, gynecological, and adolescent healthcare specialists. This service is not a substitute for professional medical diagnosis, individualized clinical counsel, or emergency care. In the event of acute medical discomfort, please contact your licensed healthcare provider or local emergency service immediately.
+            <strong className="text-slate-300">{t("disclaimer")}</strong> {t("disclaimerBody")}
           </p>
         </div>
       </div>
@@ -352,7 +358,7 @@ export function AppFooter() {
       <div className="border-t border-slate-800/90 bg-[#05090C] py-5">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3 text-slate-400 text-xs">
-            <span>© 2026 Sakhi AI Inc., Sakhi Health Technologies. All rights reserved.</span>
+            <span>{t("copyright")}</span>
           </div>
 
           <div className="flex items-center gap-4 text-slate-400 text-xs">
@@ -364,7 +370,7 @@ export function AppFooter() {
                 className="flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-slate-300 hover:text-white transition-colors"
               >
                 <Globe className="h-3.5 w-3.5" />
-                <span>{user?.language ? user.language.toUpperCase() : "EN"}</span>
+                <span>{locale.toUpperCase()}</span>
                 <ChevronDown className="h-3 w-3" />
               </button>
 
@@ -374,7 +380,10 @@ export function AppFooter() {
                     <button
                       key={l.code}
                       type="button"
-                      onClick={() => setLangMenuOpen(false)}
+                      onClick={() => {
+                        setLangMenuOpen(false);
+                        switchLanguage(l.code);
+                      }}
                       className="w-full text-left rounded-xl px-2.5 py-1.5 text-xs text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"
                     >
                       {l.label} ({l.native})
@@ -385,10 +394,10 @@ export function AppFooter() {
             </div>
 
             <Link href="/privacy" className="hover:text-white transition-colors">
-              Privacy
+              {t("privacy")}
             </Link>
             <Link href="/terms" className="hover:text-white transition-colors">
-              Terms
+              {t("termsLink")}
             </Link>
             <button
               type="button"
@@ -396,7 +405,7 @@ export function AppFooter() {
               className="hover:text-white transition-colors flex items-center gap-1 text-slate-400"
             >
               <EyeOff className="h-3 w-3" />
-              <span>Decoy Mode</span>
+              <span>{t("decoy")}</span>
             </button>
           </div>
         </div>

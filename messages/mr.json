@@ -174,19 +174,19 @@
     }
   },
   "Health": {
-    "title": "Health Hub",
-    "subtitle": "Track your cycle, nutrition, and overall wellness safely and privately.",
-    "overview": "Overview",
-    "cycle": "Cycle & Periods",
-    "nutrition": "Nutrition & Diet",
-    "activity": "Activity",
-    "symptoms": "Symptoms & Mood",
-    "insights": "Insights",
-    "comingSoon": "Coming Soon",
-    "comingSoonDescription": "We are building something special here. The Health Hub will be available in a future update.",
-    "checkIn": "Check-in",
-    "backToHub": "Back to Health Hub",
-    "sectionsLabel": "Health Hub sections"
+    "title": "आरोग्य केंद्र",
+    "subtitle": "तुमची मासिक पाळी, पोषण आणि एकूण आरोग्याची नोंद सुरक्षित आणि खाजगीरित्या ठेवा.",
+    "overview": "आढावा",
+    "cycle": "चक्र आणि मासिक पाळी",
+    "nutrition": "पोषण आणि आहार",
+    "activity": "हालचाल",
+    "symptoms": "लक्षणे आणि मनःस्थिती",
+    "insights": "अंतर्दृष्टी",
+    "comingSoon": "लवकरच येत आहे",
+    "comingSoonDescription": "आम्ही येथे काहीतरी खास तयार करत आहोत. आरोग्य केंद्र पुढील अद्यतनात उपलब्ध होईल.",
+    "checkIn": "दैनिक नोंद",
+    "backToHub": "आरोग्य केंद्राकडे परत जा",
+    "sectionsLabel": "आरोग्य केंद्र विभाग"
   },
   "HealthProfile": {
     "loading": "Loading your health profile…",
@@ -260,22 +260,22 @@
     }
   },
   "Navigation": {
-    "health": "Health",
-    "home": "Home",
-    "search": "Search",
-    "chat": "Chat",
-    "learn": "Learn",
-    "progress": "Progress",
-    "profile": "Profile",
-    "settings": "Settings",
-    "notifications": "Notifications",
-    "signOut": "Sign out"
+    "health": "आरोग्य",
+    "home": "मुख्यपृष्ठ",
+    "search": "शोधा",
+    "chat": "चॅट",
+    "learn": "शिका",
+    "progress": "प्रगती",
+    "profile": "प्रोफाइल",
+    "settings": "सेटिंग्ज",
+    "notifications": "सूचना",
+    "signOut": "साइन आउट"
   },
   "SiteNav": {
-    "brand": "WELCOME TO SAKHI AI",
-    "tagline": "Trusted health education, made calmer.",
-    "login": "Login",
-    "signUp": "Sign up"
+    "brand": "सखी AI मध्ये आपले स्वागत आहे",
+    "tagline": "विश्वासार्ह आरोग्य शिक्षण, आता अधिक शांत आणि सोपे.",
+    "login": "लॉगिन",
+    "signUp": "नोंदणी करा"
   },
   "GuidedForm": {
     "eyebrow": "Guided form",
@@ -311,59 +311,59 @@
   },
   "Dashboard": {
     "greetings": {
-      "morning": "Good morning",
-      "afternoon": "Good afternoon",
-      "evening": "Good evening"
+      "morning": "शुभ प्रभात",
+      "afternoon": "शुभ दुपार",
+      "evening": "शुभ संध्याकाळ"
     },
-    "welcomeFallback": "Welcome to Sakhi AI",
-    "hiName": "Hi, {name}!",
-    "subtitle": "Your trusted guide for women's health education.",
+    "welcomeFallback": "सखी AI मध्ये आपले स्वागत आहे",
+    "hiName": "नमस्कार, {name}!",
+    "subtitle": "महिला आरोग्य शिक्षणासाठी तुमची विश्वासार्ह मार्गदर्शिका.",
     "stats": [
       {
         "value": "3",
-        "label": "Day streak 🔥"
+        "label": "दिवसांची सातत्य साखळी 🔥"
       },
       {
         "value": "2",
-        "label": "Lessons done"
+        "label": "पूर्ण झालेले धडे"
       },
       {
         "value": "120",
-        "label": "Points earned"
+        "label": "मिळवलेले गुण"
       }
     ],
-    "quickTilesTitle": "What would you like to do?",
+    "quickTilesTitle": "तुम्हाला काय करायला आवडेल?",
     "quickTiles": [
       {
-        "title": "Chat with Sakhi",
-        "desc": "Ask anything about health, anytime."
+        "title": "सखीशी संवाद साधा",
+        "desc": "आरोग्याबद्दल कधीही, काहीही विचारा."
       },
       {
-        "title": "Start a Lesson",
-        "desc": "Explore health modules at your pace."
+        "title": "धडा सुरू करा",
+        "desc": "तुमच्या सोयीने आरोग्य मॉड्यूल्स शिका."
       },
       {
-        "title": "My Progress",
-        "desc": "See your streaks and completed topics."
+        "title": "माझी प्रगती",
+        "desc": "तुमचे सातत्य आणि पूर्ण झालेले विषय पहा."
       },
       {
-        "title": "My Profile",
-        "desc": "Update your name, language, and more."
+        "title": "माझे प्रोफाइल",
+        "desc": "तुमचे नाव, भाषा आणि इतर माहिती अद्यतनित करा."
       }
     ],
-    "sakhiName": "Sakhi",
-    "sakhiRole": "Your health guide",
-    "sakhiMessage": "Hello {name}! I'm here whenever you have a question - about your body, health, or anything you're curious about. There's no judgment here. 💛",
-    "sakhiMessageFallback": "there",
-    "askSakhi": "Ask Sakhi",
-    "exploreTopics": "Explore topics",
+    "sakhiName": "सखी",
+    "sakhiRole": "तुमची आरोग्य मार्गदर्शिका",
+    "sakhiMessage": "नमस्कार {name}! तुमच्या शरीराबद्दल, आरोग्याबद्दल किंवा तुम्हाला कोणतीही शंका असेल तेव्हा मी नेहमी मदतीसाठी येथे आहे. येथे कोणताही संकोच नाही. 💛",
+    "sakhiMessageFallback": "मैत्रिणी",
+    "askSakhi": "सखीला विचारा",
+    "exploreTopics": "विषय पहा",
     "topics": [
-      "Menstrual Health",
-      "Mental Wellbeing",
-      "Hygiene Basics",
-      "Nutrition & Iron",
-      "Reproductive Health",
-      "Safety & Consent"
+      "मासिक पाळीचे आरोग्य",
+      "मानसिक स्वास्थ्य",
+      "स्वच्छतेची मूलभूत तत्त्वे",
+      "पोषण आणि लोह",
+      "प्रजनन आरोग्य",
+      "सुरक्षा आणि संमती"
     ]
   },
   "Chat": {
@@ -396,53 +396,377 @@
     "newChat": "नवीन चॅट",
     "noHistory": "कोणतेही मागील चॅट सापडले नाहीत."
   },
+  "LearnUI": {
+    "resumeLesson": "मागील धडा उघडा",
+    "topicNames": {
+      "periods": "मासिक पाळी",
+      "pcos": "पीसीओएस",
+      "pregnancy": "गर्भधारणा",
+      "nutrition": "पोषण",
+      "mental-wellbeing": "मानसिक आरोग्य",
+      "reproductive-health": "प्रजनन आरोग्य",
+      "fitness": "तंदुरुस्ती",
+      "puberty": "वयात येताना होणारे बदल",
+      "periods_basics": "मूलभूत माहिती",
+      "periods_menstrual-hygiene": "पाळीतील स्वच्छता",
+      "periods_pms": "पाळीपूर्व लक्षणे",
+      "periods_period-pain": "पाळीतील वेदना",
+      "pcos_basics": "मूलभूत माहिती",
+      "pcos_symptoms": "लक्षणे",
+      "pcos_lifestyle": "जीवनशैली",
+      "pcos_nutrition": "पोषण आणि पीसीओएस",
+      "pregnancy_basics": "मूलभूत माहिती",
+      "pregnancy_nutrition": "गर्भावस्थेतील पोषण",
+      "pregnancy_pregnancy-care": "गर्भावस्थेतील काळजी",
+      "nutrition_healthy-eating": "संतुलित आहार",
+      "nutrition_vitamins-minerals": "जीवनसत्त्वे आणि खनिजे",
+      "nutrition_iron": "लोह आणि रक्तक्षय",
+      "nutrition_general-nutrition": "पोषणाची सामान्य माहिती",
+      "mental-wellbeing_stress": "ताण",
+      "mental-wellbeing_emotional-wellbeing": "भावनिक आरोग्य",
+      "mental-wellbeing_sleep": "झोप",
+      "mental-wellbeing_self-care": "स्वतःची काळजी",
+      "reproductive-health_general": "प्रजनन आरोग्याची सामान्य माहिती",
+      "reproductive-health_sexual-health": "लैंगिक आरोग्य",
+      "reproductive-health_fertility": "प्रजननक्षमता",
+      "fitness_exercise": "व्यायाम",
+      "fitness_movement": "हालचाल आणि योग",
+      "fitness_wellness": "निरोगी जीवन",
+      "puberty_basics": "वयात येण्याची मूलभूत माहिती",
+      "puberty_personal-hygiene": "वैयक्तिक स्वच्छता"
+    },
+    "all": "सर्व साहित्य",
+    "articles": "लेख",
+    "videos": "व्हिडिओ",
+    "posts": "माहितीचित्रे",
+    "results": "“{query}” साठी निकाल",
+    "anonymous": "सखी एआयवर तुमची ओळख गुप्त आहे.",
+    "private": "ओळख न सांगता आरोग्यविषयक लेख वाचा आणि वयात येण्याविषयीचे व्हिडिओ पाहा.",
+    "key": "किल्ली पाहा",
+    "free": "मनमोकळेपणाने शिका.",
+    "guest": "ओळख गुप्त ठेवून मासिक पाळी, संप्रेरके आणि आरोग्य यांविषयी जाणून घ्या. खाते किंवा ईमेलची गरज नाही.",
+    "anonymousButton": "ओळख गुप्त ठेवून शिका 🛡️",
+    "login": "लॉग इन करा",
+    "evidence": "वैज्ञानिक पुराव्यांवर आधारित धडे",
+    "defaultSort": "क्रम — नेहमीचा क्रम",
+    "recommended": "क्रम — तुमच्यासाठी सुचवलेले",
+    "newest": "क्रम — सर्वात नवीन आधी",
+    "duration": "क्रम — छोटे लेख आधी",
+    "az": "क्रम — वर्णानुक्रमे",
+    "empty": "या निवडीसाठी साहित्य सापडले नाही.",
+    "clear": "सर्व फिल्टर काढा",
+    "more": "आणखी धडे पाहा",
+    "library": "निवडक आरोग्य साहित्य",
+    "matches": "तुमच्या शोधाशी जुळणारे शास्त्रीयदृष्ट्या तपासलेले धडे.",
+    "intro": "तुमची भाषा आणि संस्कृती लक्षात घेऊन तयार केलेले धडे पाहा.",
+    "translation": "या भाषेतील भाषांतराचे काम सुरू असू शकते. इंग्रजी निवडा किंवा फिल्टर काढा.",
+    "retry": "सर्व विषय पाहण्यासाठी फिल्टर काढा.",
+    "open": "मेनू उघडा",
+    "brand": "सखीसोबत शिका",
+    "greeting": "{name}, आज तुम्हाला काय शिकायला आवडेल?",
+    "welcome": "आज तुम्हाला काय शिकायला आवडेल?",
+    "subtitle": "विषय निवडा, छोटा धडा वाचा किंवा मागील धडा पुढे सुरू ठेवा.",
+    "search": "विषय शोधा",
+    "placeholder": "विषय शोधा उदा. पोटात कळा, लोहयुक्त आहार, मासिक पाळीचा कप, पीसीओएसची लक्षणे…",
+    "filter": "फिल्टर निवडा",
+    "topicsCount": "सर्व विषय ({count})",
+    "forYou": "तुमच्यासाठी",
+    "progress": "माझी प्रगती",
+    "saved": "जतन केलेले",
+    "nav": "शिक्षण विभागाचा मेनू",
+    "learn": "शिका",
+    "topics": "विषय",
+    "noTopics": "सध्या कोणतेही विषय उपलब्ध नाहीत",
+    "collapse": "{topic} चे उपविषय लपवा",
+    "expand": "{topic} चे उपविषय दाखवा",
+    "menuNav": "शिक्षण विभागाचा मेनू",
+    "menu": "शिकण्याचा मेनू",
+    "close": "मेनू बंद करा",
+    "continue": "पुढे शिकत राहा",
+    "quick": "झटपट शिका",
+    "short": "छोटे धडे पाहा",
+    "lessonProgress": "धड्यातील प्रगती",
+    "learningProgress": "शिकण्यातील प्रगती",
+    "completed": "{count} धडे पूर्ण · {minutes} मिनिटे",
+    "stats": "{articles} लेख · {videos} व्हिडिओ",
+    "paths": "अभ्यासक्रम",
+    "topicPaths": "या विषयाचे अभ्यासक्रम",
+    "guided": "मार्गदर्शित अभ्यासक्रम",
+    "teen": "वय १०–१८ वर्षे",
+    "foundation": "मूलभूत माहिती",
+    "hormones": "संप्रेरके आणि आरोग्य",
+    "guide": "व्यावहारिक मार्गदर्शक",
+    "strength": "ऊर्जा आणि ताकद",
+    "vitality": "ऊर्जा",
+    "reproductive": "प्रजनन आरोग्य",
+    "mind": "मन आणि शरीर",
+    "reading": "वाचनासाठी {minutes} मिनिटे",
+    "article": "लेख",
+    "start": "शिकायला सुरुवात करा",
+    "langs": "२ भाषा",
+    "verified": "पडताळलेले",
+    "minutes": "{minutes} मिनिटे",
+    "shortMinutes": "{minutes} मि.",
+    "video": "व्हिडिओ विभाग",
+    "watch": "व्हिडिओ पाहा",
+    "illustrated": "सचित्र माहिती",
+    "explore": "मार्गदर्शक पाहा",
+    "removeBookmark": "बुकमार्क काढा",
+    "bookmark": "बुकमार्क करा",
+    "save": "जतन करा",
+    "path": "अभ्यासक्रम",
+    "pace": "तुमच्या गतीने",
+    "certificate": "पूर्ण केल्यावर प्रमाणपत्र",
+    "modules": "{count} धडे",
+    "percent": "{percent}% पूर्ण",
+    "pathIntro": "वैद्यकीयदृष्ट्या तपासलेली माहिती मिळवण्यासाठी हा अभ्यासक्रम सुरू करा.",
+    "review": "पाठ्यक्रम पुन्हा पाहा",
+    "resume": "अभ्यासक्रम पुढे सुरू ठेवा",
+    "startPath": "अभ्यासक्रम सुरू करा"
+  },
+  "HomeUI": {
+    "home": "मुख्यपृष्ठ",
+    "learn": "शिका आणि विषय पाहा",
+    "assistant": "एआय सखी",
+    "video": "व्हिडिओ विभाग",
+    "caregivers": "काळजी घेणारे",
+    "about": "आमच्याविषयी",
+    "signIn": "लॉग इन करा",
+    "eyebrow": "महिलांसाठी आरोग्य आणि शिक्षण",
+    "heroStart": "समजून घ्या",
+    "heroEnd": "तुमच्या शरीराची लय.",
+    "intro": "सखीसोबत पाळीची नोंद ठेवा, रोजचे बदल समजून घ्या आणि आपल्या शरीराविषयी जाणून घ्या.",
+    "start": "सुरुवात करा",
+    "startLearning": "शिकायला सुरुवात करा",
+    "talk": "सखीशी बोला",
+    "questionTitle": "एका प्रश्नापासून सुरुवात करा.",
+    "questionIntro": "विषय निवडा, नमुना उत्तर ऐका किंवा तुमच्या शब्दांत संवाद सुरू करा.",
+    "ask": "सखीला विचारा",
+    "companion": "तुमची एआय मैत्रीण सखी",
+    "active": "मराठीतील नमुना संवाद",
+    "online": "ऑनलाइन",
+    "sampleQuestion": "“ताई, पहिल्यांदा पाळी येते तेव्हा पोट दुखणं सामान्य आहे का?”",
+    "sampleTime": "१४:२० • मराठी",
+    "answer": "सखीचं उत्तर",
+    "sampleAnswer": "हो, पहिल्या पाळीच्या वेळी पोटात हलक्या कळा येणं आणि ओढ जाणवणं सामान्य आहे.",
+    "relief": "💡 आरामासाठी उपाय",
+    "reliefText": "कोमट पाण्याने शेक घेतल्याने आणि थोडी विश्रांती घेतल्याने आराम मिळू शकतो.",
+    "stop": "आवाज थांबवा",
+    "listen": "उत्तर ऐका",
+    "verified": "स्त्रीरोगतज्ज्ञांनी तपासलेले",
+    "askTitle": "सखीला विचारण्यासाठी निवडा",
+    "checklist": "पहिल्या पाळीच्या तयारीची यादी",
+    "darkBlood": "पाळीचे रक्त गडद असणे सामान्य आहे का?",
+    "modules": "शैक्षणिक धडे",
+    "topics": "आरोग्याचे महत्त्वाचे विषय जाणून घ्या",
+    "writtenBy": "बालरोगतज्ज्ञ, स्त्रीरोगतज्ज्ञ आणि संवेदनशील शिक्षकांच्या सहकार्याने तयार केलेले.",
+    "guides": "सर्व २४ मार्गदर्शक पाहा",
+    "commitment": "आमची बांधिलकी",
+    "learnFree": "भीती किंवा संकोच न बाळगता शिका",
+    "mission": "आरोग्याची माहिती मिळवणे हा प्रत्येक मुलीचा हक्क आहे. समजूतदारपणा, स्पष्टता आणि आपल्या संस्कृतीचा आदर यांना आम्ही महत्त्व देतो.",
+    "privacyTitle": "१. मनमोकळा संवाद",
+    "privacyText": "पाळीतील कळा, असामान्य वास किंवा भावनिक बदल यांविषयी मनातले प्रश्न बिनधास्त विचारा. सखी तुमचे म्हणणे आपुलकीने ऐकते.",
+    "safety": "कोणताही पूर्वग्रह न ठेवता संवाद",
+    "simpleTitle": "२. सोपी आणि सचित्र माहिती",
+    "simpleText": "अवघड वैद्यकीय शब्दांऐवजी शरीराचे कार्य सोप्या चित्रकथांमधून समजून घ्या. या गोष्टी १० वर्षांपासून ते ६० वर्षांपुढील सर्वांसाठी आहेत.",
+    "visual": "चित्रकथा आणि माहितीचित्रे",
+    "audioTitle": "३. अनेक भाषांमध्ये ऐकण्याची सोय",
+    "audioText": "आरोग्याची माहिती मिळवण्यासाठी उत्तम वाचन येणे आवश्यक नाही. हिंदी, बंगाली, तमिळ, तेलुगू, मराठी आणि कन्नडमध्ये माहिती ऐका.",
+    "calibrated": "माणसांच्या मदतीने सुधारलेला आवाज",
+    "tryOut": "स्वतः अनुभव घ्या",
+    "curious": "सखी कसे उत्तर देते हे पाहण्यासाठी प्रश्न निवडा.",
+    "workshops": "भारतातील आमच्या आरोग्य शिक्षण कार्यशाळांमध्ये अनेक मुलींनी हे प्रश्न विचारले आहेत.",
+    "microphone": "तुम्ही तुमच्या भाषेत मायक्रोफोनवरूनही प्रश्न विचारू शकता.",
+    "sample": "नमुना उत्तर",
+    "stopAudio": "आवाज थांबवा",
+    "hear": "मराठीत ऐका",
+    "helpful": "उपयुक्त (",
+    "followUp": "पुढचा प्रश्न विचारा",
+    "videos": "सचित्र माहितीचे व्हिडिओ",
+    "videoTitle": "आपल्या संस्कृतीशी नाते सांगणारे ॲनिमेटेड व्हिडिओ",
+    "videoIntro": "रंगीत छोट्या गोष्टी संकोच न बाळगता बहिणी किंवा मैत्रिणींसोबत पाहा.",
+    "episodes": "व्हिडिओ संग्रह पाहा (१६ भाग)",
+    "season": "मालिका १ • भाग ०१",
+    "cycleTime": "०३:१४ मि.",
+    "cycleTitle": "३ मिनिटांत तुमचे मासिक चक्र समजून घ्या",
+    "cycleDesc": "संप्रेरके, शरीराचे संकेत आणि दिनदर्शिकेत पाळीच्या तारखा कशा नोंदवायच्या हे ॲनिमेशनमधून समजून घ्या.",
+    "dubbed": "🎙️ ६ भाषांमध्ये उपलब्ध",
+    "watch": "आता पाहा",
+    "skills": "व्यावहारिक कौशल्ये",
+    "productsTime": "०४:४५ मि.",
+    "productsTitle": "पाळीसाठी पर्यावरणपूरक पर्याय — पॅड, कप आणि कापड",
+    "productsDesc": "तुमच्या जीवनशैलीला अनुरूप पर्याय कसा निवडावा, पुन्हा वापरता येणारे पॅड कसे धुवावेत आणि कप कसा वापरावा ते जाणून घ्या.",
+    "illustrated": "📖 टप्प्याटप्प्याने सचित्र मार्गदर्शन",
+    "watchAgain": "आता पाहा",
+    "guardians": "आई, मोठ्या बहिणी आणि पालकांसाठी",
+    "support": "प्रेमाने आणि आत्मविश्वासाने तिला मार्गदर्शन करा",
+    "supportDesc": "संवाद कसा सुरू करावा हे सुचत नाही? संवादाचे नमुने, तयारीच्या याद्या आणि मार्गदर्शक पाहा.",
+    "scripts": "📖 संवादाचे तयार नमुने",
+    "kit": "🎒 शाळेतील आपत्कालीन किटची यादी",
+    "myths": "✨ एकत्र गैरसमज दूर करूया",
+    "caregiverHub": "पालकांसाठीचा विभाग पाहा",
+    "preview": "व्हिडिओची झलक",
+    "streaming": "व्हिडिओ पाहण्यासाठी तयार आहे",
+    "tracks": "संपूर्ण भाग ६ प्रादेशिक भाषांमध्ये उपलब्ध आहे",
+    "close": "बंद करा",
+    "videoHub": "व्हिडिओ विभागात जा",
+    "periodsQuestion": "मासिक पाळी का येते?",
+    "periodsIntro": "दर महिन्याला गर्भाशयात पोषक घटक आणि सूक्ष्म रक्तवाहिन्यांचा मऊ थर तयार होतो. गर्भधारणा झाल्यास हा थर उपयोगी पडतो.",
+    "periodsBody": "गर्भधारणा झाली नाही तर हा थर सुटतो आणि योनीमार्गातून ३ ते ७ दिवसांत बाहेर पडतो. हे अशुद्ध रक्त नाही. ही शरीराची नैसर्गिक प्रक्रिया आहे.",
+    "periodsFact": "🩸 साधारण २ ते ३ मोठे चमचे रक्त जाते",
+    "periodsNote": "⏱ साधारणपणे दर २१ ते ३५ दिवसांनी चक्र पुन्हा सुरू होते",
+    "periodsAudio": "मासिक पाळी ही नैसर्गिक प्रक्रिया आहे. दर महिन्याला गर्भाशयात मऊ थर तयार होतो. गर्भधारणा झाली नाही तर हा थर बाहेर पडतो.",
+    "firstPeriodQuestion": "पहिल्या पाळीपूर्वी मला काय माहीत असावे?",
+    "firstPeriodIntro": "पहिली पाळी साधारणपणे ९ ते १५ वर्षे वयात येते. त्याआधी काही महिने तपकिरी स्राव किंवा रक्ताचे हलके डाग दिसू शकतात.",
+    "firstPeriodBody": "शाळेच्या दप्तरात दोन पॅड, जादा अंतर्वस्त्र आणि ओले वाइप्स ठेवा. मोठे होताना हा एक नैसर्गिक टप्पा आहे. त्याविषयी बोलायला घाबरू नका.",
+    "firstPeriodFact": "🎒 शाळेसाठी आवश्यक वस्तूंची यादी दिली आहे",
+    "firstPeriodNote": "🌸 भारतात पहिली पाळी येण्याचे सरासरी वय १२.४ वर्षे आहे",
+    "firstPeriodAudio": "पहिली पाळी साधारणपणे ९ ते १५ वर्षे वयात येते. शाळेच्या दप्तरात दोन पॅड आणि जादा अंतर्वस्त्र ठेवा. हा वाढीचा नैसर्गिक टप्पा आहे.",
+    "irregularQuestion": "वयाच्या १४व्या वर्षी पाळी अनियमित असणे सामान्य आहे का?",
+    "irregularIntro": "होय. पहिल्या पाळीनंतर २ ते ३ वर्षे मेंदू आणि अंडाशयांमधील संप्रेरकांच्या संकेतांचा समन्वय विकसित होत असतो.",
+    "irregularBody": "किशोरवयात एखादा महिना पाळी चुकणे किंवा दोन पाळ्यांमध्ये २१ ते ४५ दिवसांचे अंतर असणे सामान्य आहे. तुमचे चक्र समजून घेण्यासाठी तारखा नोंदवा.",
+    "irregularFact": "📊 सुरुवातीला ७० टक्क्यांहून अधिक मुलींची पाळी अनियमित असते",
+    "irregularNote": "🗓️ साधारणपणे वयाच्या १७–१८व्या वर्षापर्यंत चक्र स्थिर होते",
+    "irregularAudio": "होय, वयाच्या चौदाव्या वर्षी पाळी अनियमित असू शकते. पहिली दोन ते तीन वर्षे शरीरातील संप्रेरकांचा समन्वय विकसित होतो. दिनदर्शिकेत तारखा नोंदवा.",
+    "pubertyTopic": "वयात येताना होणारे बदल",
+    "pubertyDescription": "उंची वाढणे, मनःस्थितीतील चढउतार, त्वचा आणि भावनांमधील बदल सोप्या भाषेत समजून घ्या.",
+    "pubertyDuration": "४ मिनिटांचे वाचन",
+    "pubertyTag": "इंग्रजी • हिंदी • तमिळ",
+    "menarcheTopic": "पहिली पाळी",
+    "menarcheDescription": "शाळेच्या पिशवीत काय ठेवावे, पॅड कसे वापरावे आणि आईशी किंवा शिक्षकांशी कसे बोलावे.",
+    "menarcheDuration": "६ मिनिटांचे वाचन",
+    "menarcheTag": "ऐकण्यासाठी उपलब्ध",
+    "cycleTopic": "पाळीची नोंद",
+    "cycleDescription": "मासिक चक्राचे टप्पे आणि सुरुवातीला पाळी अनियमित का असते हे समजून घ्या.",
+    "cycleDuration": "५ मिनिटांचे वाचन",
+    "cycleTag": "सहभागी उपक्रम",
+    "hygieneTopic": "वैयक्तिक आरोग्य",
+    "hygieneDescription": "स्वच्छतेच्या सवयी, कपड्यांची निवड, स्राव आणि मूत्रमार्गाची काळजी.",
+    "hygieneDuration": "३ मिनिटांचे वाचन",
+    "hygieneTag": "इंग्रजी • बंगाली • तेलुगू",
+    "mythsTopic": "गैरसमज आणि तथ्ये",
+    "mythsDescription": "आहार, केस धुणे, लोणचे आणि धार्मिक प्रथांशी संबंधित गैरसमज समजून घ्या.",
+    "mythsDuration": "४ मिनिटांचे वाचन",
+    "mythsTag": "गैरसमज दूर करूया",
+    "search": "आरोग्याचे विषय शोधा…",
+    "nav": "मुख्य मेनू",
+    "playCycle": "मासिक चक्राविषयीचा व्हिडिओ पाहा",
+    "playProducts": "पाळीच्या पर्यावरणपूरक साधनांवरील व्हिडिओ पाहा",
+    "mother": "आई आणि मुलगी प्रेमाने बोलताना",
+    "copied": "लिंक कॉपी केली!",
+    "share": "मार्गदर्शक शेअर करा",
+    "unsupported": "तुमच्या ब्राउझरमध्ये मजकूर ऐकण्याची सुविधा उपलब्ध नाही.",
+    "heroAudio": "हो, पहिल्या पाळीच्या वेळी पोटात हलक्या कळा येणं आणि ओढ जाणवणं सामान्य आहे. कोमट पाण्याने शेक घेतल्याने आणि थोडी विश्रांती घेतल्याने आराम मिळू शकतो."
+  },
+  "FooterUI": {
+    "brand": "सखी एआय",
+    "privacyBadge": "सखी एआय गोपनीयता",
+    "tagline": "तुमचे शरीर जाणून घ्या. तुमच्या आरोग्याची जबाबदारी घ्या.",
+    "signIn": "लॉग इन करा / खाते तयार करा",
+    "hide": "पटकन लपवा (Alt+H)",
+    "app": "सखी ॲप",
+    "tracker": "पाळी आणि मासिक चक्राची नोंद",
+    "assistant": "सखी एआय सहाय्यक",
+    "about": "आमच्याविषयी आणि वैद्यकीय मंडळ",
+    "bridge": "पालक आणि किशोरवयीन मुलींमधील संवाद",
+    "quiz": "मासिक चक्राविषयी प्रश्नमंजुषा",
+    "anonymous": "सखी एआयचा निनावी वापर",
+    "feed": "तुमच्यासाठी आरोग्यविषयक माहिती",
+    "tools": "गणक आणि साधने",
+    "period": "पाळीचा गणक",
+    "ovulation": "अंडोत्सर्जनाचा गणक",
+    "due": "प्रसूतीच्या अपेक्षित तारखेचा गणक",
+    "rhythm": "मासिक चक्राची लय",
+    "implantation": "गर्भरोपणाचा गणक",
+    "hcg": "एचसीजी पातळीचा अंदाज",
+    "weeks": "आठवड्यांचे महिन्यांत रूपांतर",
+    "allTools": "सर्व आरोग्य गणक पाहा →",
+    "library": "आरोग्य संग्रह",
+    "science": "मासिक चक्र आणि संप्रेरके",
+    "pcos": "पीसीओएस / पीसीओडी माहिती केंद्र",
+    "endometriosis": "एंडोमेट्रिओसिसची लक्षणे",
+    "thyroid": "थायरॉइड आणि अनियमित पाळी",
+    "food": "संप्रेरकांच्या संतुलनासाठी आहार",
+    "mood": "पाळीपूर्व लक्षणे आणि मनःस्थितीतील बदल",
+    "articles": "वैद्यकीयदृष्ट्या तपासलेले लेख →",
+    "privacyLegal": "गोपनीयता आणि कायदेशीर माहिती",
+    "data": "तुमचे शरीर, तुमची माहिती.",
+    "security": "निनावी वापराची सुरक्षा",
+    "restore": "पुनर्प्राप्ती किल्लीने खाते परत मिळवा",
+    "policy": "गोपनीयता धोरण",
+    "terms": "सेवा अटी",
+    "separation": "ओळख आणि माहिती वेगळी ठेवण्याचे तंत्र",
+    "iso": "ISO/IEC 27001 माहिती सुरक्षा",
+    "women": "जगभरातील ५ लाखांहून अधिक महिला",
+    "decoupled": "१००% स्वतंत्र माहिती",
+    "medical": "वैद्यकीय माहितीची गोपनीयता",
+    "standard": "ISO/IEC 27001",
+    "cloud": "प्रमाणित क्लाउड सुरक्षा",
+    "verified": "स्त्रीरोग व प्रसूतितज्ज्ञांनी तपासलेले",
+    "clinical": "वैद्यकीय मंडळाची मार्गदर्शक तत्त्वे",
+    "disclaimer": "आरोग्य आणि सुरक्षिततेबाबत सूचना",
+    "disclaimerBody": "सखी एआय वैद्यकीय मार्गदर्शक तत्त्वांवर आधारित मासिक चक्र व अंडोत्सर्जनाचे अंदाज आणि आरोग्यविषयक शैक्षणिक माहिती देते. प्रसूती, स्त्रीरोग आणि किशोरवयीन आरोग्य क्षेत्रातील तज्ज्ञ या माहितीचे पुनरावलोकन करतात. ही सेवा वैद्यकीय निदान, वैयक्तिक वैद्यकीय सल्ला किंवा आपत्कालीन उपचारांचा पर्याय नाही. अचानक तीव्र त्रास झाल्यास त्वरित डॉक्टरांशी किंवा स्थानिक आपत्कालीन सेवेशी संपर्क साधा.",
+    "copyright": "© २०२६ सखी एआय इंक., सखी हेल्थ टेक्नॉलॉजीज. सर्व हक्क राखीव.",
+    "privacy": "गोपनीयता",
+    "termsLink": "अटी",
+    "decoy": "पर्यायी स्क्रीन",
+    "anonymousActive": "ओळख सुरक्षित आहे 🛡️",
+    "track": "ओळख गुप्त ठेवून नोंद करा (लॉग इन आवश्यक नाही)",
+    "hideTitle": "पर्यायी स्क्रीन दाखवा (Alt+H)"
+  },
+  "LanguageMenu": {
+    "select": "भाषा निवडा: {language}",
+    "title": "भाषा निवडा",
+    "options": "भाषांचे पर्याय",
+    "heading": "भाषा निवडा"
+  },
   "Learn": {
-    "title": "Learn with Sakhi 📖",
-    "progressSummary": "{completed} of {total} modules completed · At your own pace, always.",
-    "done": "✓ Done",
-    "inProgress": "In progress",
-    "lessonsDuration": "{lessons} lessons · {duration}",
+    "title": "सखीसोबत शिका 📖",
+    "progressSummary": "{total} पैकी {completed} मॉड्यूल्स पूर्ण · नेहमी तुमच्या सोयीने.",
+    "done": "✓ पूर्ण",
+    "inProgress": "सुरू आहे",
+    "lessonsDuration": "{lessons} धडे · {duration}",
     "modules": [
       {
         "slug": "menstrual-health",
-        "title": "Menstrual Health",
-        "desc": "Understand your cycle, manage symptoms, and feel confident.",
-        "duration": "18 min",
+        "title": "मासिक पाळीचे आरोग्य",
+        "desc": "तुमचे चक्र समजून घ्या, लक्षणे सांभाळा आणि आत्मविश्वासाने राहा.",
+        "duration": "18 मि",
         "progress": 33
       },
       {
         "slug": "puberty-basics",
-        "title": "Puberty Basics",
-        "desc": "Learn about the physical and emotional changes of puberty.",
-        "duration": "15 min",
+        "title": "पौगंडावस्थेची ओळख",
+        "desc": "पौगंडावस्थेतील शारीरिक आणि भावनिक बदलांबद्दल जाणून घ्या.",
+        "duration": "15 मि",
         "progress": 0
       },
       {
         "slug": "personal-hygiene",
-        "title": "Personal Hygiene",
-        "desc": "Simple daily habits to stay clean, healthy, and confident.",
-        "duration": "12 min",
+        "title": "वैयक्तिक स्वच्छता",
+        "desc": "स्वच्छ, निरोगी आणि आत्मविश्वासपूर्ण राहण्यासाठी सोप्या दैनंदिन सवयी.",
+        "duration": "12 मि",
         "progress": 100
       },
       {
         "slug": "mental-wellbeing",
-        "title": "Mental Wellbeing",
-        "desc": "Manage emotions, stress, and build positive self-esteem.",
-        "duration": "22 min",
+        "title": "मानसिक स्वास्थ्य",
+        "desc": "भावना आणि तणाव सांभाळा तसेच सकारात्मक आत्मविश्वास वाढवा.",
+        "duration": "22 मि",
         "progress": 0
       },
       {
         "slug": "nutrition-health",
-        "title": "Nutrition & Health",
-        "desc": "Iron, calcium, and the nutrients your body needs to thrive.",
-        "duration": "16 min",
+        "title": "पोषण आणि आरोग्य",
+        "desc": "लोह, कॅल्शियम आणि तुमच्या शरीराला आवश्यक पोषक तत्त्वे.",
+        "duration": "16 मि",
         "progress": 0
       },
       {
         "slug": "safety-consent",
-        "title": "Safety & Consent",
-        "desc": "Know your rights, understand consent, and stay safe.",
-        "duration": "20 min",
+        "title": "सुरक्षा आणि संमती",
+        "desc": "तुमचे हक्क जाणून घ्या, संमती समजून घ्या आणि सुरक्षित राहा.",
+        "duration": "20 मि",
         "progress": 0
       }
     ],
@@ -456,46 +780,46 @@
     }
   },
   "Progress": {
-    "title": "My Progress 📊",
-    "subtitle": "Keep going — every lesson counts!",
+    "title": "माझी प्रगती 📊",
+    "subtitle": "पुढे जात राहा — प्रत्येक धडा महत्त्वाचा आहे!",
     "stats": [
       {
-        "label": "Day streak",
+        "label": "दिवसांचे सातत्य",
         "emoji": "🔥"
       },
       {
-        "label": "Modules done",
+        "label": "पूर्ण मॉड्यूल्स",
         "emoji": "📖"
       },
       {
-        "label": "Points",
+        "label": "गुण",
         "emoji": "⭐"
       }
     ],
-    "moduleProgressTitle": "Module Progress",
-    "badgesTitle": "Badges Earned 🏅",
+    "moduleProgressTitle": "मॉड्यूल प्रगती",
+    "badgesTitle": "मिळवलेले बॅज 🏅",
     "modules": [
       {
-        "title": "Personal Hygiene",
+        "title": "वैयक्तिक स्वच्छता",
         "pct": 100
       },
       {
-        "title": "Menstrual Health",
+        "title": "मासिक पाळीचे आरोग्य",
         "pct": 33
       }
     ],
     "badges": [
       {
-        "label": "First Step",
-        "desc": "Completed your first lesson"
+        "label": "पहिले पाऊल",
+        "desc": "तुमचा पहिला धडा पूर्ण केला"
       },
       {
-        "label": "On Fire",
-        "desc": "3-day learning streak"
+        "label": "सतत प्रगती",
+        "desc": "३ दिवसांचे शिकण्याचे सातत्य"
       },
       {
-        "label": "Hygiene Hero",
-        "desc": "Finished Hygiene module"
+        "label": "स्वच्छता नायक",
+        "desc": "स्वच्छता मॉड्यूल पूर्ण केले"
       }
     ],
     "demoValues": {
@@ -505,77 +829,77 @@
     }
   },
   "Settings": {
-    "title": "Settings ⚙️",
-    "subtitle": "Customise your Sakhi AI experience.",
-    "saved": "✓ Settings saved!",
-    "languageTitle": "Language",
-    "languageDesc": "Choose the language Sakhi talks to you in.",
-    "saveLanguage": "Save language",
-    "notificationsTitle": "Notifications",
-    "notificationsDesc": "Get gentle reminders to continue learning.",
-    "dailyReminder": "Daily learning reminder",
-    "dailyReminderDesc": "A soft nudge to keep your streak going.",
-    "accountTitle": "Account",
-    "accountEmail": "Account email",
-    "signOut": "Sign out",
-    "highContrastTitle": "Display",
-    "highContrastDesc": "Increase text and border contrast for easier reading.",
-    "highContrastLabel": "High contrast mode",
-    "notificationsSwitchLabel": "Toggle daily learning reminder"
+    "title": "सेटिंग्ज ⚙️",
+    "subtitle": "तुमचा सखी AI अनुभव तुमच्या आवडीनुसार सानुकूलित करा.",
+    "saved": "✓ सेटिंग्ज जतन झाल्या!",
+    "languageTitle": "भाषा",
+    "languageDesc": "सखीने तुमच्याशी कोणत्या भाषेत बोलावे ते निवडा.",
+    "saveLanguage": "भाषा जतन करा",
+    "notificationsTitle": "सूचना",
+    "notificationsDesc": "शिकणे सुरू ठेवण्यासाठी सौम्य स्मरणपत्रे मिळवा.",
+    "dailyReminder": "दैनिक शिक्षण स्मरणपत्र",
+    "dailyReminderDesc": "तुमचे सातत्य टिकवून ठेवण्यासाठी एक छोटी आठवण.",
+    "accountTitle": "खाते",
+    "accountEmail": "खात्याचा ईमेल",
+    "signOut": "साइन आउट",
+    "highContrastTitle": "डिस्प्ले",
+    "highContrastDesc": "वाचन सोपे होण्यासाठी मजकूर आणि बॉर्डरचा कॉन्ट्रास्ट वाढवा.",
+    "highContrastLabel": "उच्च कॉन्ट्रास्ट मोड",
+    "notificationsSwitchLabel": "दैनिक शिक्षण स्मरणपत्र चालू किंवा बंद करा"
   },
   "Profile": {
-    "title": "My Profile 👤",
-    "subtitle": "Manage your personal information and preferences.",
-    "editTitle": "Edit Profile",
-    "saved": "✓ Profile updated successfully!",
-    "displayName": "Display name",
-    "namePlaceholder": "Your name",
-    "emailLabel": "Email address",
-    "emailHint": "Email cannot be changed.",
-    "saveChanges": "Save changes",
-    "ageGroup": "Age group",
-    "language": "Language",
+    "title": "माझे प्रोफाइल 👤",
+    "subtitle": "तुमची वैयक्तिक माहिती आणि प्राधान्ये व्यवस्थापित करा.",
+    "editTitle": "प्रोफाइल संपादित करा",
+    "saved": "✓ प्रोफाइल यशस्वीरित्या अद्यतनित झाले!",
+    "displayName": "प्रदर्शित नाव",
+    "namePlaceholder": "तुमचे नाव",
+    "emailLabel": "ईमेल पत्ता",
+    "emailHint": "ईमेल बदलता येत नाही.",
+    "saveChanges": "बदल जतन करा",
+    "ageGroup": "वयोगट",
+    "language": "भाषा",
     "ageGroups": {
-      "10-13": "10–13 years",
-      "14-18": "14–18 years",
-      "18+": "18+ years",
-      "caregiver": "Caregiver / Mother"
+      "10-13": "10–13 वर्षे",
+      "14-18": "14–18 वर्षे",
+      "18+": "18+ वर्षे",
+      "caregiver": "पालक / आई"
     },
-    "ageGroupHint": "तुम्हाला सर्वात चांगले वर्णन करणारा गट निवडा।",
-    "languageHint": "सखीसाठी तुमची पसंतीची भाषा निवडा।"
+    "ageGroupHint": "तुम्हाला सर्वात चांगले वर्णन करणारा गट निवडा.",
+    "languageHint": "सखीसाठी तुमची पसंतीची भाषा निवडा."
   },
   "Notifications": {
-    "badge": "Notifications center",
-    "title": "Stay on top of lessons, reminders, and safety updates.",
-    "subtitle": "This is your single place for new lesson prompts, Sakhi replies, progress updates, and account messages.",
-    "unread": "Unread",
-    "lessonItems": "Lesson items",
-    "safetyAlerts": "Safety alerts",
-    "markAllRead": "Mark all as read",
-    "clearRead": "Clear read items",
-    "openChat": "Open Sakhi chat",
-    "emptyTitle": "You are all caught up.",
-    "emptyDesc": "There are no notifications in this filter right now. Check lessons, chat replies, or safety updates later.",
-    "exploreLessons": "Explore lessons",
-    "new": "New",
-    "markRead": "Mark read",
-    "overviewTitle": "Quick overview",
-    "overviewUnread": "Unread items",
-    "overviewFocus": "Current focus",
-    "overviewFocusDesc": "Lessons, chat replies, and safety reminders",
-    "shortcutsTitle": "Shortcuts",
-    "shortcutLearn": "Continue learning",
-    "shortcutProgress": "Review progress",
-    "shortcutHelp": "Get support",
-    "safetyTitle": "Safety note",
-    "safetyDesc": "Sensitive health information should stay private. If you are using a shared device, clear your browser history after reading.",
+    "badge": "सूचना केंद्र",
+    "title": "धडे, स्मरणपत्रे आणि सुरक्षा अद्यतनांबाबत अद्ययावत राहा.",
+    "subtitle": "नवीन धड्यांचे संकेत, सखीची उत्तरे, प्रगती अद्यतने आणि खात्याशी संबंधित संदेशांसाठी हे तुमचे एकमेव ठिकाण आहे.",
+    "unread": "न वाचलेल्या",
+    "lessonItems": "धड्यांशी संबंधित",
+    "safetyAlerts": "सुरक्षा सूचना",
+    "markAllRead": "सर्व वाचल्याचे चिन्हांकित करा",
+    "clearRead": "वाचलेल्या काढून टाका",
+    "openChat": "सखी चॅट उघडा",
+    "emptyTitle": "सर्व सूचना वाचून झाल्या आहेत.",
+    "emptyDesc": "सध्या या फिल्टरमध्ये कोणत्याही सूचना नाहीत. धडे, चॅट उत्तरे किंवा सुरक्षा अद्यतने नंतर तपासा.",
+    "exploreLessons": "धडे पहा",
+    "new": "नवीन",
+    "markRead": "वाचलेले चिन्हांकित करा",
+    "overviewTitle": "जलद आढावा",
+    "overviewUnread": "न वाचलेल्या सूचना",
+    "overviewFocus": "सध्याचे लक्ष",
+    "overviewFocusDesc": "धडे, चॅट उत्तरे आणि सुरक्षा स्मरणपत्रे",
+    "shortcutsTitle": "शॉर्टकट्स",
+    "shortcutLearn": "शिकणे सुरू ठेवा",
+    "shortcutProgress": "प्रगती पहा",
+    "shortcutHelp": "मदत मिळवा",
+    "safetyTitle": "सुरक्षा सूचना",
+    "safetyDesc": "संवेदनशील आरोग्य माहिती खाजगी ठेवा. तुम्ही सामायिक डिव्हाइस वापरत असल्यास वाचल्यानंतर ब्राउझर इतिहास साफ करा.",
     "filters": {
-      "all": "All",
-      "updates": "Updates",
-      "lessons": "Lessons",
-      "chat": "Chat",
-      "safety": "Safety",
-      "account": "Account"
+      "all": "सर्व",
+      "updates": "अद्यतने",
+      "lessons": "धडे",
+      "chat": "चॅट",
+      "safety": "सुरक्षा",
+      "account": "खाते"
     },
     "items": [
       {
@@ -1023,81 +1347,81 @@
     ]
   },
   "LearnDetail": {
-    "backToModules": "← Back to modules",
-    "lessonsCompleted": "{completed} of {total} lessons completed",
-    "continueLearning": "Continue learning",
-    "startLesson": "Start lesson · {duration}",
-    "defaultTitle": "Health Module",
-    "defaultDesc": "Learn about this important health topic at your own pace.",
+    "backToModules": "← मॉड्यूल्सकडे परत जा",
+    "lessonsCompleted": "{total} पैकी {completed} धडे पूर्ण झाले",
+    "continueLearning": "शिकणे सुरू ठेवा",
+    "startLesson": "धडा सुरू करा · {duration}",
+    "defaultTitle": "आरोग्य मॉड्यूल",
+    "defaultDesc": "हा महत्त्वाचा आरोग्य विषय तुमच्या सोयीने शिका.",
     "modules": {
       "menstrual-health": {
-        "title": "Menstrual Health",
-        "desc": "Understand your cycle, manage symptoms, and feel confident every month.",
+        "title": "मासिक पाळीचे आरोग्य",
+        "desc": "तुमचे चक्र समजून घ्या, लक्षणे सांभाळा आणि दर महिन्याला आत्मविश्वासाने राहा.",
         "lessons": [
           {
             "id": 1,
-            "title": "What is the menstrual cycle?",
-            "duration": "3 min",
+            "title": "मासिक पाळीचे चक्र म्हणजे काय?",
+            "duration": "3 मि",
             "done": true
           },
           {
             "id": 2,
-            "title": "The 4 phases of your cycle",
-            "duration": "4 min",
+            "title": "तुमच्या चक्राचे ४ टप्पे",
+            "duration": "4 मि",
             "done": true
           },
           {
             "id": 3,
-            "title": "Why do cramps happen?",
-            "duration": "3 min",
+            "title": "पोटदुखी किंवा क्रॅम्प्स का होतात?",
+            "duration": "3 मि",
             "done": false
           },
           {
             "id": 4,
-            "title": "Choosing the right period product",
-            "duration": "4 min",
+            "title": "योग्य पिरियड उत्पादनाची निवड",
+            "duration": "4 मि",
             "done": false
           },
           {
             "id": 5,
-            "title": "Tracking your period",
-            "duration": "3 min",
+            "title": "मासिक पाळीची नोंद कशी ठेवावी",
+            "duration": "3 मि",
             "done": false
           },
           {
             "id": 6,
-            "title": "When to see a doctor",
-            "duration": "2 min",
+            "title": "डॉक्टरांना कधी भेटावे",
+            "duration": "2 मि",
             "done": false
           }
         ]
       },
       "personal-hygiene": {
-        "title": "Personal Hygiene",
-        "desc": "Simple daily habits to stay clean, healthy, and confident.",
+        "title": "वैयक्तिक स्वच्छता",
+        "desc": "स्वच्छ, निरोगी आणि आत्मविश्वासपूर्ण राहण्यासाठी सोप्या दैनंदिन सवयी.",
         "lessons": [
           {
             "id": 1,
-            "title": "Daily hygiene basics",
-            "duration": "3 min",
+            "title": "दैनंदिन स्वच्छतेची मूलभूत तत्त्वे",
+            "duration": "3 मि",
             "done": true
           },
           {
             "id": 2,
-            "title": "Period hygiene tips",
-            "duration": "3 min",
+            "title": "मासिक पाळीतील स्वच्छतेच्या टिप्स",
+            "duration": "3 मि",
             "done": true
           },
           {
             "id": 3,
-            "title": "Skin and hair care",
-            "duration": "3 min",
+            "title": "त्वचा आणि केसांची काळजी",
+            "duration": "3 मि",
             "done": true
           },
           {
             "id": 4,
-            "title": "Building a hygiene routine",
-            "duration": "3 min",
+            "title": "स्वच्छतेची दैनंदिन दिनचर्या तयार करणे",
+            "duration": "3 मि",
             "done": true
           }
         ]
@@ -1106,26 +1430,26 @@
     "defaultLessons": [
       {
         "id": 1,
-        "title": "Introduction",
-        "duration": "3 min",
+        "title": "ओळख",
+        "duration": "3 मि",
         "done": false
       },
       {
         "id": 2,
-        "title": "Key concepts",
-        "duration": "4 min",
+        "title": "मुख्य संकल्पना",
+        "duration": "4 मि",
         "done": false
       },
       {
         "id": 3,
-        "title": "Practical tips",
-        "duration": "3 min",
+        "title": "व्यावहारिक टिप्स",
+        "duration": "3 मि",
         "done": false
       },
       {
         "id": 4,
-        "title": "Quiz",
-        "duration": "2 min",
+        "title": "प्रश्नमंजुषा",
+        "duration": "2 मि",
         "done": false
       }
     ]
@@ -1229,14 +1553,14 @@
     }
   },
   "Accessibility": {
-    "skipToMain": "Skip to main content",
-    "profileMenu": "Profile menu",
-    "closeMenu": "Close menu",
-    "sendMessage": "Send message",
-    "loading": "Loading",
-    "highContrast": "High contrast mode",
-    "highContrastDesc": "Increase text and border contrast for easier reading.",
-    "reducedMotionNote": "Animations are reduced based on your system preferences."
+    "skipToMain": "मुख्य मजकुराकडे जा",
+    "profileMenu": "प्रोफाइल मेनू",
+    "closeMenu": "मेनू बंद करा",
+    "sendMessage": "संदेश पाठवा",
+    "loading": "लोड होत आहे",
+    "highContrast": "उच्च कॉन्ट्रास्ट मोड",
+    "highContrastDesc": "वाचन सोपे होण्यासाठी मजकूर आणि बॉर्डरचा कॉन्ट्रास्ट वाढवा.",
+    "reducedMotionNote": "तुमच्या सिस्टीम प्राधान्यांनुसार ॲनिमेशन कमी केले आहेत."
   },
   "Wellness": {
     "checkin": {
@@ -1446,5 +1770,67 @@
   },
   "A11y": {
     "sendMessage": "संदेश पाठवा"
+  },
+  "CycleTracker": {
+    "loading": "चक्र माहिती लोड होत आहे…",
+    "cycleDay": "चक्राचा दिवस",
+    "noActiveCycle": "सध्या सक्रिय चक्र नाही",
+    "startedOn": "सुरुवात तारीख",
+    "logToStart": "तुमच्या चक्राचा दिवस पाहण्यासाठी मासिक पाळी नोंदवा.",
+    "logPeriod": "मासिक पाळी नोंदवा",
+    "calendar": {
+      "title": "चक्र कॅलेंडर",
+      "comingSoon": "संपूर्ण कॅलेंडर लवकरच उपलब्ध होईल. सध्या तुम्ही मासिक पाळी नोंदवून अंदाज पाहू शकता."
+    },
+    "logForm": {
+      "title": "मासिक पाळी नोंदवा",
+      "startDate": "तुमची मासिक पाळी कधी सुरू झाली?",
+      "cancel": "रद्द करा",
+      "save": "जतन करा",
+      "errorRequired": "कृपया सुरुवात तारीख निवडा.",
+      "errorFuture": "सुरुवात तारीख भविष्यातील असू शकत नाही.",
+      "errorSubmit": "तुमची मासिक पाळीची नोंद जतन करता आली नाही. कृपया पुन्हा प्रयत्न करा."
+    },
+    "history": {
+      "title": "चक्र इतिहास",
+      "viewAll": "सर्व पहा",
+      "days": "दिवस",
+      "current": "सध्याचे"
+    },
+    "statistics": {
+      "title": "तुमचा चक्र नमुना",
+      "avgCycle": "सरासरी चक्र",
+      "avgPeriod": "सरासरी मासिक पाळी",
+      "variation": "बदल",
+      "tracked": "नोंदवलेली चक्रे",
+      "days": "दिवस"
+    },
+    "emptyState": {
+      "NO_DATA": {
+        "title": "तुमच्या चक्राची नोंद सुरू करा",
+        "description": "चक्र इतिहास तयार करण्यासाठी तुमच्या मासिक पाळीचा पहिला दिवस नोंदवा."
+      },
+      "INSUFFICIENT": {
+        "title": "नोंद सुरू ठेवा",
+        "description": "सखीकडे अधिक चक्र इतिहास असल्यास तुमचे अंदाज अधिक अचूक होतात."
+      },
+      "LIMITED": {
+        "title": "तुमचा नमुना समजून घेत आहे",
+        "description": "तुमच्या अंदाजांची खात्री वाढवण्यासाठी आणखी काही चक्रे नोंदवा."
+      },
+      "logFirstPeriod": "पहिली मासिक पाळी नोंदवा"
+    },
+    "estimates": {
+      "nextPeriod": "अंदाजित पुढील मासिक पाळी",
+      "ovulation": "अंदाजित ओव्यूलेशन",
+      "lowConfidence": "कमी खात्रीचा अंदाज"
+    },
+    "fertileWindow": {
+      "title": "अंदाजित फलन कालावधी"
+    },
+    "disclaimer": {
+      "note": "टीप",
+      "text": "चक्रावर आधारित अंदाज अनिश्चित असू शकतात आणि त्यांचा वापर विश्वसनीय गर्भनिरोधक पद्धत म्हणून करू नये."
+    }
   }
 }

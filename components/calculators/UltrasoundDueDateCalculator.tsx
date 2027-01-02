@@ -1,37 +1,21 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useCallback } from "react";
 import { ScanLine, CheckCircle2, Info, Sparkles } from "lucide-react";
-import { calculatorsApi, type UltrasoundDueDateResult } from "@/lib/calculators-api";
+import { calculatorsApi, localToday } from "@/lib/calculators-api";
+import { useCalculation } from "./useCalculation";
 import { CalculatorLayout } from "./CalculatorLayout";
 import { FloStepper, FloTrimesterBar } from "./FloCalculatorWidgets";
 
 export function UltrasoundDueDateCalculator() {
-  const todayStr = new Date().toISOString().split("T")[0];
+  const todayStr = localToday();
   const [ultrasoundDate, setUltrasoundDate] = useState(todayStr);
   const [weeks, setWeeks] = useState(10);
   const [days, setDays] = useState(0);
   const [crlMm, setCrlMm] = useState<number | undefined>(undefined);
-  const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<UltrasoundDueDateResult | null>(null);
-
-  const handleCalculate = async (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    setLoading(true);
-    try {
-      const data = await calculatorsApi.calculateUltrasoundDueDate(ultrasoundDate, weeks, days, crlMm);
-      setResult(data);
-    } catch (err) {
-      console.error("Ultrasound due date calculation failed", err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    handleCalculate();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ultrasoundDate, weeks, days, crlMm]);
+  const { loading, result, formRef, handleCalculate } = useCalculation(
+    useCallback(() => calculatorsApi.calculateUltrasoundDueDate(ultrasoundDate, weeks, days, crlMm), [ultrasoundDate, weeks, days, crlMm]),
+  );
 
   const formatDateDisplay = (dateStr: string) => {
     const d = new Date(dateStr + "T00:00:00");
@@ -85,7 +69,7 @@ export function UltrasoundDueDateCalculator() {
             <p className="text-xs text-ink/65 mt-0.5">Enter findings from your sonography report.</p>
           </div>
 
-          <form onSubmit={handleCalculate} className="space-y-5">
+          <form ref={formRef} onSubmit={handleCalculate} className="space-y-5">
             <div>
               <label htmlFor="scanDate" className="block text-xs font-semibold uppercase tracking-wider text-ink/75 mb-1.5">
                 Date Ultrasound Was Performed

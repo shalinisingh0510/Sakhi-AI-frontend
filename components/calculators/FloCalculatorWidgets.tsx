@@ -1,5 +1,6 @@
 "use client";
 
+import { localDateKey, localToday } from "@/lib/calculators-api";
 import React from "react";
 import { Minus, Plus, Calendar as CalendarIcon, Baby } from "lucide-react";
 
@@ -150,7 +151,8 @@ export function FloCycleCalendar({
   }
 
   const dateMap = new Map<string, DayClassification>();
-  const baseTimestamp = new Date(lastPeriodDate + "T00:00:00").getTime();
+  const today = localToday();
+  const baseTimestamp = Date.parse(lastPeriodDate);
   const dayMs = 86400000;
 
   for (let c = 0; c < 6; c++) {
@@ -251,9 +253,9 @@ export function FloCycleCalendar({
                 ))}
 
                 {mObj.days.map((d) => {
-                  const dateStr = d.toISOString().split("T")[0];
+                  const dateStr = localDateKey(d);
                   const info = dateMap.get(dateStr);
-                  const isToday = new Date().toISOString().split("T")[0] === dateStr;
+                  const isToday = today === dateStr;
 
                   let cellClasses = "relative flex h-8 w-8 items-center justify-center rounded-xl font-medium transition-all mx-auto ";
 

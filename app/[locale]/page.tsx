@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { SignatureBrand } from "@/components/layout/SignatureBrand";
 import { useState, FormEvent } from "react";
 import Link from "next/link";
@@ -44,101 +45,109 @@ interface QuestionAnswer {
   audioText: string;
 }
 
-const TRY_OUT_QUESTIONS: QuestionAnswer[] = [
-  {
-    id: "q1",
-    question: "Why do periods happen?",
-    paragraphs: [
-      "Think of your uterus (womb) as building a soft, cozy nest each month with nutrients and tiny blood vessels, preparing in case you are ready to grow a baby.",
-      "When you are not pregnant, the body naturally cleans house! That soft lining gently detaches and leaves through the vagina over 3 to 7 days. It is not dirty blood—it is proof your reproductive system is active and healthy.",
-    ],
-    facts: [
-      "🩸 Normal loss is only about 2 to 3 tablespoons",
-      "⏱ Natural rhythm repeats every 21 to 35 days",
-    ],
-    audioText:
-      "पीरियड्स शरीर की एक बहुत ही स्वाभाविक प्रक्रिया है। हर महीने गर्भाशय एक नरम परत तैयार करता है। जब गर्भधारण नहीं होता, तो शरीर इस परत को साफ कर देता है। यह गंदा खून नहीं, बल्कि स्वस्थ शरीर का संकेत है।",
-  },
-  {
-    id: "q2",
-    question: "What should I know before my first period?",
-    paragraphs: [
-      "Your first period (menarche) usually arrives between ages 9 and 15. You might notice brownish discharge or light spotting a few months before your first flow.",
-      "Always keep an emergency kit in your school bag with two pads, spare underwear, and wet wipes. Remember, it is a milestone celebrating your body's growth—there is nothing to whisper about or fear.",
-    ],
-    facts: [
-      "🎒 Emergency school pouch checklist included",
-      "🌸 Average onset age in India is 12.4 years",
-    ],
-    audioText:
-      "पहला पीरियड आमतौर पर 9 से 15 साल की उम्र में आता है। स्कूल बैग में हमेशा दो पैड और एक अतिरिक्त अंडरवियर का छोटा पाउच रखें। यह आपके बड़े होने का एक सुंदर पड़ाव है, जिससे डरने की कोई ज़रूरत नहीं है।",
-  },
-  {
-    id: "q3",
-    question: "Is irregular cycle normal at age 14?",
-    paragraphs: [
-      "Yes! In the first 2 to 3 years after your first period, your brain (hypothalamus) and ovaries are still learning to synchronize their hormone signals.",
-      "Skipping a month or having cycles ranging anywhere between 21 and 45 days is extremely common during teenage years. Track your dates to understand your natural pattern.",
-    ],
-    facts: [
-      "📊 70%+ teen girls experience irregular cycles early on",
-      "🗓️ Synchronization typically stabilizes by age 17-18",
-    ],
-    audioText:
-      "हाँ, 14 साल की उम्र में अनियमित पीरियड होना बिल्कुल सामान्य है। पहले दो से तीन साल शरीर के हार्मोन्स तालमेल बिठाना सीख रहे होते हैं। अपने कैलेंडर में तारीखें नोट करते रहें।",
-  },
-];
+function questions(t: ReturnType<typeof useTranslations<"HomeUI">>): QuestionAnswer[] {
+  return [
+    {
+      id: "q1",
+      question: t("periodsQuestion"),
+      paragraphs: [
+        t("periodsIntro"),
+        t("periodsBody"),
+      ],
+      facts: [
+        t("periodsFact"),
+        t("periodsNote"),
+      ],
+      audioText:
+        t("periodsAudio"),
+    },
+    {
+      id: "q2",
+      question: t("firstPeriodQuestion"),
+      paragraphs: [
+        t("firstPeriodIntro"),
+        t("firstPeriodBody"),
+      ],
+      facts: [
+        t("firstPeriodFact"),
+        t("firstPeriodNote"),
+      ],
+      audioText:
+        t("firstPeriodAudio"),
+    },
+    {
+      id: "q3",
+      question: t("irregularQuestion"),
+      paragraphs: [
+        t("irregularIntro"),
+        t("irregularBody"),
+      ],
+      facts: [
+        t("irregularFact"),
+        t("irregularNote"),
+      ],
+      audioText:
+        t("irregularAudio"),
+    },
+  ];
+}
 
-const CORE_TOPICS = [
-  {
-    title: "Puberty & Changes",
-    description: "Growth spurts, mood swings, skin changes, and emotional shifts explained with gentle biology.",
-    duration: "4 min read",
-    tag: "EN • HI • TA",
-    icon: User,
-    color: "from-pink-500/20 to-rose-500/10 text-pink-700",
-    slug: "puberty-changes",
-  },
-  {
-    title: "First Period (Menarche)",
-    description: "What to pack in your school pouch, how to wear a pad, and talking to your mom or teacher.",
-    duration: "6 min read",
-    tag: "Audio Ready",
-    icon: Droplet,
-    color: "from-berry/20 to-purple-500/10 text-berry",
-    slug: "first-period",
-  },
-  {
-    title: "Cycle Tracking",
-    description: "Understanding phases: follicular, ovulation, luteal, and why early cycles are fluctuating.",
-    duration: "5 min read",
-    tag: "Interactive",
-    icon: Calendar,
-    color: "from-rose/20 to-orange-500/10 text-rose",
-    slug: "cycle-tracking",
-  },
-  {
-    title: "Intimate Wellness",
-    description: "Gentle hygiene routines, fabric choices, dealing with discharge, and urinary tract care.",
-    duration: "3 min read",
-    tag: "EN • BN • TE",
-    icon: Sparkles,
-    color: "from-emerald-500/20 to-teal-500/10 text-emerald-800",
-    slug: "intimate-wellness",
-  },
-  {
-    title: "Myths vs. Facts",
-    description: "Busting traditional taboos about foods, hair washing, pickles, and religious taboos.",
-    duration: "4 min read",
-    tag: "Mythbuster",
-    icon: Lightbulb,
-    color: "from-amber-500/20 to-yellow-500/10 text-amber-800",
-    slug: "myths-facts",
-  },
-];
+function coreTopics(t: ReturnType<typeof useTranslations<"HomeUI">>) {
+  return [
+    {
+      title: t("pubertyTopic"),
+      description: t("pubertyDescription"),
+      duration: t("pubertyDuration"),
+      tag: t("pubertyTag"),
+      icon: User,
+      color: "from-pink-500/20 to-rose-500/10 text-pink-700",
+      slug: "puberty-changes",
+    },
+    {
+      title: t("menarcheTopic"),
+      description: t("menarcheDescription"),
+      duration: t("menarcheDuration"),
+      tag: t("menarcheTag"),
+      icon: Droplet,
+      color: "from-berry/20 to-purple-500/10 text-berry",
+      slug: "first-period",
+    },
+    {
+      title: t("cycleTopic"),
+      description: t("cycleDescription"),
+      duration: t("cycleDuration"),
+      tag: t("cycleTag"),
+      icon: Calendar,
+      color: "from-rose/20 to-orange-500/10 text-rose",
+      slug: "cycle-tracking",
+    },
+    {
+      title: t("hygieneTopic"),
+      description: t("hygieneDescription"),
+      duration: t("hygieneDuration"),
+      tag: t("hygieneTag"),
+      icon: Sparkles,
+      color: "from-emerald-500/20 to-teal-500/10 text-emerald-800",
+      slug: "intimate-wellness",
+    },
+    {
+      title: t("mythsTopic"),
+      description: t("mythsDescription"),
+      duration: t("mythsDuration"),
+      tag: t("mythsTag"),
+      icon: Lightbulb,
+      color: "from-amber-500/20 to-yellow-500/10 text-amber-800",
+      slug: "myths-facts",
+    },
+  ];
+}
 
 export default function HomePage() {
+  const t = useTranslations("HomeUI");
+  const locale = useLocale();
   const router = useRouter();
+  const questionsList = questions(t);
+  const topics = coreTopics(t);
   const { openAuthModal } = useAuthModalStore();
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -156,7 +165,7 @@ export default function HomePage() {
   // Video modal preview state
   const [activeVideo, setActiveVideo] = useState<{ title: string; desc: string } | null>(null);
 
-  const activeQuestion = TRY_OUT_QUESTIONS.find((q) => q.id === activeQuestionId) || TRY_OUT_QUESTIONS[0];
+  const activeQuestion = questionsList.find((q) => q.id === activeQuestionId) || questionsList[0];
 
   const handleSearchSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -169,14 +178,14 @@ export default function HomePage() {
 
   const playSpeech = (text: string, isHindi = true, onFinish?: () => void) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) {
-      alert("Audio speech synthesis is not supported on your browser.");
+      alert(t("unsupported"));
       if (onFinish) onFinish();
       return;
     }
 
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = isHindi ? "hi-IN" : "en-US";
+    utterance.lang = locale === "mr" ? "mr-IN" : isHindi ? "hi-IN" : "en-US";
     utterance.rate = 0.95;
     utterance.pitch = 1.05;
 
@@ -197,7 +206,7 @@ export default function HomePage() {
     } else {
       setHeroAudioPlaying(true);
       playSpeech(
-        "हाँ प्यारी बहन, पहली बार हल्का ऐंठन और खिंचाव होना बिल्कुल स्वाभाविक है। गुनगुने पानी की सिकाई और हल्का आराम आपको तुरंत राहत देगा।",
+        t("heroAudio"),
         true,
         () => setHeroAudioPlaying(false)
       );
@@ -243,42 +252,42 @@ export default function HomePage() {
           </Link>
 
           {/* Navigation Center Links */}
-          <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-1.5 text-xs font-semibold text-slate-700">
+          <nav aria-label={t("nav")} className="hidden lg:flex items-center gap-1.5 text-xs font-semibold text-slate-700">
             <Link
               href="/"
               className="rounded-full bg-blush/60 px-3.5 py-1.5 text-berry transition-all hover:bg-blush"
             >
-              Home
+              {t("home")}
             </Link>
             <Link
               href="/learn"
               className="rounded-full px-3.5 py-1.5 transition-all hover:bg-peach/40 hover:text-berry"
             >
-              Learn &amp; Topics
+              {t("learn")}
             </Link>
             <Link
               href="/chat"
               className="rounded-full px-3.5 py-1.5 transition-all hover:bg-peach/40 hover:text-berry"
             >
-              AI Sakhi
+              {t("assistant")}
             </Link>
             <Link
               href="/learn?type=VIDEO"
               className="rounded-full px-3.5 py-1.5 transition-all hover:bg-peach/40 hover:text-berry"
             >
-              Video Hub
+              {t("video")}
             </Link>
             <Link
               href="/caregivers"
               className="rounded-full px-3.5 py-1.5 transition-all hover:bg-peach/40 hover:text-berry"
             >
-              Caregivers
+              {t("caregivers")}
             </Link>
             <Link
               href="/about"
               className="rounded-full px-3.5 py-1.5 transition-all hover:bg-peach/40 hover:text-berry"
             >
-              About
+              {t("about")}
             </Link>
           </nav>
 
@@ -288,7 +297,7 @@ export default function HomePage() {
             <form onSubmit={handleSearchSubmit} className="relative hidden md:block">
               <input
                 type="text"
-                placeholder="Search health topics..."
+                placeholder={t("search")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-48 xl:w-64 rounded-full border border-peach/80 bg-slate-50/80 py-1.5 pl-8 pr-3 text-xs font-medium text-ink placeholder:text-slate-400 outline-none transition-all hover:bg-white focus:w-72 focus:border-berry focus:bg-white focus:ring-1 focus:ring-berry/20"
@@ -308,7 +317,7 @@ export default function HomePage() {
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-berry/10 text-[11px] font-bold text-berry">
                 <User className="h-3.5 w-3.5" />
               </span>
-              <span>Sign In</span>
+              <span>{t("signIn")}</span>
             </button>
           </div>
         </div>
@@ -317,21 +326,21 @@ export default function HomePage() {
       {/* 2. HERO SECTION (Matches Stitch Screenshot 1) */}
       <section className="mx-auto max-w-7xl px-4 py-6 sm:px-8">
         <div className="signature-cover signature-intro">
-          <span className="text-xs uppercase font-bold tracking-widest">Health &amp; learning for women</span>
-          <h1>Get to know<br /><em>your rhythm.</em></h1>
-          <p>Follow your cycle, make sense of daily changes and learn about your body with Sakhi.</p>
+          <span className="text-xs uppercase font-bold tracking-widest">{t("eyebrow")}</span>
+          <h1>{t("heroStart")}<br /><em>{t("heroEnd")}</em></h1>
+          <p>{t("intro")}</p>
           <div className="flex flex-wrap gap-3">
-            <Link href="/register">Get started <ArrowRight size={17} /></Link>
-            <Link href="/learn">Start Learning</Link>
-            <Link href="/chat">Talk to Sakhi</Link>
+            <Link href="/register">{t("start")} <ArrowRight size={17} /></Link>
+            <Link href="/learn">{t("startLearning")}</Link>
+            <Link href="/chat">{t("talk")}</Link>
           </div>
         </div>
         <div className="mt-8">
           <div className="grid items-center gap-6 lg:grid-cols-12">
             <div className="lg:col-span-7 signature-story">
-              <h2>Start with a question.</h2>
-              <p>Explore a topic, listen to a sample answer or start a conversation in your own words.</p>
-              <Link href="/chat" className="font-semibold underline">Ask Sakhi</Link>
+              <h2>{t("questionTitle")}</h2>
+              <p>{t("questionIntro")}</p>
+              <Link href="/chat" className="font-semibold underline">{t("ask")}</Link>
             </div>
             {/* Right Hero Card: Sakhi AI Companion Interactive Card */}
             <div className="lg:col-span-5">
@@ -343,13 +352,13 @@ export default function HomePage() {
                       🌸
                     </div>
                     <div>
-                      <h2 className="text-sm font-bold text-ink">Sakhi AI Companion</h2>
-                      <p className="text-[11px] text-slate-500 font-medium">Active in English &amp; हिंदी (Hindi)</p>
+                      <h2 className="text-sm font-bold text-ink">{t("companion")}</h2>
+                      <p className="text-[11px] text-slate-500 font-medium">{t("active")}</p>
                     </div>
                   </div>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    Online
+                    {t("online")}
                   </span>
                 </div>
 
@@ -358,10 +367,10 @@ export default function HomePage() {
                   {/* User Bubble */}
                   <div className="rounded-2xl rounded-tr-xs bg-peach/40 p-3.5 text-xs text-ink">
                     <p className="font-medium text-slate-800 leading-relaxed">
-                      &ldquo;दीदी, क्या पहली बार पीरियड्स के वक्त पेट में दर्द होना सामान्य है?&rdquo;
+                      {t("sampleQuestion")}
                     </p>
                     <div className="mt-1.5 text-right text-[10px] text-slate-400 font-medium">
-                      14:20 • English &amp; Hindi
+                      {t("sampleTime")}
                     </div>
                   </div>
 
@@ -369,16 +378,16 @@ export default function HomePage() {
                   <div className="rounded-2xl rounded-tl-xs border border-purple-100 bg-[#FCF8FA] p-4 text-xs text-ink space-y-2.5">
                     <div className="flex items-center gap-1.5 font-bold text-berry">
                       <span>💜</span>
-                      <span>Sakhi&apos;s Gentle Answer</span>
+                      <span>{t("answer")}</span>
                     </div>
 
                     <p className="text-slate-700 leading-relaxed">
-                      हाँ प्यारी बहन, पहली बार हल्का ऐंठन और खिंचाव होना बिल्कुल स्वाभाविक है। आपके शरीर में हार्मोन्स गर्भाशय की परत को तैयार करते हैं।
+                      {t("sampleAnswer")}
                     </p>
 
                     {/* Quick Relief Box */}
                     <div className="rounded-xl border border-amber-200/60 bg-amber-50/70 p-2.5 text-[11px] font-medium text-amber-900 leading-snug">
-                      <strong>💡 Quick Relief:</strong> गुनगुने पानी की सिकाई और हल्का आराम तुरंत राहत देता है।
+                      <strong>{t("relief")}</strong> {t("reliefText")}
                     </div>
 
                     {/* Card Footer: Audio & Verification */}
@@ -391,18 +400,18 @@ export default function HomePage() {
                         {heroAudioPlaying ? (
                           <>
                             <VolumeX className="h-3.5 w-3.5 text-rose animate-pulse" />
-                            <span>Stop audio</span>
+                            <span>{t("stop")}</span>
                           </>
                         ) : (
                           <>
                             <Volume2 className="h-3.5 w-3.5 text-berry" />
-                            <span>Listen to audio</span>
+                            <span>{t("listen")}</span>
                           </>
                         )}
                       </button>
                       <span className="inline-flex items-center gap-1 text-slate-500 font-medium">
                         <CheckCircle2 className="h-3 w-3 text-emerald-600" />
-                        Verified by Gynecologists
+                        {t("verified")}
                       </span>
                     </div>
                   </div>
@@ -410,21 +419,21 @@ export default function HomePage() {
 
                 {/* Tap to Ask Sakhi Prompt Pills */}
                 <div className="mt-4 pt-3 border-t border-peach/50">
-                  <div className="text-[11px] font-bold text-slate-500 mb-2">Tap to ask Sakhi:</div>
+                  <div className="text-[11px] font-bold text-slate-500 mb-2">{t("askTitle")}</div>
                   <div className="flex flex-wrap gap-2">
                     <Link
-                      href="/chat?prompt=First Period prep checklist"
+                      href={`/chat?prompt=${encodeURIComponent(t("checklist"))}`}
                       className="inline-flex items-center gap-1.5 rounded-full border border-peach bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs hover:border-berry/30 hover:bg-peach/20 hover:text-berry transition-all"
                     >
                       <span>🌸</span>
-                      <span>First Period prep checklist</span>
+                      <span>{t("checklist")}</span>
                     </Link>
                     <Link
-                      href="/chat?prompt=Is dark blood normal?"
+                      href={`/chat?prompt=${encodeURIComponent(t("darkBlood"))}`}
                       className="inline-flex items-center gap-1.5 rounded-full border border-peach bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs hover:border-berry/30 hover:bg-peach/20 hover:text-berry transition-all"
                     >
                       <span>🩸</span>
-                      <span>Is dark blood normal?</span>
+                      <span>{t("darkBlood")}</span>
                     </Link>
                   </div>
                 </div>
@@ -440,13 +449,13 @@ export default function HomePage() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <div className="text-xs font-bold uppercase tracking-widest text-berry">
-                EDUCATIONAL MODULES
+                {t("modules")}
               </div>
               <h2 className="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink tracking-tight">
-                Explore Core Health Topics
+                {t("topics")}
               </h2>
               <p className="mt-2 text-sm text-slate-500 max-w-xl">
-                Written with pediatricians, gynaecologists, and compassionate educators.
+                {t("writtenBy")}
               </p>
             </div>
 
@@ -454,14 +463,14 @@ export default function HomePage() {
               href="/learn"
               className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-berry hover:text-berry/80 hover:gap-2 transition-all"
             >
-              <span>View all 24 guides</span>
+              <span>{t("guides")}</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
           {/* 5 Topic Cards Row */}
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {CORE_TOPICS.map((topic) => {
+            {topics.map((topic) => {
               const Icon = topic.icon;
               return (
                 <Link
@@ -508,13 +517,13 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto">
             <div className="text-xs font-bold uppercase tracking-widest text-berry">
-              OUR CORE COMMITMENT
+              {t("commitment")}
             </div>
             <h2 className="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink tracking-tight">
-              Learn Without Fear or Shame
+              {t("learnFree")}
             </h2>
             <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-600">
-              Health literacy is every girl&apos;s birthright. We have redesigned feminine healthcare education around empathy, clarity, and deep cultural warmth.
+              {t("mission")}
             </p>
           </div>
 
@@ -526,15 +535,15 @@ export default function HomePage() {
                   <HeartHandshake className="h-6 w-6 text-berry" />
                 </div>
                 <h3 className="mt-5 font-display text-lg font-bold text-ink">
-                  1. Judgment-Free Companion
+                  {t("privacyTitle")}
                 </h3>
                 <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Ask anything without awkwardness or fear of being overheard. Whether it is menstrual cramps, unusual odor, or emotional changes, Sakhi listens with unconditional kindness.
+                  {t("privacyText")}
                 </p>
               </div>
               <div className="mt-6 inline-flex items-center gap-1.5 rounded-full bg-peach/40 px-3 py-1.5 text-xs font-semibold text-berry">
                 <ShieldCheck className="h-3.5 w-3.5" />
-                <span>Zero-judgment algorithmic safety</span>
+                <span>{t("safety")}</span>
               </div>
             </div>
 
@@ -545,15 +554,15 @@ export default function HomePage() {
                   <BookOpen className="h-6 w-6 text-purple-800" />
                 </div>
                 <h3 className="mt-5 font-display text-lg font-bold text-ink">
-                  2. Simple &amp; Illustrated
+                  {t("simpleTitle")}
                 </h3>
                 <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  No dense clinical jargon or intimidating Latin medical names. We translate anatomical biology into gentle, illustrated stories intuitive for ages 10 to 60+.
+                  {t("simpleText")}
                 </p>
               </div>
               <div className="mt-6 inline-flex items-center gap-1.5 rounded-full bg-purple-50 px-3 py-1.5 text-xs font-semibold text-purple-800">
                 <Sparkles className="h-3.5 w-3.5" />
-                <span>Visual storyboards &amp; infographics</span>
+                <span>{t("visual")}</span>
               </div>
             </div>
 
@@ -564,15 +573,15 @@ export default function HomePage() {
                   <Volume2 className="h-6 w-6 text-amber-800" />
                 </div>
                 <h3 className="mt-5 font-display text-lg font-bold text-ink">
-                  3. Audio &amp; Multilingual First
+                  {t("audioTitle")}
                 </h3>
                 <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Healthcare should never require high literacy. Tap to listen in Hindi, Bengali, Tamil, Telugu, Marathi, and Kannada with natural regional pronunciations and caring voices.
+                  {t("audioText")}
                 </p>
               </div>
               <div className="mt-6 inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-900">
                 <Volume2 className="h-3.5 w-3.5" />
-                <span>Human-calibrated spoken audio</span>
+                <span>{t("calibrated")}</span>
               </div>
             </div>
           </div>
@@ -584,20 +593,20 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <div className="text-xs font-bold uppercase tracking-widest text-berry">
-              TRY IT OUT
+              {t("tryOut")}
             </div>
             <h2 className="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink tracking-tight">
-              Curious? Click a question to see how Sakhi responds.
+              {t("curious")}
             </h2>
             <p className="mt-2 text-sm text-slate-500">
-              These are actual real questions asked by thousands of young girls in our health education workshops across India.
+              {t("workshops")}
             </p>
           </div>
 
           <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-10 items-start">
             {/* Left Question Selectors */}
             <div className="lg:col-span-5 space-y-3">
-              {TRY_OUT_QUESTIONS.map((item) => {
+              {questionsList.map((item) => {
                 const isActive = item.id === activeQuestionId;
                 return (
                   <button
@@ -626,7 +635,7 @@ export default function HomePage() {
                   <Mic className="h-4 w-4" />
                 </div>
                 <p className="leading-snug">
-                  You can also speak your questions into the microphone in your own language anytime.
+                  {t("microphone")}
                 </p>
               </div>
             </div>
@@ -644,7 +653,7 @@ export default function HomePage() {
                   </div>
                   <span className="inline-flex items-center gap-1 rounded-full bg-rose/15 px-3 py-1 text-xs font-semibold text-rose">
                     <CheckCircle2 className="h-3.5 w-3.5" />
-                    Sample answer
+                    {t("sample")}
                   </span>
                 </div>
 
@@ -678,12 +687,12 @@ export default function HomePage() {
                       {tryOutAudioPlaying ? (
                         <>
                           <VolumeX className="h-4 w-4 text-rose animate-pulse" />
-                          <span>Stop Audio</span>
+                          <span>{t("stopAudio")}</span>
                         </>
                       ) : (
                         <>
                           <Volume2 className="h-4 w-4 text-berry" />
-                          <span>Hear Hindi Audio</span>
+                          <span>{t("hear")}</span>
                         </>
                       )}
                     </button>
@@ -694,7 +703,7 @@ export default function HomePage() {
                       className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 font-semibold text-slate-700 border border-peach/80 shadow-2xs hover:bg-peach/20 transition-all"
                     >
                       <Share2 className="h-3.5 w-3.5 text-slate-500" />
-                      <span>{copiedShare ? "Link Copied!" : "Share Guide"}</span>
+                      <span>{copiedShare ? t("copied") : t("share")}</span>
                     </button>
                   </div>
 
@@ -709,14 +718,14 @@ export default function HomePage() {
                       }`}
                     >
                       <ThumbsUp className="h-3.5 w-3.5" />
-                      <span>Helpful ({helpfulCount[activeQuestion.id]})</span>
+                      <span>{t("helpful")}{helpfulCount[activeQuestion.id]})</span>
                     </button>
 
                     <Link
                       href={`/chat?prompt=${encodeURIComponent(activeQuestion.question)}`}
                       className="inline-flex items-center gap-1 text-xs font-bold text-berry hover:underline"
                     >
-                      <span>Ask Follow-up</span>
+                      <span>{t("followUp")}</span>
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
@@ -733,13 +742,13 @@ export default function HomePage() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <div className="text-xs font-bold uppercase tracking-widest text-berry">
-                VISUAL EXPLAINER HUB
+                {t("videos")}
               </div>
               <h2 className="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink tracking-tight">
-                Culturally Grounded Animated Videos
+                {t("videoTitle")}
               </h2>
               <p className="mt-2 text-sm text-slate-500">
-                Short, colorful stories without discomfort or shame. Watch with sisters or friends.
+                {t("videoIntro")}
               </p>
             </div>
 
@@ -747,7 +756,7 @@ export default function HomePage() {
               href="/learn?type=VIDEO"
               className="inline-flex items-center gap-1.5 rounded-2xl border border-peach/80 bg-white px-4 py-2.5 text-xs font-bold text-berry shadow-2xs hover:bg-blush/30 hover:border-berry/30 transition-all"
             >
-              <span>Explore Video Library (16 Episodes)</span>
+              <span>{t("episodes")}</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -760,21 +769,21 @@ export default function HomePage() {
                 {/* Fallback image with Unsplash visual */}
                 <Image
                   src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80"
-                  alt="Understanding Your Cycle in 3 Minutes"
+                  alt={t("cycleTitle")}
                   fill
                   className="object-cover opacity-85 group-hover:scale-105 transition-transform duration-300"
                   sizes="(max-width: 768px) 100vw, 50vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                
+
                 {/* Top Badge */}
                 <span className="absolute left-4 top-4 rounded-full bg-black/60 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
-                  Season 1 • Ep 01
+                  {t("season")}
                 </span>
 
                 {/* Duration */}
                 <span className="absolute right-4 bottom-4 rounded-md bg-black/75 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur-md">
-                  03:14 min
+                  {t("cycleTime")}
                 </span>
 
                 {/* Play Button Overlay */}
@@ -782,12 +791,12 @@ export default function HomePage() {
                   type="button"
                   onClick={() =>
                     setActiveVideo({
-                      title: "Understanding Your Cycle in 3 Minutes",
-                      desc: "A lively animated journey breaking down hormones, body signals, and tracking days on your wall calendar or mobile phone.",
+                      title: t("cycleTitle"),
+                      desc: t("cycleDesc"),
                     })
                   }
                   className="absolute inset-0 m-auto flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-berry shadow-lg backdrop-blur-sm transition-transform hover:scale-110 active:scale-95"
-                  aria-label="Play Understanding Your Cycle in 3 Minutes"
+                  aria-label={t("playCycle")}
                 >
                   <Play className="h-6 w-6 fill-berry ml-1 text-berry" />
                 </button>
@@ -795,19 +804,19 @@ export default function HomePage() {
 
               <div className="p-6">
                 <h3 className="font-display text-lg font-bold text-ink group-hover:text-berry transition-colors">
-                  Understanding Your Cycle in 3 Minutes
+                  {t("cycleTitle")}
                 </h3>
                 <p className="mt-2 text-xs text-slate-600 leading-relaxed">
-                  A lively animated journey breaking down hormones, body signals, and tracking days on your wall calendar or mobile phone.
+                  {t("cycleDesc")}
                 </p>
 
                 <div className="mt-5 flex items-center justify-between pt-4 border-t border-peach/50 text-xs font-semibold">
-                  <span className="text-slate-500">🎙️ Dubbed in 6 Languages</span>
+                  <span className="text-slate-500">{t("dubbed")}</span>
                   <Link
                     href="/learn?type=VIDEO"
                     className="inline-flex items-center gap-1 text-berry hover:underline"
                   >
-                    <span>Watch Now</span>
+                    <span>{t("watch")}</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
@@ -819,7 +828,7 @@ export default function HomePage() {
               <div className="relative aspect-video w-full bg-slate-900 overflow-hidden">
                 <Image
                   src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80"
-                  alt="Sustainable Menstrual Products: Pads, Cups & Cloth"
+                  alt={t("productsTitle")}
                   fill
                   className="object-cover opacity-85 group-hover:scale-105 transition-transform duration-300"
                   sizes="(max-width: 768px) 100vw, 50vw"
@@ -827,23 +836,23 @@ export default function HomePage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
 
                 <span className="absolute left-4 top-4 rounded-full bg-black/60 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
-                  Practical Skills
+                  {t("skills")}
                 </span>
 
                 <span className="absolute right-4 bottom-4 rounded-md bg-black/75 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur-md">
-                  04:45 min
+                  {t("productsTime")}
                 </span>
 
                 <button
                   type="button"
                   onClick={() =>
                     setActiveVideo({
-                      title: "Sustainable Menstrual Products: Pads, Cups & Cloth",
-                      desc: "How to select what fits your lifestyle, proper washing guidelines for reusable pads, and safe disposal methods.",
+                      title: t("productsTitle"),
+                      desc: t("productsDesc"),
                     })
                   }
                   className="absolute inset-0 m-auto flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-berry shadow-lg backdrop-blur-sm transition-transform hover:scale-110 active:scale-95"
-                  aria-label="Play Sustainable Menstrual Products"
+                  aria-label={t("playProducts")}
                 >
                   <Play className="h-6 w-6 fill-berry ml-1 text-berry" />
                 </button>
@@ -851,19 +860,19 @@ export default function HomePage() {
 
               <div className="p-6">
                 <h3 className="font-display text-lg font-bold text-ink group-hover:text-berry transition-colors">
-                  Sustainable Menstrual Products: Pads, Cups &amp; Cloth
+                  {t("productsTitle")}
                 </h3>
                 <p className="mt-2 text-xs text-slate-600 leading-relaxed">
-                  How to select what fits your lifestyle, proper washing guidelines for reusable pads, and safe disposal methods.
+                  {t("productsDesc")}
                 </p>
 
                 <div className="mt-5 flex items-center justify-between pt-4 border-t border-peach/50 text-xs font-semibold">
-                  <span className="text-slate-500">📖 Illustrated Step-by-Step</span>
+                  <span className="text-slate-500">{t("illustrated")}</span>
                   <Link
                     href="/learn?type=VIDEO"
                     className="inline-flex items-center gap-1 text-berry hover:underline"
                   >
-                    <span>Watch Now</span>
+                    <span>{t("watchAgain")}</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
@@ -877,26 +886,26 @@ export default function HomePage() {
               <div className="lg:col-span-8">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-berry/10 px-3.5 py-1 text-xs font-bold text-berry">
                   <Users className="h-3.5 w-3.5" />
-                  <span>For Mothers, Elder Sisters &amp; Guardians</span>
+                  <span>{t("guardians")}</span>
                 </span>
 
                 <h2 className="mt-4 font-display text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
-                  Guiding Her with Confidence &amp; Love
+                  {t("support")}
                 </h2>
 
                 <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl">
-                  Don&apos;t know where to start the conversation? Access gentle dialogue starters, age-appropriate conversation scripts, and supportive tips to ensure her first period is celebrated, not whispered about.
+                  {t("supportDesc")}
                 </p>
 
                 <div className="mt-6 flex flex-wrap gap-2.5">
                   <div className="rounded-xl border border-peach bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs">
-                    📖 Ready-to-use dialogue scripts
+                    {t("scripts")}
                   </div>
                   <div className="rounded-xl border border-peach bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs">
-                    🎒 School emergency kit checklist
+                    {t("kit")}
                   </div>
                   <div className="rounded-xl border border-peach bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs">
-                    ✨ Dispelling myths together
+                    {t("myths")}
                   </div>
                 </div>
 
@@ -905,7 +914,7 @@ export default function HomePage() {
                     href="/caregivers"
                     className="inline-flex items-center gap-2 rounded-2xl bg-berry px-6 py-3 text-xs sm:text-sm font-semibold text-white shadow-2xs hover:bg-berry/90 transition-all active:scale-[0.99]"
                   >
-                    <span>Explore Caregiver Hub</span>
+                    <span>{t("caregiverHub")}</span>
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
@@ -915,7 +924,7 @@ export default function HomePage() {
               <div className="lg:col-span-4 relative aspect-[4/3] rounded-2xl overflow-hidden shadow-md">
                 <Image
                   src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80"
-                  alt="Mother and daughter sharing a warm conversation"
+                  alt={t("mother")}
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 33vw"
@@ -940,7 +949,7 @@ export default function HomePage() {
 
             <div className="flex items-center gap-2 text-xs font-bold text-berry uppercase tracking-wider">
               <Play className="h-4 w-4 fill-berry" />
-              <span>Video Preview</span>
+              <span>{t("preview")}</span>
             </div>
 
             <h3 className="mt-2 font-display text-xl font-bold text-ink">
@@ -955,8 +964,8 @@ export default function HomePage() {
               <div className="h-12 w-12 rounded-full bg-berry flex items-center justify-center text-white mb-3">
                 <Play className="h-6 w-6 fill-white ml-0.5" />
               </div>
-              <p className="text-sm font-semibold">Video Streaming Ready</p>
-              <p className="text-xs text-slate-400 mt-1">Full episode with 6 regional audio tracks available</p>
+              <p className="text-sm font-semibold">{t("streaming")}</p>
+              <p className="text-xs text-slate-400 mt-1">{t("tracks")}</p>
             </div>
 
             <div className="mt-6 flex justify-end gap-3">
@@ -965,13 +974,13 @@ export default function HomePage() {
                 onClick={() => setActiveVideo(null)}
                 className="rounded-xl px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100"
               >
-                Close
+                {t("close")}
               </button>
               <Link
                 href="/learn?type=VIDEO"
                 className="rounded-xl bg-berry px-5 py-2 text-xs font-semibold text-white shadow-2xs hover:bg-berry/90"
               >
-                Go to Video Hub
+                {t("videoHub")}
               </Link>
             </div>
           </div>

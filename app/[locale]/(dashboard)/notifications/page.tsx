@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Bell,
   CheckCheck,
@@ -16,6 +16,7 @@ import {
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { useNotificationStore, NOTIFICATION_INTERVAL_MS } from "@/lib/notification-store";
+import { useMarkSeenOnView } from "@/components/notifications/useMarkSeenOnView";
 import { useAuthStore } from "@/lib/auth-store";
 import type { ApiNotificationItem } from "@/lib/api";
 import { useLocale } from "next-intl";
@@ -46,6 +47,8 @@ export default function NotificationsPage() {
   const {
     notifications,
     unreadCount,
+    isLoading,
+    fetchNotifications,
     markAsRead,
     markAllAsRead,
     deleteNotification,
@@ -55,6 +58,12 @@ export default function NotificationsPage() {
     browserPermission,
     lastTickTime,
   } = useNotificationStore();
+
+  const feedRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    void fetchNotifications();
+  }, [fetchNotifications]);
 
   const user = useAuthStore((s) => s.user);
   const isAnonymous = user?.isAnonymous ?? false;
@@ -111,6 +120,24 @@ export default function NotificationsPage() {
   const energyCount = notifications.filter(
     (n) => n.notification_type === "energy_insight" && !n.is_read
   ).length;
+
+  const handleSeen = useCallback(
+    (id: string) => {
+      void markAsRead(id);
+    },
+    [markAsRead]
+  );
+
+  const seenDepsKey = `${activeFilter}|${visibleNotifications
+    .map((n) => `${n.id}:${n.is_read ? 1 : 0}`)
+    .join(",")}`;
+
+  useMarkSeenOnView({
+    containerRef: feedRef,
+    enabled: !isLoading,
+    depsKey: seenDepsKey,
+    onSeen: handleSeen,
+  });
 
   const handleSimulateAlert = async () => {
     setIsSimulating(true);
@@ -361,7 +388,7 @@ export default function NotificationsPage() {
           </div>
 
           {/* List of Notifications */}
-          <div className="space-y-3">
+          <div ref={feedRef} className="space-y-3">
             {visibleNotifications.length === 0 ? (
               <Card padding="lg" className="text-center py-12">
                 <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blush/60 text-2xl">
@@ -392,8 +419,12 @@ export default function NotificationsPage() {
                 const timeAgo = formatTimeAgo(item.created_at);
 
                 return (
-                  <Card
+                  <div
                     key={item.id}
+                    data-notification-id={item.id}
+                    data-unread={!item.is_read ? "true" : "false"}
+                  >
+                  <Card
                     padding="md"
                     className={[
                       "border transition-all hover:-translate-y-0.5 hover:shadow-md",
@@ -475,6 +506,7 @@ export default function NotificationsPage() {
                       </div>
                     </div>
                   </Card>
+                  </div>
                 );
               })
             )}
