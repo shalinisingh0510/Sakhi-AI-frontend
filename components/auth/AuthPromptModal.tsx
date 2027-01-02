@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
+import { useLocale } from "next-intl";
 import { 
   X, 
   Heart, 
@@ -102,11 +103,14 @@ export function AuthPromptModal() {
     };
   }, [isOpen, closeAuthModal]);
 
-  const { login } = useAuthStore();
+  const { login, user } = useAuthStore();
+  const locale = useLocale();
+  const languageNames: Record<string, string> = { en: "english", hi: "hindi", bn: "bengali", mr: "marathi", ta: "tamil", te: "telugu", kn: "kannada", gu: "gujarati", pa: "punjabi", or: "odia" };
+  const preferredLanguage = languageNames[user?.language || locale] || "english";
 
   const handleEnableAnonymous = async () => {
     try {
-      const res = await authApi.createAnonymous();
+      const res = await authApi.createAnonymous(preferredLanguage);
       const normalized = normalizeUser(res.user);
       login(normalized, res.access_token, res.refresh_token);
       closeAuthModal();
