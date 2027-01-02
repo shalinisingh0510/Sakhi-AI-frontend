@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLocale } from "next-intl";
 import { learningApi, type RecommendationResponse } from "@/lib/api";
 import { useAuthStore } from "@/lib/auth-store";
 import { Sparkles } from "lucide-react";
@@ -9,7 +10,9 @@ import { LearningArticleCard } from "../feed/LearningArticleCard";
 import { LearningPostCard } from "../feed/LearningPostCard";
 
 export function RecommendedContent() {
-  const { token } = useAuthStore();
+  const { token, user } = useAuthStore();
+  const locale = useLocale();
+  const preferredLanguage = user?.language || locale || "en";
   const [items, setItems] = useState<RecommendationResponse[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -17,7 +20,7 @@ export function RecommendedContent() {
     if (!token) return;
     
     // Phase 7: Fetch personalized recommendations
-    learningApi.getRecommendations(token, 4)
+    learningApi.getRecommendations(token, 4, false, preferredLanguage)
       .then((res) => {
         if (res.items) {
           setItems(res.items);
@@ -25,7 +28,7 @@ export function RecommendedContent() {
       })
       .catch(() => {})
       .finally(() => setLoading(false));
-  }, [token]);
+  }, [token, preferredLanguage]);
 
   if (loading) {
     return (
