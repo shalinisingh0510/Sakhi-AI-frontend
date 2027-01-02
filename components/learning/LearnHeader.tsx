@@ -1,12 +1,13 @@
 "use client";
 
+import { useLanguageSwitch } from "@/hooks/useLanguageSwitch";
 import { useTopicLabel } from "@/components/learning/useTopicLabel";
 import { useLocale, useTranslations } from "next-intl";
-import { Menu, Search, SlidersHorizontal, Loader2, Sparkles } from "lucide-react";
+import { Menu, Search, SlidersHorizontal, Sparkles } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState, useEffect } from "react";
-import { authApi, learningApi, type Topic } from "@/lib/api";
-import { useAuthStore, type SupportedLanguage } from "@/lib/auth-store";
+import { learningApi, type Topic } from "@/lib/api";
+import { useAuthStore } from "@/lib/auth-store";
 
 interface LearnHeaderProps {
   onOpenMobileNav: () => void;
@@ -15,10 +16,10 @@ interface LearnHeaderProps {
 }
 
 const LANGUAGES = [
-  { code: "en", label: "English", fullName: "english" },
-  { code: "hi", label: "हिंदी", fullName: "hindi" },
-  { code: "mr", label: "मराठी", fullName: "marathi" },
-];
+  { code: "en", label: "English" },
+  { code: "hi", label: "हिंदी" },
+  { code: "mr", label: "मराठी" },
+] as const;
 
 export function LearnHeader({ onOpenMobileNav, title, description }: LearnHeaderProps) {
   const tr = useTranslations("LearnUI");
@@ -27,11 +28,11 @@ export function LearnHeader({ onOpenMobileNav, title, description }: LearnHeader
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const { user, token, updateUser } = useAuthStore();
+  const { user, token } = useAuthStore();
 
 
   // For Language Selector
-  const [isUpdatingLang, setIsUpdatingLang] = useState(false);
+  const switchLanguage = useLanguageSwitch();
   const currentLangCode = locale;
 
   // For Search Debouncing
@@ -70,31 +71,6 @@ export function LearnHeader({ onOpenMobileNav, title, description }: LearnHeader
 
     return () => clearTimeout(timer);
   }, [searchTerm, pathname, router, searchParams]);
-
-  const handleLanguageChange = async (newLang: string) => {
-    if (newLang === currentLangCode || isUpdatingLang) return;
-    setIsUpdatingLang(true);
-
-    updateUser({ language: newLang as SupportedLanguage });
-    const params = new URLSearchParams(searchParams?.toString() || "");
-    params.set("language", newLang);
-    if (searchTerm) params.set("search", searchTerm);
-    else params.delete("search");
-    params.delete("page");
-    const path = pathname.replace(/^\/[^/]+(?=\/learn(?:\/|$))/, "");
-    router.replace(`/${newLang}${path}?${params.toString()}`, { scroll: false });
-
-    try {
-      if (token) {
-        const langObj = LANGUAGES.find(l => l.code === newLang);
-        await authApi.updateProfile(token, { preferred_language: langObj?.fullName || "english" });
-      }
-    } catch (error) {
-      console.error("Failed to update language preference", error);
-    } finally {
-      setIsUpdatingLang(false);
-    }
-  };
 
   const handleTopicClick = (slug: string) => {
     if (!slug) {
@@ -138,23 +114,17 @@ export function LearnHeader({ onOpenMobileNav, title, description }: LearnHeader
               <button
                 key={lang.code}
                 aria-pressed={isActive}
-                onClick={() => handleLanguageChange(lang.code)}
-                disabled={isUpdatingLang}
+                onClick={() => switchLanguage(lang.code, searchTerm)}
                 className={`rounded-full px-3 py-1 text-xs font-semibold transition-all ${
                   isActive
                     ? "bg-[#3F1F36] text-white shadow-sm"
                     : "text-slate-600 hover:text-ink hover:bg-slate-100/70"
-                } disabled:opacity-60`}
+                }`}
               >
                 {lang.label}
               </button>
             );
           })}
-          {isUpdatingLang && (
-            <div className="px-1.5">
-              <Loader2 size={13} className="animate-spin text-berry" />
-            </div>
-          )}
         </div>
       </div>
 

@@ -23,7 +23,7 @@ export function LearningPaths({ topicSlug, limit = 3 }: LearningPathsProps) {
     if (!token) return;
     
     // Fetch learning paths
-    learningApi.getPaths(token, { topic_slug: topicSlug, language: locale === "hi" ? "hi" : undefined })
+    learningApi.getPaths(token, { topic_slug: topicSlug, language: locale === "hi" || locale === "mr" ? locale : undefined })
       .then((res) => {
         if (res.items) {
           setPaths(res.items.slice(0, limit));

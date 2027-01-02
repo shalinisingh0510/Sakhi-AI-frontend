@@ -33,7 +33,7 @@ export function ContinueJourneySection() {
 
   if (!summary) return null;
   const content = summary.continue_learning;
-  const showDetails = locale !== "hi" || content?.language?.toLowerCase().startsWith("hi");
+  const showDetails = (locale !== "hi" && locale !== "mr") || content?.language?.toLowerCase().startsWith(locale);
   return (
     <section className="mb-8 grid gap-5 sm:grid-cols-2">
       <Link className="rounded-3xl bg-blush p-6 text-ink" href={content ? `/${locale}/learn/${content.id}` : `/${locale}/learn/quick`}>

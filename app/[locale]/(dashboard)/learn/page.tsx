@@ -49,7 +49,7 @@ function LearnPageContent() {
   
   const searchQuery = searchParams?.get("search") || "";
   const typeFilter = searchParams?.get("type") || "";
-  const feedLanguage = locale === "hi" || searchParams?.get("language") ? locale : undefined;
+  const feedLanguage = locale === "hi" || locale === "mr" || searchParams?.get("language") ? locale : undefined;
 
   const language = locale;
   const [ranked, setRanked] = useState<LearningContent[]>([]);
@@ -210,7 +210,7 @@ function LearnPageContent() {
               <button
                 type="button"
                 onClick={() => {
-                  authApi.createAnonymous().then((res) => {
+                  authApi.createAnonymous(locale === "mr" ? "marathi" : locale === "hi" ? "hindi" : "english").then((res) => {
                     const normalized = normalizeUser(res.user, "");
                     normalized.onboardingComplete = true;
                     useAuthStore.getState().login(normalized, res.access_token, res.refresh_token);

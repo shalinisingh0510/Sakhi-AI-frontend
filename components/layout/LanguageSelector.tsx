@@ -1,12 +1,10 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { usePathname } from "next/navigation";
-import { useLocale } from "next-intl";
+import { useLanguageSwitch } from "@/hooks/useLanguageSwitch";
+import { useLocale, useTranslations } from "next-intl";
 import { Globe, Check, ChevronDown } from "lucide-react";
-import { locales, type Locale } from "@/lib/i18n-config";
-import { useAuthStore, type SupportedLanguage } from "@/lib/auth-store";
-import { authApi } from "@/lib/api";
+import { type SupportedLanguage } from "@/lib/auth-store";
 
 export interface LanguageOption {
   code: SupportedLanguage;
@@ -34,12 +32,12 @@ interface LanguageSelectorProps {
 }
 
 export function LanguageSelector({ className = "", compact = false }: LanguageSelectorProps) {
+  const t = useTranslations("LanguageMenu");
   const currentLocale = useLocale() as SupportedLanguage;
-  const pathname = usePathname();
+  const switchLanguage = useLanguageSwitch();
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const { token, updateUser } = useAuthStore();
 
   const currentOption = SUPPORTED_LANGUAGES.find((l) => l.code === currentLocale) || SUPPORTED_LANGUAGES[0];
 
@@ -60,38 +58,9 @@ export function LanguageSelector({ className = "", compact = false }: LanguageSe
     };
   }, []);
 
-  const handleSelectLanguage = async (newLocale: SupportedLanguage) => {
+  const handleSelectLanguage = (newLocale: SupportedLanguage) => {
     setIsOpen(false);
-    if (newLocale === currentLocale) return;
-
-    if (token) {
-      try {
-        await authApi.updateProfile(token, { preferred_language: newLocale });
-      } catch {
-        window.alert("Unable to save the language. Please try again.");
-        return;
-      }
-    }
-    updateUser({ language: newLocale });
-
-    // 4. Calculate target URL with preserved path and search params
-    const segments = pathname.split("/").filter(Boolean);
-    const hasLocalePrefix = locales.includes(segments[0] as Locale);
-    const cleanSegments = hasLocalePrefix ? segments.slice(1) : segments;
-    const cleanPath = cleanSegments.length > 0 ? `/${cleanSegments.join("/")}` : "";
-
-    let targetPath = "";
-    if (newLocale === "en") {
-      targetPath = cleanPath || "/";
-    } else {
-      targetPath = `/${newLocale}${cleanPath}`;
-    }
-
-    const currentSearch = typeof window !== "undefined" ? window.location.search : "";
-    const targetUrl = `${targetPath}${currentSearch}`;
-
-    // Reload with new URL to mount localized server dictionary
-    window.location.href = targetUrl;
+    switchLanguage(newLocale);
   };
 
   return (
@@ -105,8 +74,8 @@ export function LanguageSelector({ className = "", compact = false }: LanguageSe
         ].join(" ")}
         aria-expanded={isOpen}
         aria-haspopup="listbox"
-        aria-label={`Select language: ${currentOption.native}`}
-        title="Select Language / भाषा चुनें"
+        aria-label={t("select", { language: currentOption.native })}
+        title={t("title")}
       >
         <Globe className="h-3.5 w-3.5 text-berry" />
         <span className="signature-language-label font-medium">
@@ -118,12 +87,12 @@ export function LanguageSelector({ className = "", compact = false }: LanguageSe
       {isOpen && (
         <div
           role="listbox"
-          aria-label="Language options"
+          aria-label={t("options")}
           className="absolute right-0 top-full mt-2 w-56 max-h-80 overflow-y-auto rounded-2xl border border-peach/80 bg-white p-1.5 shadow-xl z-50 animate-in fade-in zoom-in-95 duration-150"
         >
           <div className="px-3 py-1.5 border-b border-peach/40 mb-1">
             <span className="text-[10px] font-bold uppercase tracking-wider text-ink/50">
-              Select Language (भाषा)
+              {t("heading")}
             </span>
           </div>
 
