@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useLocale } from "next-intl";
 import {
@@ -14,6 +14,7 @@ import {
   Clock,
 } from "lucide-react";
 import { useNotificationStore } from "@/lib/notification-store";
+import { useMarkSeenOnView } from "@/components/notifications/useMarkSeenOnView";
 
 export function NotificationDropdown({
   isOpen,
@@ -30,6 +31,7 @@ export function NotificationDropdown({
   const {
     notifications,
     unreadCount,
+    isLoading,
     browserPermission,
     requestBrowserPermission,
     markAsRead,
@@ -40,12 +42,33 @@ export function NotificationDropdown({
   } = useNotificationStore();
 
   const [triggering, setTriggering] = useState(false);
+  const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (isOpen) {
       fetchNotifications();
     }
   }, [isOpen, fetchNotifications]);
+
+  const handleSeen = useCallback(
+    (id: string) => {
+      void markAsRead(id);
+    },
+    [markAsRead]
+  );
+
+  const visibleDropdownItems = notifications.slice(0, 15);
+  const seenDepsKey = visibleDropdownItems
+    .map((n) => `${n.id}:${n.is_read ? 1 : 0}`)
+    .join(",");
+
+  useMarkSeenOnView({
+    containerRef: listRef,
+    rootRef: listRef,
+    enabled: isOpen && !isLoading,
+    depsKey: seenDepsKey,
+    onSeen: handleSeen,
+  });
 
   if (!isOpen) return null;
 
@@ -144,7 +167,7 @@ export function NotificationDropdown({
       </div>
 
       {/* Notifications List */}
-      <div className="max-h-80 overflow-y-auto divide-y divide-peach/30">
+      <div ref={listRef} className="max-h-80 overflow-y-auto divide-y divide-peach/30">
         {notifications.length === 0 ? (
           <div className="py-8 text-center px-4 space-y-2">
             <span className="text-2xl">🌸</span>
@@ -158,7 +181,7 @@ export function NotificationDropdown({
             </p>
           </div>
         ) : (
-          notifications.slice(0, 15).map((n) => {
+          visibleDropdownItems.map((n) => {
             const rawUrl = n.metadata?.action_url || "/notifications";
             const actionUrl = locale !== "en" && rawUrl.startsWith("/") && !rawUrl.startsWith(`/${locale}`)
               ? `/${locale}${rawUrl}`
@@ -168,6 +191,8 @@ export function NotificationDropdown({
             return (
               <div
                 key={n.id}
+                data-notification-id={n.id}
+                data-unread={!n.is_read ? "true" : "false"}
                 className={`p-3.5 transition-colors hover:bg-cream/40 flex items-start gap-3 ${
                   !n.is_read ? "bg-blush/20" : ""
                 }`}
@@ -194,7 +219,7 @@ export function NotificationDropdown({
                     <Link
                       href={actionUrl}
                       onClick={() => {
-                        markAsRead(n.id);
+                        if (!n.is_read) void markAsRead(n.id);
                         onClose();
                       }}
                       className="font-semibold text-berry hover:underline flex items-center gap-0.5"

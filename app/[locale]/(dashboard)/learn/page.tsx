@@ -4,13 +4,13 @@ import { Practice } from "@/components/learning/Practice";
 import Link from "next/link";
 import { useEffect, useState, useCallback, useMemo, Suspense } from "react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { learningApi, authApi, type LearningContent } from "@/lib/api";
 import { normalizeUser } from "@/lib/api-config";
 import { useAuthStore } from "@/lib/auth-store";
 import { useAuthModalStore } from "@/lib/auth-modal-store";
 import { useAnonymousModalStore } from "@/lib/anonymous-modal-store";
-import { Loader2, ChevronDown, Sparkles, Shield } from "lucide-react";
+import { Loader2, ChevronDown, Sparkles, Shield, AlertCircle, RefreshCw } from "lucide-react";
 
 import { LearnSidebar } from "@/components/learning/sidebar/LearnSidebar";
 import { LearnMobileDrawer } from "@/components/learning/sidebar/LearnMobileDrawer";
@@ -24,33 +24,46 @@ import { LearningPostCard } from "@/components/learning/feed/LearningPostCard";
 import { AdSlot } from "@/components/monetization/AdSlot";
 
 const TYPES = [
-  { id: "", label: "All Content" },
-  { id: "ARTICLE", label: "Articles" },
-  { id: "VIDEO", label: "Videos" },
-  { id: "POST", label: "Infographics" },
+  { id: "", label: "all" },
+  { id: "ARTICLE", label: "articles" },
+  { id: "VIDEO", label: "videos" },
+  { id: "POST", label: "posts" },
 ];
 
 function LearnPageContent() {
+  const tr = useTranslations("LearnUI");
   const { token, user } = useAuthStore();
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
   const locale = useLocale();
+  const prefix = locale === "en" ? "" : `/${locale}`;
+  const isHi = locale === "hi";
+  const isMr = locale === "mr";
   
   const [data, setData] = useState<LearningContent[]>([]);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [loadMoreError, setLoadMoreError] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const closeMobileNav = useCallback(() => setMobileNavOpen(false), []);
   const [sortBy, setSortBy] = useState<string>("recommended");
   
   const searchQuery = searchParams?.get("search") || "";
   const typeFilter = searchParams?.get("type") || "";
-  const explicitLanguageFilter = searchParams?.get("language") || "";
+  const feedLanguage = locale === "hi" || locale === "mr" || searchParams?.get("language") ? locale : undefined;
 
-  const language = explicitLanguageFilter || locale;
+  const networkErrorMessage = isMr
+    ? "सर्व्हरशी संपर्क साधता आला नाही. कृपया तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा."
+    : isHi
+      ? "सर्वर से संपर्क नहीं हो सका। कृपया अपना कनेक्शन जांचें और पुनः प्रयास करें।"
+      : "Unable to reach the server. Check your connection and try again.";
+
+  const language = locale;
   const [ranked, setRanked] = useState<LearningContent[]>([]);
   useEffect(() => {
     let current = true;
@@ -64,14 +77,20 @@ function LearnPageContent() {
   }, [token, sortBy, language, searchQuery, typeFilter]);
 
   const fetchContent = useCallback(async (pageNum: number, isLoadMore = false) => {
-    if (isLoadMore) setLoadingMore(true);
-    else setLoading(true);
+    if (isLoadMore) {
+      setLoadingMore(true);
+      setLoadMoreError(false);
+    } else {
+      setLoading(true);
+      setError(null);
+      setLoadMoreError(false);
+    }
 
     try {
       const res = await learningApi.getFeed(token || "", {
         type: typeFilter,
         search: searchQuery,
-        language: explicitLanguageFilter || locale,
+        language: feedLanguage,
         page: pageNum,
         limit: 24,
       });
@@ -89,12 +108,19 @@ function LearnPageContent() {
       setHasMore(res.items.length === (res.page_size || 24));
       setPage(pageNum);
     } catch (err) {
-      console.error("Failed to fetch learning content", err);
+      console.warn("Failed to fetch learning content:", err instanceof Error ? err.message : String(err));
+      if (isLoadMore) {
+        setLoadMoreError(true);
+      } else {
+        setData([]);
+        setHasMore(false);
+        setError(networkErrorMessage);
+      }
     } finally {
       setLoading(false);
       setLoadingMore(false);
     }
-  }, [token, typeFilter, searchQuery, explicitLanguageFilter, locale]);
+  }, [token, typeFilter, searchQuery, feedLanguage, networkErrorMessage]);
 
   // Refetch when filters or search changes
   useEffect(() => {
@@ -138,7 +164,7 @@ function LearnPageContent() {
         return (a.duration_minutes || 5) - (b.duration_minutes || 5);
       }
       if (sortBy === "az") {
-        return a.title.localeCompare(b.title);
+        return a.title.localeCompare(b.title, locale);
       }
       return 0;
     });
@@ -182,7 +208,7 @@ function LearnPageContent() {
             <div className="flex items-center gap-2.5">
               <Shield className="h-4 w-4 text-emerald-400 shrink-0" />
               <span>
-                <strong>Sakhi AI Anonymous Learning Active:</strong> Read clinical articles and watch puberty guides with zero identity tracking.
+                <strong>{tr("anonymous")}</strong> {tr("private")}
               </span>
             </div>
             <div className="flex items-center gap-2 shrink-0">
@@ -191,7 +217,7 @@ function LearnPageContent() {
                 onClick={() => useAnonymousModalStore.getState().openModal("shield")}
                 className="rounded-xl bg-white/10 hover:bg-white/20 px-3 py-1.5 text-xs font-semibold text-white transition-colors"
               >
-                View Key
+                {tr("key")}
               </button>
             </div>
           </div>
@@ -202,32 +228,45 @@ function LearnPageContent() {
             <div className="flex items-center gap-2.5">
               <Shield className="h-4 w-4 text-emerald-600 shrink-0" />
               <span className="leading-snug">
-                <strong>Explore Freely:</strong> Learn about cycles, hormones, and wellness in private Anonymous Mode. No account or email needed.
+                <strong>{tr("free")}</strong> {tr("guest")}
               </span>
             </div>
             <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => {
-                  authApi.createAnonymous().then((res) => {
-                    const normalized = normalizeUser(res.user, "");
-                    normalized.onboardingComplete = true;
-                    useAuthStore.getState().login(normalized, res.access_token, res.refresh_token);
-                    useAnonymousModalStore.getState().openModal("shield");
-                  });
+                  setAuthError(null);
+                  authApi
+                    .createAnonymous()
+                    .then((res) => {
+                      const normalized = normalizeUser(res.user, "");
+                      normalized.onboardingComplete = true;
+                      useAuthStore.getState().login(normalized, res.access_token, res.refresh_token);
+                      useAnonymousModalStore.getState().openModal("shield");
+                    })
+                    .catch((err) => {
+                      console.warn("Anonymous mode init failed:", err instanceof Error ? err.message : String(err));
+                      setAuthError(networkErrorMessage);
+                    });
                 }}
                 className="rounded-xl border border-emerald-600/30 bg-emerald-500/10 hover:bg-emerald-500/20 px-3 py-1.5 text-xs font-bold text-emerald-800 transition-all"
               >
-                Learn Anonymously 🛡️
+                {tr("anonymousButton")}
               </button>
               <button
                 type="button"
                 onClick={() => useAuthModalStore.getState().openAuthModal("progress")}
                 className="shrink-0 rounded-xl bg-berry px-4 py-2 text-xs font-semibold text-white shadow-2xs hover:bg-berry/90 transition-all active:scale-[0.99]"
               >
-                Sign In
+                {tr("login")}
               </button>
             </div>
+          </div>
+        )}
+
+        {authError && (
+          <div role="alert" className="mt-2 rounded-2xl border border-rose/30 bg-rose/10 px-4 py-2.5 text-xs font-medium text-rose">
+            {authError}
           </div>
         )}
 
@@ -237,15 +276,15 @@ function LearnPageContent() {
             <div>
               <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-berry">
                 <Sparkles size={12} />
-                <span>EVIDENCE-BASED MODULES</span>
+                <span>{tr("evidence")}</span>
               </div>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight mt-1">
-                {searchQuery ? `Results for "${searchQuery}"` : "Curated Health Library"}
+                {searchQuery ? tr("results", { query: searchQuery }) : tr("library")}
               </h2>
               <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl">
                 {searchQuery 
-                  ? "Scientifically validated modules matching your search inquiry." 
-                  : "Explore culturally empathetic modules prepared in native tongues."}
+                  ? tr("matches")
+                  : tr("intro")}
               </p>
             </div>
 
@@ -264,7 +303,7 @@ function LearnPageContent() {
                           : "text-slate-600 hover:text-ink"
                       }`}
                     >
-                      {type.label}
+                      {tr(type.label)}
                     </button>
                   );
                 })}
@@ -277,10 +316,10 @@ function LearnPageContent() {
                   onChange={(e) => setSortBy(e.target.value)}
                   className="appearance-none rounded-xl border border-slate-200 bg-white py-2 pl-3.5 pr-8 text-xs font-semibold text-slate-700 shadow-2xs outline-none transition-all hover:border-slate-300 focus:border-berry focus:ring-1 focus:ring-berry/20"
                 >
-                  <option value="recommended">{ranked.length ? "Sort by: Recommended for you" : "Sort by: Default"}</option>
-                  <option value="newest">Sort by: Most Recent</option>
-                  <option value="duration">Sort by: Quick Reads</option>
-                  <option value="az">Sort by: Alphabetical (A-Z)</option>
+                  <option value="recommended">{tr(ranked.length ? "recommended" : "defaultSort")}</option>
+                  <option value="newest">{tr("newest")}</option>
+                  <option value="duration">{tr("duration")}</option>
+                  <option value="az">{tr("az")}</option>
                 </select>
                 <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
               </div>
@@ -295,22 +334,45 @@ function LearnPageContent() {
               <div key={i} className="h-72 animate-pulse rounded-2xl bg-slate-100 border border-slate-200/60" />
             ))}
           </div>
+        ) : error ? (
+          <div
+            role="alert"
+            className="flex min-h-64 flex-col items-center justify-center rounded-3xl border border-rose/25 bg-rose/5 text-center px-6 py-8 my-6"
+          >
+            <AlertCircle className="h-8 w-8 text-rose mb-3" aria-hidden="true" />
+            <p className="text-base font-semibold text-ink">
+              {isMr
+                ? "शिक्षण सामग्री लोड करता आली नाही"
+                : isHi
+                  ? "शिक्षण सामग्री लोड नहीं हो सकी"
+                  : "Could not load learning content"}
+            </p>
+            <p className="mt-1.5 text-xs sm:text-sm text-ink/70 max-w-md">{error}</p>
+            <button
+              type="button"
+              onClick={() => void fetchContent(1, false)}
+              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-berry px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-berry/90"
+            >
+              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{isMr ? "पुन्हा प्रयत्न करा" : isHi ? "पुनः प्रयास करें" : "Try again"}</span>
+            </button>
+          </div>
         ) : sortedData.length === 0 ? (
           <div className="flex h-64 flex-col items-center justify-center rounded-3xl border border-dashed border-slate-200 bg-[#FCF8FA] text-center px-4 my-6">
             <p className="text-base font-semibold text-slate-700">
-              No learning content found for this selection.
+              {tr("empty")}
             </p>
             <p className="mt-1 text-xs text-slate-500 max-w-sm">
               {(locale || user?.language) !== "en" 
-                ? "Content might be in translation for this dialect. Try switching to English or clearing filters." 
-                : "Try clearing filters to explore all topics."}
+                ? tr("translation")
+                : tr("retry")}
             </p>
             {isSearchingOrFiltering && (
               <Link
-                href="/learn"
+                href={`${prefix}/learn`}
                 className="mt-4 rounded-xl bg-[#3F1F36] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#522947]"
               >
-                Clear all filters
+                {tr("clear")}
               </Link>
             )}
           </div>
@@ -319,7 +381,7 @@ function LearnPageContent() {
             {/* 4-Column Card Grid matching Stitch Screenshot 5 */}
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {sortedData.map((item, index) => {
-                const href = `/learn/${item.id}`;
+                const href = `${prefix}/learn/${item.id}`;
                 let card = null;
                 switch (item.content_type) {
                   case "VIDEO":
@@ -351,6 +413,12 @@ function LearnPageContent() {
               })}
             </div>
 
+            {loadMoreError && (
+              <p role="alert" className="mt-6 text-center text-xs font-medium text-rose">
+                {networkErrorMessage}
+              </p>
+            )}
+
             {hasMore && (
               <div className="mt-12 flex justify-center pb-8">
                 <button
@@ -359,7 +427,7 @@ function LearnPageContent() {
                   className="flex items-center gap-2 rounded-2xl bg-[#3F1F36] px-7 py-3.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#522947] active:scale-[0.99] disabled:opacity-50"
                 >
                   {loadingMore && <Loader2 className="h-4 w-4 animate-spin" />}
-                  <span>Explore More Modules</span>
+                  <span>{tr("more")}</span>
                 </button>
               </div>
             )}

@@ -1,35 +1,19 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useCallback } from "react";
 import { Sparkles, Calendar, Heart, Info, Clock } from "lucide-react";
-import { calculatorsApi, type OvulationResult } from "@/lib/calculators-api";
+import { calculatorsApi, localToday } from "@/lib/calculators-api";
+import { useCalculation } from "./useCalculation";
 import { CalculatorLayout } from "./CalculatorLayout";
 import { FloStepper, FloCycleCalendar } from "./FloCalculatorWidgets";
 
 export function OvulationCalculator() {
-  const todayStr = new Date().toISOString().split("T")[0];
+  const todayStr = localToday();
   const [lastPeriodDate, setLastPeriodDate] = useState(todayStr);
   const [cycleLength, setCycleLength] = useState(28);
-  const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<OvulationResult | null>(null);
-
-  const handleCalculate = async (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    setLoading(true);
-    try {
-      const data = await calculatorsApi.calculateOvulation(lastPeriodDate, cycleLength);
-      setResult(data);
-    } catch (err) {
-      console.error("Ovulation calculation failed", err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    handleCalculate();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cycleLength, lastPeriodDate]);
+  const { loading, result, formRef, handleCalculate } = useCalculation(
+    useCallback(() => calculatorsApi.calculateOvulation(lastPeriodDate, cycleLength), [cycleLength, lastPeriodDate]),
+  );
 
   const formatDateDisplay = (dateStr: string) => {
     const d = new Date(dateStr + "T00:00:00");
@@ -98,7 +82,7 @@ export function OvulationCalculator() {
             <p className="text-xs text-ink/65 mt-0.5">Adjust inputs to instantly recalculate your fertile window.</p>
           </div>
 
-          <form onSubmit={handleCalculate} className="space-y-5">
+          <form ref={formRef} onSubmit={handleCalculate} className="space-y-5">
             <div>
               <label htmlFor="lastPeriodDate" className="block text-xs font-semibold uppercase tracking-wider text-ink/75 mb-1.5">
                 First Day of Your Last Period

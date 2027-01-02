@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import Link from "next/link";
+import { LocalizedLink as Link } from "@/lib/navigation";
 import {
   Sparkles,
   Search,

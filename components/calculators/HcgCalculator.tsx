@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useCallback } from "react";
 import { Activity, Clock, TrendingUp, CheckCircle2, Info, ArrowUpRight } from "lucide-react";
-import { calculatorsApi, type HcgResult } from "@/lib/calculators-api";
+import { calculatorsApi } from "@/lib/calculators-api";
+import { useCalculation } from "./useCalculation";
 import { CalculatorLayout } from "./CalculatorLayout";
 import { FloHcgDoublingGauge } from "./FloCalculatorWidgets";
 
@@ -11,27 +12,9 @@ export function HcgCalculator() {
   const [secondLevel, setSecondLevel] = useState<number>(290);
   const [timeBetween, setTimeBetween] = useState<number>(2);
   const [timeUnit, setTimeUnit] = useState<"days" | "hours">("days");
-  const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<HcgResult | null>(null);
-
-  const handleCalculate = async (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    if (firstLevel <= 0 || secondLevel <= 0 || timeBetween <= 0) return;
-    setLoading(true);
-    try {
-      const data = await calculatorsApi.calculateHcg(firstLevel, secondLevel, timeBetween, timeUnit);
-      setResult(data);
-    } catch (err) {
-      console.error("hCG calculation failed", err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    handleCalculate();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [firstLevel, secondLevel, timeBetween, timeUnit]);
+  const { loading, result, formRef, handleCalculate } = useCalculation(
+    useCallback(() => calculatorsApi.calculateHcg(firstLevel, secondLevel, timeBetween, timeUnit), [firstLevel, secondLevel, timeBetween, timeUnit]),
+  );
 
   return (
     <CalculatorLayout
@@ -89,7 +72,7 @@ export function HcgCalculator() {
             <p className="text-xs text-ink/65 mt-0.5">Quantitative serum β-hCG from laboratory results.</p>
           </div>
 
-          <form onSubmit={handleCalculate} className="space-y-4">
+          <form ref={formRef} onSubmit={handleCalculate} className="space-y-4">
             <div>
               <label htmlFor="firstHcg" className="block text-xs font-semibold uppercase tracking-wider text-ink/75 mb-1.5">
                 First β-hCG Level (mIU/mL)
@@ -97,7 +80,7 @@ export function HcgCalculator() {
               <input
                 id="firstHcg"
                 type="number"
-                min="1"
+                min="0.1"
                 step="0.1"
                 value={firstLevel}
                 onChange={(e) => setFirstLevel(Number(e.target.value))}
@@ -113,7 +96,7 @@ export function HcgCalculator() {
               <input
                 id="secondHcg"
                 type="number"
-                min="1"
+                min="0.1"
                 step="0.1"
                 value={secondLevel}
                 onChange={(e) => setSecondLevel(Number(e.target.value))}

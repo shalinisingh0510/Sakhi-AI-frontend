@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { LocalizedLink } from "@/lib/navigation";
 import Link from "next/link";
 import {
   Shield,
@@ -181,44 +182,44 @@ export function AppFooter() {
             </h3>
             <ul className="space-y-2 text-slate-400">
               <li>
-                <Link href="/tools/period-calculator" className="hover:text-white transition-colors">
+                <LocalizedLink href="/tools/period-calculator" className="hover:text-white transition-colors">
                   Period Calculator
-                </Link>
+                </LocalizedLink>
               </li>
               <li>
-                <Link href="/tools/ovulation-calculator" className="hover:text-white transition-colors">
+                <LocalizedLink href="/tools/ovulation-calculator" className="hover:text-white transition-colors">
                   Ovulation Calculator
-                </Link>
+                </LocalizedLink>
               </li>
               <li>
-                <Link href="/tools/due-date-calculator" className="hover:text-white transition-colors">
+                <LocalizedLink href="/tools/due-date-calculator" className="hover:text-white transition-colors">
                   Pregnancy Due Date Calculator
-                </Link>
+                </LocalizedLink>
               </li>
               <li>
-                <Link href="/tools/menstrual-cycle-calculator" className="hover:text-white transition-colors">
+                <LocalizedLink href="/tools/menstrual-cycle-calculator" className="hover:text-white transition-colors">
                   Menstrual Cycle Rhythm
-                </Link>
+                </LocalizedLink>
               </li>
               <li>
-                <Link href="/tools/implantation-calculator" className="hover:text-white transition-colors">
+                <LocalizedLink href="/tools/implantation-calculator" className="hover:text-white transition-colors">
                   Implantation Calculator
-                </Link>
+                </LocalizedLink>
               </li>
               <li>
-                <Link href="/tools/hcg-calculator" className="hover:text-white transition-colors">
+                <LocalizedLink href="/tools/hcg-calculator" className="hover:text-white transition-colors">
                   hCG Level Estimator
-                </Link>
+                </LocalizedLink>
               </li>
               <li>
-                <Link href="/tools/pregnancy-weeks-to-months-calculator" className="hover:text-white transition-colors">
+                <LocalizedLink href="/tools/pregnancy-weeks-to-months-calculator" className="hover:text-white transition-colors">
                   Weeks to Months Converter
-                </Link>
+                </LocalizedLink>
               </li>
               <li>
-                <Link href="/tools" className="text-teal-300 hover:text-white transition-colors font-medium">
+                <LocalizedLink href="/tools" className="text-teal-300 hover:text-white transition-colors font-medium">
                   View All Health Calculators →
-                </Link>
+                </LocalizedLink>
               </li>
             </ul>
           </div>

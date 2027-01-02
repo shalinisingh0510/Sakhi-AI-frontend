@@ -1,34 +1,18 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useCallback } from "react";
 import { Baby, CheckCircle2 } from "lucide-react";
-import { calculatorsApi, type WeeksToMonthsResult } from "@/lib/calculators-api";
+import { calculatorsApi } from "@/lib/calculators-api";
+import { useCalculation } from "./useCalculation";
 import { CalculatorLayout } from "./CalculatorLayout";
 import { FloStepper, FloTrimesterBar } from "./FloCalculatorWidgets";
 
 export function PregnancyWeeksToMonthsCalculator() {
   const [weeks, setWeeks] = useState(16);
   const [days, setDays] = useState(2);
-  const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<WeeksToMonthsResult | null>(null);
-
-  const handleCalculate = async (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    setLoading(true);
-    try {
-      const data = await calculatorsApi.calculateWeeksToMonths(weeks, days);
-      setResult(data);
-    } catch (err) {
-      console.error("Weeks to months calculation failed", err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    handleCalculate();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [weeks, days]);
+  const { loading, result, formRef, handleCalculate } = useCalculation(
+    useCallback(() => calculatorsApi.calculateWeeksToMonths(weeks, days), [weeks, days]),
+  );
 
   const formatDateDisplay = (dateStr: string) => {
     const d = new Date(dateStr + "T00:00:00");
@@ -97,7 +81,7 @@ export function PregnancyWeeksToMonthsCalculator() {
             <p className="text-xs text-ink/65 mt-0.5">Use the stepper or slider to choose your exact week and days.</p>
           </div>
 
-          <form onSubmit={handleCalculate} className="space-y-5">
+          <form ref={formRef} onSubmit={handleCalculate} className="space-y-5">
             {/* Stepper: Pregnancy Weeks */}
             <FloStepper
               id="weeksSelect"

@@ -1,36 +1,20 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useCallback } from "react";
 import { HeartPulse, Sparkles, CheckCircle2, Info } from "lucide-react";
-import { calculatorsApi, type ImplantationResult } from "@/lib/calculators-api";
+import { calculatorsApi, localToday } from "@/lib/calculators-api";
+import { useCalculation } from "./useCalculation";
 import { CalculatorLayout } from "./CalculatorLayout";
 import { FloStepper } from "./FloCalculatorWidgets";
 
 export function ImplantationCalculator() {
-  const todayStr = new Date().toISOString().split("T")[0];
+  const todayStr = localToday();
   const [method, setMethod] = useState<"od" | "lp">("od");
   const [inputDate, setInputDate] = useState(todayStr);
   const [cycleLength, setCycleLength] = useState(28);
-  const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<ImplantationResult | null>(null);
-
-  const handleCalculate = async (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    setLoading(true);
-    try {
-      const data = await calculatorsApi.calculateImplantation(method, inputDate, cycleLength);
-      setResult(data);
-    } catch (err) {
-      console.error("Implantation calculation failed", err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    handleCalculate();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [method, inputDate, cycleLength]);
+  const { loading, result, formRef, handleCalculate } = useCalculation(
+    useCallback(() => calculatorsApi.calculateImplantation(method, inputDate, cycleLength), [method, inputDate, cycleLength]),
+  );
 
   const formatDateDisplay = (dateStr: string) => {
     const d = new Date(dateStr + "T00:00:00");
@@ -107,7 +91,7 @@ export function ImplantationCalculator() {
             </div>
           </div>
 
-          <form onSubmit={handleCalculate} className="space-y-5">
+          <form ref={formRef} onSubmit={handleCalculate} className="space-y-5">
             <div>
               <label htmlFor="inputDate" className="block text-xs font-semibold uppercase tracking-wider text-ink/75 mb-1.5">
                 {method === "od" ? "Date of Ovulation" : "First Day of Last Period"}

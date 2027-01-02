@@ -128,8 +128,16 @@ export const LOCAL_CATALOG: CalculatorMeta[] = [
 // Helper Date Utilities
 function addDays(d: Date, days: number): Date {
   const result = new Date(d);
-  result.setDate(result.getDate() + days);
+  result.setUTCDate(result.getUTCDate() + days);
   return result;
+}
+
+export function localDateKey(date: Date): string {
+  return formatDate(new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate())));
+}
+
+export function localToday(): string {
+  return localDateKey(new Date());
 }
 
 function formatDate(d: Date): string {
@@ -137,7 +145,7 @@ function formatDate(d: Date): string {
 }
 
 function parseDate(s: string): Date {
-  return new Date(s + "T00:00:00");
+  return new Date(s);
 }
 
 // 1. Ovulation
@@ -436,7 +444,7 @@ export const calculatorsApi = {
       }
 
       const earlyDate = addDays(recDate, -4);
-      const today = new Date();
+      const today = parseDate(localToday());
       const dpo = Math.max(0, Math.floor((today.getTime() - ovulationDate.getTime()) / (1000 * 60 * 60 * 24)));
       const daysUntil = Math.floor((recDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
 
@@ -446,7 +454,7 @@ export const calculatorsApi = {
         days_past_ovulation: dpo,
         days_until_recommended_test: daysUntil,
         test_accuracy_today: dpo < 10 ? "Low (<25%)" : dpo < 14 ? "High (85-90%)" : "Very High (99%+)",
-        clinical_guidance: `The optimal day to test is ${recDate.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })} (14 DPO). Testing earlier than 10 DPO frequently causes false negatives.`,
+        clinical_guidance: `The optimal day to test is ${recDate.toLocaleDateString(undefined, { timeZone: "UTC", weekday: "long", month: "long", day: "numeric" })} (14 DPO). Testing earlier than 10 DPO frequently causes false negatives.`,
         timeline: [
           { stage: "Fertilization", dpo: 0, date: formatDate(ovulationDate), event: "Sperm fertilizes egg in fallopian tube" },
           { stage: "Implantation", dpo: 8, date: formatDate(addDays(ovulationDate, 8)), event: "Blastocyst implants; hCG release starts" },
@@ -524,7 +532,7 @@ export const calculatorsApi = {
   async calculatePeriod(lastPeriodDate: string, periodDuration: number = 5, cycleLength: number = 28, forecastMonths: number = 3): Promise<PeriodResult> {
     return postCalculator("period", { last_period_date: lastPeriodDate, period_duration: periodDuration, cycle_length: cycleLength, forecast_months: forecastMonths }, () => {
       const lmp = parseDate(lastPeriodDate);
-      const today = new Date();
+      const today = parseDate(localToday());
       const predictedCycles: PredictedCycle[] = [];
 
       for (let i = 1; i <= forecastMonths; i++) {
@@ -551,7 +559,7 @@ export const calculatorsApi = {
         next_period_end: first.period_end,
         next_ovulation_date: first.ovulation_date,
         predicted_cycles: predictedCycles,
-        summary_text: `Your next period is predicted to begin on ${parseDate(first.period_start).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })}.`,
+        summary_text: `Your next period is predicted to begin on ${parseDate(first.period_start).toLocaleDateString(undefined, { timeZone: "UTC", month: "long", day: "numeric", year: "numeric" })}.`,
       };
     });
   },
@@ -580,7 +588,7 @@ export const calculatorsApi = {
           { symptom: "Basal Body Temp Dip", details: "A transient 1-day temperature drop followed by sustained high luteal temperatures." },
           { symptom: "Fatigue & Tenderness", details: "Nascent progesterone elevation causing breast tenderness and drowsiness." },
         ],
-        clinical_note: `Implantation most commonly occurs 8 to 9 days after ovulation (normal physiological window: 6-10 DPO: ${winStart.toLocaleDateString(undefined, { month: "short", day: "numeric" })} - ${winEnd.toLocaleDateString(undefined, { month: "short", day: "numeric" })}).`,
+        clinical_note: `Implantation most commonly occurs 8 to 9 days after ovulation (normal physiological window: 6-10 DPO: ${winStart.toLocaleDateString(undefined, { timeZone: "UTC", month: "short", day: "numeric" })} - ${winEnd.toLocaleDateString(undefined, { timeZone: "UTC", month: "short", day: "numeric" })}).`,
       };
     });
   },
@@ -589,7 +597,7 @@ export const calculatorsApi = {
   async calculateWeeksToMonths(weeks: number, days: number = 0): Promise<WeeksToMonthsResult> {
     return postCalculator("pregnancy-weeks-to-months", { weeks, days }, () => {
       const totalDays = weeks * 7 + days;
-      const today = new Date();
+      const today = parseDate(localToday());
       const edd = addDays(today, 280 - totalDays);
       const percentage = Math.min(100, Number(((totalDays / 280) * 100).toFixed(1)));
 
@@ -654,7 +662,7 @@ export const calculatorsApi = {
   async calculateDueDate(method: "last_period" | "conception", inputDate: string, cycleLength: number = 28): Promise<DueDateResult> {
     return postCalculator("due-date", { method, date: inputDate, cycle_length: cycleLength }, () => {
       const parsed = parseDate(inputDate);
-      const today = new Date();
+      const today = parseDate(localToday());
       let edd: Date;
       let conception: Date;
       let gestDays: number;
@@ -693,7 +701,7 @@ export const calculatorsApi = {
           { milestone: "Fetal Viability", date: formatDate(addDays(lmpRef, 168)), gestational_age: "24 Weeks", description: "Important medical threshold for survival with neonatal care." },
           { milestone: "Full Term Delivery Window", date: formatDate(addDays(lmpRef, 259)), gestational_age: "37 - 40 Weeks", description: "Baby is fully developed and ready for labor." },
         ],
-        clinical_guideline: `Estimated Delivery Date: ${edd.toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })}. Only about 4-5% of babies arrive on their exact due date.`,
+        clinical_guideline: `Estimated Delivery Date: ${edd.toLocaleDateString(undefined, { timeZone: "UTC", month: "long", day: "numeric", year: "numeric" })}. Only about 4-5% of babies arrive on their exact due date.`,
       };
     });
   },
@@ -702,7 +710,7 @@ export const calculatorsApi = {
   async calculateIvfDueDate(transferDate: string, transferType: "tr-1" | "tr-2" | "tr-3" | "tr-4" = "tr-2"): Promise<IvfDueDateResult> {
     return postCalculator("ivf-due-date", { date: transferDate, transfer_type: transferType }, () => {
       const parsed = parseDate(transferDate);
-      const today = new Date();
+      const today = parseDate(localToday());
       let addDaysCount = 261;
       let offset = 19;
       let label = "Day 5 Blastocyst Transfer";
@@ -740,7 +748,7 @@ export const calculatorsApi = {
           { milestone: "First Viability Scan", date: formatDate(addDays(theoreticalLmp, 45)), gestational_age: "6.5 Weeks", description: "Confirmation of gestational sac and fetal cardiac activity." },
           { milestone: "Graduation to OB/GYN", date: formatDate(addDays(theoreticalLmp, 70)), gestational_age: "10 Weeks", description: "Discontinuation of supplemental fertility medications." },
         ],
-        clinical_explanation: `Because transfer timing is precisely documented in IVF, your estimated due date of ${edd.toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })} is among the most accurate in obstetrics.`,
+        clinical_explanation: `Because transfer timing is precisely documented in IVF, your estimated due date of ${edd.toLocaleDateString(undefined, { timeZone: "UTC", month: "long", day: "numeric", year: "numeric" })} is among the most accurate in obstetrics.`,
       };
     });
   },
@@ -749,7 +757,7 @@ export const calculatorsApi = {
   async calculateUltrasoundDueDate(ultrasoundDate: string, weeks: number, days: number = 0, crlMm?: number): Promise<UltrasoundDueDateResult> {
     return postCalculator("due-date-by-ultrasound", { ultrasound_date: ultrasoundDate, weeks, days, crl_mm: crlMm }, () => {
       const scanDate = parseDate(ultrasoundDate);
-      const today = new Date();
+      const today = parseDate(localToday());
       const scanDays = weeks * 7 + days;
       const edd = addDays(scanDate, 280 - scanDays);
       const theoreticalLmp = addDays(scanDate, -scanDays);
@@ -769,7 +777,7 @@ export const calculatorsApi = {
         current_gestational_age_days: currentDaysRem,
         days_remaining: daysRem,
         acog_redating_criteria: "According to ACOG Committee Opinion No. 700, first trimester ultrasound (<14 weeks) is the most accurate method to establish gestational age. If scan dating differs from LMP dating by >5-7 days, ultrasound dating is adopted as the final EDD.",
-        scan_insights: `Based on your scan on ${scanDate.toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })} measuring ${weeks}w ${days}d, your estimated due date is ${edd.toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })}.`,
+        scan_insights: `Based on your scan on ${scanDate.toLocaleDateString(undefined, { timeZone: "UTC", month: "long", day: "numeric", year: "numeric" })} measuring ${weeks}w ${days}d, your estimated due date is ${edd.toLocaleDateString(undefined, { timeZone: "UTC", month: "long", day: "numeric", year: "numeric" })}.`,
       };
     });
   },

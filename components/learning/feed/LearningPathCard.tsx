@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { type LearningPath } from "@/lib/api";
 import { BookOpen, Clock, ArrowRight, Layers } from "lucide-react";
@@ -11,11 +12,13 @@ interface LearningPathCardProps {
 }
 
 export function LearningPathCard({ path, progressPercent }: LearningPathCardProps) {
+  const tr = useTranslations("LearnUI");
+  const locale = useLocale();
   const isStarted = progressPercent !== undefined && progressPercent > 0;
   
   return (
     <Link 
-      href={`/learn/paths/${path.slug}`}
+      href={`/${locale}/learn/paths/${path.slug}`}
       className="group flex flex-col sm:flex-row overflow-hidden rounded-2xl border border-[#EDE2E7] bg-white shadow-2xs transition-all duration-300 hover:border-berry/40 hover:shadow-md hover:-translate-y-0.5"
     >
       {/* Thumbnail */}
@@ -34,7 +37,7 @@ export function LearningPathCard({ path, progressPercent }: LearningPathCardProp
 
         <div className="absolute top-2.5 left-2.5 rounded-md bg-white/90 backdrop-blur-md px-2 py-0.5 text-[10px] font-bold text-berry shadow-2xs border border-white/60 flex items-center gap-1">
           <Layers size={11} />
-          <span>Learning Path</span>
+          <span>{tr("path")}</span>
         </div>
         
         {/* Progress bar overlay if started */}
@@ -53,12 +56,12 @@ export function LearningPathCard({ path, progressPercent }: LearningPathCardProp
         <div>
           <div className="mb-1.5 flex items-center gap-2">
             <span className="text-xs font-semibold text-slate-500">
-              {path.modules.length} {path.modules.length === 1 ? "Module" : "Modules"}
+              {tr("modules", { count: path.modules.length })}
             </span>
             <span className="text-slate-300">•</span>
             <span className="flex items-center gap-1 text-xs text-slate-500 font-medium">
               <Clock size={12} />
-              <span>Self-paced</span>
+              <span>{tr("pace")}</span>
             </span>
           </div>
 
@@ -67,22 +70,22 @@ export function LearningPathCard({ path, progressPercent }: LearningPathCardProp
           </h3>
 
           <p className="mt-1 line-clamp-2 text-xs text-slate-500 leading-relaxed">
-            {path.description || "Start this structured curriculum to gain clear, medically validated guidance."}
+            {path.description || tr("pathIntro")}
           </p>
         </div>
 
         <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
           <div className="text-xs font-medium text-slate-500">
             {isStarted ? (
-              <span className="text-berry font-semibold">{progressPercent}% Completed</span>
+              <span className="text-berry font-semibold">{tr("percent", { percent: progressPercent })}</span>
             ) : (
-              <span>Certificate on completion</span>
+              <span>{tr("certificate")}</span>
             )}
           </div>
           
           <div className="inline-flex items-center gap-1 text-xs font-semibold text-[#3F1F36] group-hover:text-berry transition-colors">
             <span>
-              {progressPercent === 100 ? "Review Path" : isStarted ? "Resume Path" : "Start Path"}
+              {progressPercent === 100 ? tr("review") : isStarted ? tr("resume") : tr("startPath")}
             </span>
             <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
           </div>

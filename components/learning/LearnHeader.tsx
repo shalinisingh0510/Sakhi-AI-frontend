@@ -1,5 +1,7 @@
 "use client";
 
+import { useTopicLabel } from "@/components/learning/useTopicLabel";
+import { useLocale, useTranslations } from "next-intl";
 import { Menu, Search, SlidersHorizontal, Loader2, Sparkles } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState, useEffect } from "react";
@@ -19,6 +21,9 @@ const LANGUAGES = [
 ];
 
 export function LearnHeader({ onOpenMobileNav, title, description }: LearnHeaderProps) {
+  const tr = useTranslations("LearnUI");
+  const locale = useLocale();
+  const topicLabel = useTopicLabel();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -27,7 +32,7 @@ export function LearnHeader({ onOpenMobileNav, title, description }: LearnHeader
 
   // For Language Selector
   const [isUpdatingLang, setIsUpdatingLang] = useState(false);
-  const currentLangCode = searchParams?.get("language") || user?.language || "en";
+  const currentLangCode = locale;
 
   // For Search Debouncing
   const initialSearch = searchParams?.get("search") || "";
@@ -70,18 +75,20 @@ export function LearnHeader({ onOpenMobileNav, title, description }: LearnHeader
     if (newLang === currentLangCode || isUpdatingLang) return;
     setIsUpdatingLang(true);
 
+    updateUser({ language: newLang as SupportedLanguage });
+    const params = new URLSearchParams(searchParams?.toString() || "");
+    params.set("language", newLang);
+    if (searchTerm) params.set("search", searchTerm);
+    else params.delete("search");
+    params.delete("page");
+    const path = pathname.replace(/^\/[^/]+(?=\/learn(?:\/|$))/, "");
+    router.replace(`/${newLang}${path}?${params.toString()}`, { scroll: false });
+
     try {
       if (token) {
         const langObj = LANGUAGES.find(l => l.code === newLang);
         await authApi.updateProfile(token, { preferred_language: langObj?.fullName || "english" });
       }
-
-      updateUser({ language: newLang as SupportedLanguage });
-
-      const params = new URLSearchParams(searchParams?.toString() || "");
-      params.set("language", newLang);
-      params.delete("page");
-      router.replace(`${pathname}?${params.toString()}`, { scroll: false });
     } catch (error) {
       console.error("Failed to update language preference", error);
     } finally {
@@ -91,9 +98,9 @@ export function LearnHeader({ onOpenMobileNav, title, description }: LearnHeader
 
   const handleTopicClick = (slug: string) => {
     if (!slug) {
-      router.push("/learn");
+      router.push(`/${locale}/learn`);
     } else {
-      router.push(`/learn/topics/${slug}`);
+      router.push(`/${locale}/learn/topics/${slug}`);
     }
   };
 
@@ -113,13 +120,13 @@ export function LearnHeader({ onOpenMobileNav, title, description }: LearnHeader
           <button
             onClick={onOpenMobileNav}
             className="lg:hidden rounded-xl p-1.5 text-ink/70 hover:bg-white/80 hover:text-ink transition-colors"
-            aria-label="Open menu"
+            aria-label={tr("open")}
           >
             <Menu size={22} />
           </button>
           <div className="inline-flex items-center gap-1.5 rounded-full border border-berry/15 bg-berry/10 px-3.5 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-berry">
             <Sparkles size={12} />
-            <span>SAKHI LEARNING</span>
+            <span>{tr("brand")}</span>
           </div>
         </div>
 
@@ -130,6 +137,7 @@ export function LearnHeader({ onOpenMobileNav, title, description }: LearnHeader
             return (
               <button
                 key={lang.code}
+                aria-pressed={isActive}
                 onClick={() => handleLanguageChange(lang.code)}
                 disabled={isUpdatingLang}
                 className={`rounded-full px-3 py-1 text-xs font-semibold transition-all ${
@@ -153,10 +161,10 @@ export function LearnHeader({ onOpenMobileNav, title, description }: LearnHeader
       {/* Main Greeting & Subtitle */}
       <div className="relative z-10 mt-5">
         <h1 className="font-display text-2xl sm:text-3xl md:text-[34px] font-bold text-ink leading-tight tracking-tight">
-          {title || (userName ? `What will you learn today, ${userName}?` : "What will you learn today?")}
+          {title || (userName ? tr("greeting", { name: userName }) : tr("welcome"))}
         </h1>
         <p className="mt-2 text-xs sm:text-sm text-ink/70 max-w-2xl leading-relaxed">
-          {description || "Explore a topic, try a short lesson or pick up where you left off."}
+          {description || tr("subtitle")}
         </p>
       </div>
 
@@ -166,8 +174,8 @@ export function LearnHeader({ onOpenMobileNav, title, description }: LearnHeader
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
           <input
             type="search"
-            aria-label="Search learning topics"
-            placeholder="Search topics (e.g. cramps, iron-rich diet, menstrual cup, PCOS symptoms)..."
+            aria-label={tr("search")}
+            placeholder={tr("placeholder")}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="w-full rounded-2xl border border-slate-200/90 bg-white/95 py-3.5 pl-11 pr-4 text-sm text-ink shadow-sm outline-none transition-all placeholder:text-slate-400 focus:border-berry focus:bg-white focus:ring-2 focus:ring-berry/20"
@@ -182,7 +190,7 @@ export function LearnHeader({ onOpenMobileNav, title, description }: LearnHeader
           className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#3F1F36] px-5 py-3.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#522947] active:scale-[0.99] shrink-0"
         >
           <SlidersHorizontal size={15} />
-          <span>Filter Library</span>
+          <span>{tr("filter")}</span>
         </button>
       </div>
 
@@ -196,7 +204,7 @@ export function LearnHeader({ onOpenMobileNav, title, description }: LearnHeader
               : "bg-white/80 text-slate-700 border border-slate-200/80 hover:bg-white"
           }`}
         >
-          All Topics ({topics.length || 8})
+          {tr("topicsCount", { count: topics.length })}
         </button>
         {topics.map((t) => {
           const isActive = pathname.includes(`/learn/topics/${t.slug}`);
@@ -211,7 +219,7 @@ export function LearnHeader({ onOpenMobileNav, title, description }: LearnHeader
               }`}
             >
               {t.icon && <span className="text-xs">{t.icon}</span>}
-              <span>{t.name}</span>
+              <span>{topicLabel(t)}</span>
             </button>
           );
         })}

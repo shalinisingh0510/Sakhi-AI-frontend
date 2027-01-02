@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { LearnSidebar } from "./LearnSidebar";
@@ -11,6 +12,7 @@ interface LearnMobileDrawerProps {
 }
 
 export function LearnMobileDrawer({ isOpen, onClose }: LearnMobileDrawerProps) {
+  const tr = useTranslations("LearnUI");
   const pathname = usePathname();
 
   // Close drawer on route change
@@ -48,14 +50,14 @@ export function LearnMobileDrawer({ isOpen, onClose }: LearnMobileDrawerProps) {
         }`}
         role="dialog"
         aria-modal="true"
-        aria-label="Learn navigation menu"
+        aria-label={tr("menuNav")}
       >
         <div className="flex items-center justify-between border-b border-slate-100 p-4">
-          <h2 className="font-display text-lg font-bold text-ink">Learn Menu</h2>
+          <h2 className="font-display text-lg font-bold text-ink">{tr("menu")}</h2>
           <button
             onClick={onClose}
             className="rounded-full p-2 text-ink/60 hover:bg-slate-100 hover:text-ink focus:outline-none"
-            aria-label="Close menu"
+            aria-label={tr("close")}
           >
             <X size={20} />
           </button>

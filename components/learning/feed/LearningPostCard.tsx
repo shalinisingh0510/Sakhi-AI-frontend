@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { type LearningContent } from "@/lib/api";
 import { Image as ImageIcon, ArrowRight, ShieldCheck, Languages } from "lucide-react";
@@ -5,6 +6,7 @@ import { BookmarkButton } from "@/components/learning/BookmarkButton";
 import { getCategoryBadge } from "./LearningArticleCard";
 
 export function LearningPostCard({ content, href }: { content: LearningContent; href: string }) {
+  const tr = useTranslations("LearnUI");
   const badge = getCategoryBadge(content.category, content.audience);
 
   return (
@@ -28,7 +30,7 @@ export function LearningPostCard({ content, href }: { content: LearningContent; 
           {/* Floating Pill Top-Left */}
           <div className="absolute top-2.5 left-2.5">
             <span className={`inline-flex items-center rounded-md px-2.5 py-0.5 text-[11px] font-bold tracking-tight shadow-2xs backdrop-blur-sm ${badge.className}`}>
-              {badge.label}
+              {tr(badge.label)}
             </span>
           </div>
 
@@ -36,7 +38,7 @@ export function LearningPostCard({ content, href }: { content: LearningContent; 
           <div className="absolute top-2.5 right-2.5">
             <span className="inline-flex items-center gap-1 rounded-md bg-white/90 backdrop-blur-md px-2 py-0.5 text-[10px] font-bold text-slate-700 shadow-2xs border border-white/70">
               <Languages size={11} className="text-berry" />
-              <span>2 Langs</span>
+              <span>{tr("langs")}</span>
             </span>
           </div>
         </div>
@@ -46,11 +48,11 @@ export function LearningPostCard({ content, href }: { content: LearningContent; 
           {/* Meta Row */}
           <div className="mb-2 flex items-center justify-between text-[11px] font-medium text-slate-400">
             <span className="flex items-center gap-1 text-slate-500 font-medium">
-              <ImageIcon size={11} className="text-berry" /> Illustrated Infographic
+              <ImageIcon size={11} className="text-berry" /> {tr("illustrated")}
             </span>
             {content.medical_review_status === "MEDICALLY_REVIEWED" && (
               <span className="flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">
-                <ShieldCheck size={11} /> Verified
+                <ShieldCheck size={11} /> {tr("verified")}
               </span>
             )}
           </div>
@@ -70,7 +72,7 @@ export function LearningPostCard({ content, href }: { content: LearningContent; 
           {/* Footer */}
           <div className="mt-auto pt-3 flex items-center justify-between border-t border-slate-100">
             <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#3F1F36] group-hover:text-berry transition-colors">
-              Explore Guide <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
+              {tr("explore")} <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
             </span>
             <BookmarkButton contentId={content.id} size={16} className="p-1 text-slate-400 hover:text-berry" />
           </div>

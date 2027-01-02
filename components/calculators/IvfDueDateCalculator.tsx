@@ -1,35 +1,19 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useCallback } from "react";
 import { Microscope, CheckCircle2, Info, Sparkles } from "lucide-react";
-import { calculatorsApi, type IvfDueDateResult } from "@/lib/calculators-api";
+import { calculatorsApi, localToday } from "@/lib/calculators-api";
+import { useCalculation } from "./useCalculation";
 import { CalculatorLayout } from "./CalculatorLayout";
 import { FloTrimesterBar } from "./FloCalculatorWidgets";
 
 export function IvfDueDateCalculator() {
-  const todayStr = new Date().toISOString().split("T")[0];
+  const todayStr = localToday();
   const [transferDate, setTransferDate] = useState(todayStr);
   const [transferType, setTransferType] = useState<"tr-1" | "tr-2" | "tr-3" | "tr-4">("tr-2");
-  const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<IvfDueDateResult | null>(null);
-
-  const handleCalculate = async (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    setLoading(true);
-    try {
-      const data = await calculatorsApi.calculateIvfDueDate(transferDate, transferType);
-      setResult(data);
-    } catch (err) {
-      console.error("IVF due date calculation failed", err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    handleCalculate();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [transferDate, transferType]);
+  const { loading, result, formRef, handleCalculate } = useCalculation(
+    useCallback(() => calculatorsApi.calculateIvfDueDate(transferDate, transferType), [transferDate, transferType]),
+  );
 
   const formatDateDisplay = (dateStr: string) => {
     const d = new Date(dateStr + "T00:00:00");
@@ -113,7 +97,7 @@ export function IvfDueDateCalculator() {
             <p className="text-xs text-ink/65 mt-0.5">Select your embryo stage and transfer date.</p>
           </div>
 
-          <form onSubmit={handleCalculate} className="space-y-5">
+          <form ref={formRef} onSubmit={handleCalculate} className="space-y-5">
             <div>
               <label htmlFor="transferDate" className="block text-xs font-semibold uppercase tracking-wider text-ink/75 mb-1.5">
                 Date of Transfer or Retrieval

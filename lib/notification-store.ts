@@ -184,6 +184,14 @@ interface NotificationState {
   publishModule: (title: string, moduleId: string, category?: string, summary?: string) => Promise<void>;
 }
 
+let fetchSeq = 0;
+const seenDuringFetch = new Set<string>();
+const LOCAL_PREFIXES = ["local-notif-", "pub-mod-"];
+
+function isLocalNotificationId(id: string): boolean {
+  return LOCAL_PREFIXES.some((prefix) => id.startsWith(prefix));
+}
+
 export const useNotificationStore = create<NotificationState>()(
   persist(
     (set, get) => ({
@@ -199,42 +207,94 @@ export const useNotificationStore = create<NotificationState>()(
 
       fetchNotifications: async () => {
         const token = useAuthStore.getState().token;
+        const requestUserId = useAuthStore.getState().user?.id ?? null;
         if (!token) {
           // If guest, calculate unread from local items
           const items = get().notifications;
-          set({ unreadCount: items.filter((n) => !n.is_read).length });
+          set({ unreadCount: items.filter((n) => !n.is_read).length, isLoading: false });
           return;
         }
 
+        const currentSeq = ++fetchSeq;
+        seenDuringFetch.clear();
         set({ isLoading: true });
         try {
-          const list = await notificationApi.list(token, 1, 30);
-          const unreadRes = await notificationApi.getUnreadCount(token);
+          const [list, unreadRes] = await Promise.all([
+            notificationApi.list(token, 1, 30),
+            notificationApi.getUnreadCount(token),
+          ]);
+          if (
+            currentSeq !== fetchSeq ||
+            (useAuthStore.getState().user?.id ?? null) !== requestUserId
+          ) {
+            return;
+          }
+          // Preserve notifications marked read while this fetch was in flight
+          let adjustedUnread = unreadRes.unread_count;
+          const nowIso = new Date().toISOString();
+          const mergedList = list.map((item) => {
+            if (seenDuringFetch.has(item.id) && !item.is_read) {
+              adjustedUnread = Math.max(0, adjustedUnread - 1);
+              return { ...item, is_read: true, read_at: item.read_at ?? nowIso };
+            }
+            return item;
+          });
+          seenDuringFetch.clear();
           set({
-            notifications: list,
-            unreadCount: unreadRes.unread_count,
+            notifications: mergedList,
+            unreadCount: adjustedUnread,
             isLoading: false,
           });
         } catch (err) {
+          if (
+            currentSeq !== fetchSeq ||
+            (useAuthStore.getState().user?.id ?? null) !== requestUserId
+          ) {
+            return;
+          }
+          seenDuringFetch.clear();
           console.warn("Notification fetch warning:", err);
           set({ isLoading: false });
         }
       },
 
       markAsRead: async (id: string) => {
+        const prevNotifications = get().notifications;
+        const prevUnreadCount = get().unreadCount;
+        const target = prevNotifications.find((n) => n.id === id);
+
+        // Only decrement count and call backend if the notification is currently unread
+        if (!target || target.is_read) {
+          return;
+        }
+
         const token = useAuthStore.getState().token;
+        const requestUserId = useAuthStore.getState().user?.id ?? null;
+        const readAt = new Date().toISOString();
+
+        if (get().isLoading) {
+          seenDuringFetch.add(id);
+        }
+
         set((state) => ({
           notifications: state.notifications.map((n) =>
-            n.id === id ? { ...n, is_read: true, read_at: new Date().toISOString() } : n
+            n.id === id && !n.is_read ? { ...n, is_read: true, read_at: readAt } : n
           ),
           unreadCount: Math.max(0, state.unreadCount - 1),
         }));
 
-        if (token) {
+        if (token && !isLocalNotificationId(id)) {
           try {
             await notificationApi.markRead(token, id);
           } catch (err) {
+            seenDuringFetch.delete(id);
             console.warn("Failed to sync markRead to backend:", err);
+            if ((useAuthStore.getState().user?.id ?? null) === requestUserId) {
+              set({
+                notifications: prevNotifications,
+                unreadCount: prevUnreadCount,
+              });
+            }
           }
         }
       },
@@ -456,8 +516,10 @@ export const useNotificationStore = create<NotificationState>()(
 if (typeof window !== "undefined") {
   useAuthStore.subscribe((current, previous) => {
     if (current.user?.id !== previous.user?.id) {
+      fetchSeq += 1;
+      seenDuringFetch.clear();
       useNotificationStore.setState({
-        notifications: [], unreadCount: 0, activeToast: null, lastTickTime: 0, topicIndex: 0,
+        notifications: [], unreadCount: 0, activeToast: null, lastTickTime: 0, topicIndex: 0, isLoading: false,
       });
     }
   });

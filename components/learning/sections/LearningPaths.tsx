@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { learningApi, type LearningPath } from "@/lib/api";
 import { useAuthStore } from "@/lib/auth-store";
@@ -12,6 +13,8 @@ interface LearningPathsProps {
 }
 
 export function LearningPaths({ topicSlug, limit = 3 }: LearningPathsProps) {
+  const tr = useTranslations("LearnUI");
+  const locale = useLocale();
   const { token } = useAuthStore();
   const [paths, setPaths] = useState<LearningPath[]>([]);
   const [loading, setLoading] = useState(true);
@@ -20,7 +23,7 @@ export function LearningPaths({ topicSlug, limit = 3 }: LearningPathsProps) {
     if (!token) return;
     
     // Fetch learning paths
-    learningApi.getPaths(token, { topic_slug: topicSlug })
+    learningApi.getPaths(token, { topic_slug: topicSlug, language: locale === "hi" ? "hi" : undefined })
       .then((res) => {
         if (res.items) {
           setPaths(res.items.slice(0, limit));
@@ -28,7 +31,7 @@ export function LearningPaths({ topicSlug, limit = 3 }: LearningPathsProps) {
       })
       .catch(() => {})
       .finally(() => setLoading(false));
-  }, [token, topicSlug, limit]);
+  }, [token, topicSlug, limit, locale]);
 
   if (loading) {
     return (
@@ -36,7 +39,7 @@ export function LearningPaths({ topicSlug, limit = 3 }: LearningPathsProps) {
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <BookOpen className="text-berry" size={24} />
-            <h2 className="font-display text-xl font-bold text-ink">Learning Paths</h2>
+            <h2 className="font-display text-xl font-bold text-ink">{tr("paths")}</h2>
           </div>
         </div>
         <div className="flex flex-col gap-4">
@@ -56,7 +59,7 @@ export function LearningPaths({ topicSlug, limit = 3 }: LearningPathsProps) {
         <div className="flex items-center gap-2">
           <BookOpen className="text-berry" size={24} />
           <h2 className="font-display text-2xl font-bold text-ink">
-            {topicSlug ? "Topic Learning Paths" : "Guided Learning Paths"}
+            {topicSlug ? tr("topicPaths") : tr("guided")}
           </h2>
         </div>
       </div>
