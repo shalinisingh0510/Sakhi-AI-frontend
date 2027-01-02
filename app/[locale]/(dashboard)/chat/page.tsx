@@ -18,6 +18,7 @@ import { Shield, Zap, KeyRound } from "lucide-react";
 
 import { UserMessage } from "@/components/chat/UserMessage";
 import { AssistantMessage } from "@/components/chat/AssistantMessage";
+import { ChatLearningLinks } from "@/components/chat/ChatLearningLinks";
 import { ChatSidebar } from "@/components/chat/ChatSidebar";
 
 const LOCALE_TO_LANG: Record<string, string> = {
@@ -403,17 +404,21 @@ function ChatInner() {
               </div>
             )}
 
-            {messages.map((msg) => (
+            {messages.map((msg, index) => (
               msg.role === "user" ? (
                 <UserMessage key={msg.id} message={msg} />
               ) : (
-                <AssistantMessage 
-                  key={msg.id} 
-                  message={msg} 
-                  isSpeaking={false} 
-                  onSpeak={speak} 
-                  onCopy={() => {}} 
-                />
+                <div key={msg.id}>
+                  <AssistantMessage
+                    message={msg}
+                    isSpeaking={false}
+                    onSpeak={speak}
+                    onCopy={() => {}}
+                  />
+                  {index === messages.length - 1 && messages[index - 1]?.role === "user" && (
+                    <ChatLearningLinks question={messages[index - 1].content} answer={msg.content} />
+                  )}
+                </div>
               )
             ))}
 
