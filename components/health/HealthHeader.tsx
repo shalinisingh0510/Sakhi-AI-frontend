@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
-import { useAuthStore } from "@/lib/auth-store";
 import {
   ArrowLeft,
   Calendar,
@@ -18,9 +18,8 @@ export function HealthHeader() {
   const pathname = usePathname();
   const locale = useLocale();
   const t = useTranslations("Health");
-  const { isAuthenticated, token } = useAuthStore();
+  const navigation = useRef<HTMLElement>(null);
 
-  const isUserAuthenticated = Boolean(isAuthenticated && token);
   const cleanPath = (pathname || "").replace(/^\/[a-z]{2}(?=\/|$)/, "") || "/";
   const isSubpage = cleanPath !== "/health" && cleanPath.startsWith("/health/");
   const localize = (href: string) => (locale === "en" ? href : `/${locale}${href}`);
@@ -48,50 +47,44 @@ export function HealthHeader() {
     );
   };
 
+  useEffect(() => {
+    const nav = navigation.current;
+    const active = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!nav || !active) return;
+    const tabBounds = active.getBoundingClientRect();
+    const navBounds = nav.getBoundingClientRect();
+    nav.scrollLeft += tabBounds.left - navBounds.left - (nav.clientWidth - active.clientWidth) / 2;
+  }, [cleanPath]);
+
   return (
-    <header className="signature-health-header mb-6 pt-6 space-y-4">
-      <div className="flex flex-col gap-1 md:flex-row md:items-end md:justify-between">
-        <div>
-          {isSubpage && (
-            <Link
-              href={localize("/health")}
-              className="mb-2 inline-flex items-center gap-1.5 text-xs font-semibold text-berry hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/40"
-            >
-              <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>{t("backToHub")}</span>
-            </Link>
-          )}
-          <h1 className="font-display text-4xl tracking-tight text-ink md:text-5xl">
-            {t("title")}
-          </h1>
-
-        </div>
-      </div>
-
-      {/* Compact horizontal navigation tabs preserved across all Health Hub subpages */}
-      {isUserAuthenticated && (
-        <nav aria-label={t("sectionsLabel")} className="flex items-center gap-1.5 overflow-x-auto pb-2">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const active = isActive(item.href, item.exact);
+    <>
+      <header className="signature-health-header mb-3 pt-6">
+        <h1 className="font-display text-4xl tracking-tight text-ink md:text-5xl">{t("title")}</h1>
+      </header>
+      <div className="sticky top-[68px] z-20 mb-4 min-w-0 border-b border-peach bg-[#fcfaf5] py-2">
+        {isSubpage && (
+          <Link href={localize("/health")}
+            className="mb-1 inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-berry hover:bg-blush focus-visible:outline-berry">
+            <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+            {hi ? "हेल्थ हब पर वापस जाएँ" : t("backToHub")}
+          </Link>
+        )}
+        <nav ref={navigation} aria-label={hi ? "हेल्थ हब के सेक्शन" : t("sectionsLabel")}
+          className="flex min-w-0 items-center gap-1.5 overflow-x-auto px-1 py-1">
+          {navItems.map(({ href, label, icon: Icon, exact }) => {
+            const active = isActive(href, exact);
             return (
-              <Link
-                key={item.href}
-                href={localize(item.href)}
-                aria-current={active ? "page" : undefined}
-                className={`flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-semibold transition-all ${
-                  active
-                    ? "bg-berry text-white shadow-2xs"
-                    : "text-ink/70 hover:bg-white hover:text-ink"
-                }`}
-              >
-                <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>{item.label}</span>
+              <Link key={href} href={localize(href)} aria-current={active ? "page" : undefined}
+                className={`flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 text-xs font-semibold focus-visible:outline-berry ${
+                  active ? "bg-berry text-white" : "text-ink/70 hover:bg-white hover:text-ink"
+                }`}>
+                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                {label}
               </Link>
             );
           })}
         </nav>
-      )}
-    </header>
+      </div>
+    </>
   );
 }
