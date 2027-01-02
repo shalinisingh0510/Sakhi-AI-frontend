@@ -28,8 +28,9 @@ import { LearningPostCard } from "@/components/learning/feed/LearningPostCard";
 
 function CaregiversPageContent() {
   const locale = useLocale();
-  const isHi = locale === "hi";
-  const { token } = useAuthStore();
+  const { token, user } = useAuthStore();
+  const preferredLanguage = user?.language || locale || "en";
+  const isHi = preferredLanguage === "hi";
 
   const TYPES = [
     { id: "", label: isHi ? "सभी प्रारूप" : "All Formats" },
@@ -79,6 +80,7 @@ function CaregiversPageContent() {
     try {
       const res = await learningApi.getFeed(token, {
         category: "caregivers",
+        language: preferredLanguage,
         type: typeFilter || undefined,
         search: searchQuery || undefined,
         subtopic_id: selectedSubtopic !== "all" ? selectedSubtopic : undefined,
@@ -104,7 +106,7 @@ function CaregiversPageContent() {
       setLoading(false);
       setLoadingMore(false);
     }
-  }, [token, typeFilter, searchQuery, selectedSubtopic]);
+  }, [token, typeFilter, searchQuery, selectedSubtopic, preferredLanguage]);
 
   useEffect(() => {
     fetchCaregiverContent(1, false);
@@ -116,8 +118,8 @@ function CaregiversPageContent() {
     // Prioritize content matching active language (e.g. Hindi when locale is 'hi')
     const sortWithLocale = (comparator: (a: LearningContent, b: LearningContent) => number) => {
       return items.sort((a, b) => {
-        const aMatches = a.language === locale ? 1 : 0;
-        const bMatches = b.language === locale ? 1 : 0;
+        const aMatches = a.language === preferredLanguage ? 1 : 0;
+        const bMatches = b.language === preferredLanguage ? 1 : 0;
         if (bMatches !== aMatches) return bMatches - aMatches;
         return comparator(a, b);
       });
@@ -133,7 +135,7 @@ function CaregiversPageContent() {
       return sortWithLocale((a, b) => a.title.localeCompare(b.title));
     }
     return sortWithLocale(() => 0);
-  }, [data, sortBy, locale]);
+  }, [data, sortBy, locale, preferredLanguage]);
 
   return (
     <div className="signature-caregivers mx-auto flex max-w-[1536px] gap-8 px-4 py-6 md:px-8">
