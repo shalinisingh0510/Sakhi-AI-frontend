@@ -37,6 +37,7 @@ function LearnPageContent() {
   const router = useRouter();
   const pathname = usePathname();
   const locale = useLocale();
+  const preferredLanguage = user?.language || locale || "en";
   const prefix = locale === "en" ? "" : `/${locale}`;
   const isHi = locale === "hi";
   const isMr = locale === "mr";
@@ -55,7 +56,7 @@ function LearnPageContent() {
   
   const searchQuery = searchParams?.get("search") || "";
   const typeFilter = searchParams?.get("type") || "";
-  const feedLanguage = locale === "hi" || locale === "mr" || searchParams?.get("language") ? locale : undefined;
+  const feedLanguage = searchParams?.get("language") || preferredLanguage;
 
   const networkErrorMessage = isMr
     ? "सर्व्हरशी संपर्क साधता आला नाही. कृपया तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा."
@@ -63,7 +64,7 @@ function LearnPageContent() {
       ? "सर्वर से संपर्क नहीं हो सका। कृपया अपना कनेक्शन जांचें और पुनः प्रयास करें।"
       : "Unable to reach the server. Check your connection and try again.";
 
-  const language = locale;
+  const language = preferredLanguage;
   const [ranked, setRanked] = useState<LearningContent[]>([]);
   useEffect(() => {
     let current = true;
@@ -145,7 +146,7 @@ function LearnPageContent() {
       return [...ranked, ...data.filter(item => !ids.has(item.id))];
     }
     const items = [...data];
-    const targetLang = (locale || "en").toLowerCase();
+    const targetLang = preferredLanguage.toLowerCase();
 
     const isMatch = (item: LearningContent) => {
       const l = (item.language || "").toLowerCase();
@@ -168,7 +169,7 @@ function LearnPageContent() {
       }
       return 0;
     });
-  }, [data, sortBy, locale, ranked, searchQuery, typeFilter]);
+  }, [data, sortBy, locale, preferredLanguage, ranked, searchQuery, typeFilter]);
 
   const isSearchingOrFiltering = !!searchQuery || !!typeFilter;
 

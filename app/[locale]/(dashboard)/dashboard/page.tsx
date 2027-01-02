@@ -32,18 +32,24 @@ export default function DashboardPage() {
   const [learningData, setLearningData] = useState<LearningSummary | null>(null);
 
   const locale = useLocale();
+  const preferredLanguage = user?.language || locale || "en";
   const [stories, setStories] = useState<LearningContent[]>([]);
+  const [recommended, setRecommended] = useState<LearningContent | null>(null);
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
     let active = true;
     setHealthData(null);
     setLearningData(null);
     setStories([]);
+    setRecommended(null);
     setLoaded(false);
     if (!token) return;
-    learningApi.getFeed(token, { is_short_form: true, limit: 4 })
+    learningApi.getFeed(token, { is_short_form: true, language: preferredLanguage, limit: 4 })
       .then(({items}) => { if (active) setStories(items); })
       .catch(() => { /* The library link stays available offline. */ });
+    learningApi.getRecommendations(token, 4, false, preferredLanguage)
+      .then(({items}) => { if (active) setRecommended(items[0]?.content ?? null); })
+      .catch(() => { /* Continue with the language-filtered short-form feed. */ });
     Promise.allSettled([wellnessApi.getDashboard(token), learningApi.getSummary(token)])
       .then(([health, learning]) => {
         if (!active) return;
@@ -52,9 +58,13 @@ export default function DashboardPage() {
         setLoaded(true);
       });
     return () => { active = false; };
-  }, [token]);
+  }, [token, preferredLanguage]);
 
-  const current = learningData?.continue_learning ?? stories[0];
+  const preferredContinuation = learningData?.continue_learning?.language === preferredLanguage
+    ? learningData.continue_learning
+    : undefined;
+  const learningCardData = learningData ? { ...learningData, continue_learning: preferredContinuation } : null;
+  const current = recommended ?? preferredContinuation ?? stories[0];
   const nav = useTranslations("Navigation");
   const quickTiles = t.raw("quickTiles") as { title: string; desc: string }[];
   const topics = t.raw("topics") as string[];
@@ -112,7 +122,7 @@ export default function DashboardPage() {
             ))}
           </div>
         )}
-        {(!loaded || learningData) && <LearningCard data={learningData} />}
+        {(!loaded || learningData) && <LearningCard data={learningCardData} />}
       </section>
 
       <section className="mb-8">

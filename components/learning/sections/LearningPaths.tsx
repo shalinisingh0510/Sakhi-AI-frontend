@@ -15,7 +15,8 @@ interface LearningPathsProps {
 export function LearningPaths({ topicSlug, limit = 3 }: LearningPathsProps) {
   const tr = useTranslations("LearnUI");
   const locale = useLocale();
-  const { token } = useAuthStore();
+  const { token, user } = useAuthStore();
+  const preferredLanguage = user?.language || locale || "en";
   const [paths, setPaths] = useState<LearningPath[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -23,7 +24,7 @@ export function LearningPaths({ topicSlug, limit = 3 }: LearningPathsProps) {
     if (!token) return;
     
     // Fetch learning paths
-    learningApi.getPaths(token, { topic_slug: topicSlug, language: locale === "hi" ? "hi" : undefined })
+    learningApi.getPaths(token, { topic_slug: topicSlug, language: preferredLanguage })
       .then((res) => {
         if (res.items) {
           setPaths(res.items.slice(0, limit));
@@ -31,7 +32,7 @@ export function LearningPaths({ topicSlug, limit = 3 }: LearningPathsProps) {
       })
       .catch(() => {})
       .finally(() => setLoading(false));
-  }, [token, topicSlug, limit, locale]);
+  }, [token, topicSlug, limit, preferredLanguage]);
 
   if (loading) {
     return (
