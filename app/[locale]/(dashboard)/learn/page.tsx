@@ -10,7 +10,7 @@ import { normalizeUser } from "@/lib/api-config";
 import { useAuthStore } from "@/lib/auth-store";
 import { useAuthModalStore } from "@/lib/auth-modal-store";
 import { useAnonymousModalStore } from "@/lib/anonymous-modal-store";
-import { Loader2, ChevronDown, Sparkles, Shield } from "lucide-react";
+import { Loader2, ChevronDown, Sparkles, Shield, AlertCircle, RefreshCw } from "lucide-react";
 
 import { LearnSidebar } from "@/components/learning/sidebar/LearnSidebar";
 import { LearnMobileDrawer } from "@/components/learning/sidebar/LearnMobileDrawer";
@@ -37,19 +37,31 @@ function LearnPageContent() {
   const router = useRouter();
   const pathname = usePathname();
   const locale = useLocale();
+  const prefix = locale === "en" ? "" : `/${locale}`;
+  const isHi = locale === "hi";
+  const isMr = locale === "mr";
   
   const [data, setData] = useState<LearningContent[]>([]);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [loadMoreError, setLoadMoreError] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const closeMobileNav = useCallback(() => setMobileNavOpen(false), []);
   const [sortBy, setSortBy] = useState<string>("recommended");
   
   const searchQuery = searchParams?.get("search") || "";
   const typeFilter = searchParams?.get("type") || "";
-  const feedLanguage = locale === "hi" || searchParams?.get("language") ? locale : undefined;
+  const feedLanguage = locale === "hi" || locale === "mr" || searchParams?.get("language") ? locale : undefined;
+
+  const networkErrorMessage = isMr
+    ? "सर्व्हरशी संपर्क साधता आला नाही. कृपया तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा."
+    : isHi
+      ? "सर्वर से संपर्क नहीं हो सका। कृपया अपना कनेक्शन जांचें और पुनः प्रयास करें।"
+      : "Unable to reach the server. Check your connection and try again.";
 
   const language = locale;
   const [ranked, setRanked] = useState<LearningContent[]>([]);
@@ -65,8 +77,14 @@ function LearnPageContent() {
   }, [token, sortBy, language, searchQuery, typeFilter]);
 
   const fetchContent = useCallback(async (pageNum: number, isLoadMore = false) => {
-    if (isLoadMore) setLoadingMore(true);
-    else setLoading(true);
+    if (isLoadMore) {
+      setLoadingMore(true);
+      setLoadMoreError(false);
+    } else {
+      setLoading(true);
+      setError(null);
+      setLoadMoreError(false);
+    }
 
     try {
       const res = await learningApi.getFeed(token || "", {
@@ -90,12 +108,19 @@ function LearnPageContent() {
       setHasMore(res.items.length === (res.page_size || 24));
       setPage(pageNum);
     } catch (err) {
-      console.error("Failed to fetch learning content", err);
+      console.warn("Failed to fetch learning content:", err instanceof Error ? err.message : String(err));
+      if (isLoadMore) {
+        setLoadMoreError(true);
+      } else {
+        setData([]);
+        setHasMore(false);
+        setError(networkErrorMessage);
+      }
     } finally {
       setLoading(false);
       setLoadingMore(false);
     }
-  }, [token, typeFilter, searchQuery, feedLanguage]);
+  }, [token, typeFilter, searchQuery, feedLanguage, networkErrorMessage]);
 
   // Refetch when filters or search changes
   useEffect(() => {
@@ -210,12 +235,19 @@ function LearnPageContent() {
               <button
                 type="button"
                 onClick={() => {
-                  authApi.createAnonymous().then((res) => {
-                    const normalized = normalizeUser(res.user, "");
-                    normalized.onboardingComplete = true;
-                    useAuthStore.getState().login(normalized, res.access_token, res.refresh_token);
-                    useAnonymousModalStore.getState().openModal("shield");
-                  });
+                  setAuthError(null);
+                  authApi
+                    .createAnonymous()
+                    .then((res) => {
+                      const normalized = normalizeUser(res.user, "");
+                      normalized.onboardingComplete = true;
+                      useAuthStore.getState().login(normalized, res.access_token, res.refresh_token);
+                      useAnonymousModalStore.getState().openModal("shield");
+                    })
+                    .catch((err) => {
+                      console.warn("Anonymous mode init failed:", err instanceof Error ? err.message : String(err));
+                      setAuthError(networkErrorMessage);
+                    });
                 }}
                 className="rounded-xl border border-emerald-600/30 bg-emerald-500/10 hover:bg-emerald-500/20 px-3 py-1.5 text-xs font-bold text-emerald-800 transition-all"
               >
@@ -229,6 +261,12 @@ function LearnPageContent() {
                 {tr("login")}
               </button>
             </div>
+          </div>
+        )}
+
+        {authError && (
+          <div role="alert" className="mt-2 rounded-2xl border border-rose/30 bg-rose/10 px-4 py-2.5 text-xs font-medium text-rose">
+            {authError}
           </div>
         )}
 
@@ -296,6 +334,29 @@ function LearnPageContent() {
               <div key={i} className="h-72 animate-pulse rounded-2xl bg-slate-100 border border-slate-200/60" />
             ))}
           </div>
+        ) : error ? (
+          <div
+            role="alert"
+            className="flex min-h-64 flex-col items-center justify-center rounded-3xl border border-rose/25 bg-rose/5 text-center px-6 py-8 my-6"
+          >
+            <AlertCircle className="h-8 w-8 text-rose mb-3" aria-hidden="true" />
+            <p className="text-base font-semibold text-ink">
+              {isMr
+                ? "शिक्षण सामग्री लोड करता आली नाही"
+                : isHi
+                  ? "शिक्षण सामग्री लोड नहीं हो सकी"
+                  : "Could not load learning content"}
+            </p>
+            <p className="mt-1.5 text-xs sm:text-sm text-ink/70 max-w-md">{error}</p>
+            <button
+              type="button"
+              onClick={() => void fetchContent(1, false)}
+              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-berry px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-berry/90"
+            >
+              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{isMr ? "पुन्हा प्रयत्न करा" : isHi ? "पुनः प्रयास करें" : "Try again"}</span>
+            </button>
+          </div>
         ) : sortedData.length === 0 ? (
           <div className="flex h-64 flex-col items-center justify-center rounded-3xl border border-dashed border-slate-200 bg-[#FCF8FA] text-center px-4 my-6">
             <p className="text-base font-semibold text-slate-700">
@@ -308,7 +369,7 @@ function LearnPageContent() {
             </p>
             {isSearchingOrFiltering && (
               <Link
-                href={`/${locale}/learn`}
+                href={`${prefix}/learn`}
                 className="mt-4 rounded-xl bg-[#3F1F36] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#522947]"
               >
                 {tr("clear")}
@@ -320,7 +381,7 @@ function LearnPageContent() {
             {/* 4-Column Card Grid matching Stitch Screenshot 5 */}
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {sortedData.map((item, index) => {
-                const href = `/${locale}/learn/${item.id}`;
+                const href = `${prefix}/learn/${item.id}`;
                 let card = null;
                 switch (item.content_type) {
                   case "VIDEO":
@@ -351,6 +412,12 @@ function LearnPageContent() {
                 return card;
               })}
             </div>
+
+            {loadMoreError && (
+              <p role="alert" className="mt-6 text-center text-xs font-medium text-rose">
+                {networkErrorMessage}
+              </p>
+            )}
 
             {hasMore && (
               <div className="mt-12 flex justify-center pb-8">
