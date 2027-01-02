@@ -74,7 +74,7 @@ const conception: Question[] = [
   { ...select("durationTrying", "How long have you been trying?", ["Just started", "Under 3 months", "3–6 months", "6–12 months", "Over a year"]), show: a => a.timing === "Already trying" },
   select("fertileDays", "Do you plan around estimated fertile days?", ["Yes", "No", "I’m unsure how to estimate them"]),
   period[2],
-  select("historyPermission", "Would you like to discuss previous pregnancies?", yesNo, "The next question mentions pregnancy loss and termination. You can skip it."),
+  select("historyPermission", "Would you like to discuss previous pregnancies?", yesNo, "The next question mentions pregnancy loss and termination. Choose No to skip it."),
   { ...select("history", "Is this your first time trying to conceive?", ["Yes", "No, I already have children", "No, I’ve experienced pregnancy loss or termination", "Prefer not to answer"]), show: a => a.historyPermission === "Yes" },
   ...period.slice(3),
   select("recentMethod", "Have you used contraception in the last six months?", ["No", "Still using it", "Pill", "IUD", "Condoms or another non-hormonal method", "Something else"]),

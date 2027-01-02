@@ -81,16 +81,17 @@ export function HealthOnboarding({ token, locale, onComplete }: Props) {
   const [biologicalSex, setBiologicalSex] = useState("");
   const [heightCm, setHeightCm] = useState("");
   const [weightKg, setWeightKg] = useState("");
-  const [activityLevel, setActivityLevel] = useState("SEDENTARY");
+  const [activityLevel, setActivityLevel] = useState("");
 
   // --- Diet ---
-  const [dietType, setDietType] = useState("OTHER");
+  const [dietType, setDietType] = useState("");
   const [allergyInput, setAllergyInput] = useState("");
   const [allergies, setAllergies] = useState<string[]>([]);
 
   // --- Conditions ---
   const [selectedConditions, setSelectedConditions] = useState<string[]>([]);
-  const [noneSelected, setNoneSelected] = useState(false);
+  const [conditionResponse, setConditionResponse] = useState<"none" | "private" | null>(null);
+  const hasConditionResponse = selectedConditions.length > 0 || conditionResponse !== null;
 
   // --- Privacy ---
   const [aiConsent, setAiConsent] = useState(false);
@@ -144,6 +145,7 @@ export function HealthOnboarding({ token, locale, onComplete }: Props) {
   }
 
   function handleNext() {
+    if (step === 3 && !hasConditionResponse) return;
     let errs: FormErrors = {};
     if (step === 1) errs = validateStep1();
     if (step === 2) errs = validateStep2();
@@ -172,15 +174,15 @@ export function HealthOnboarding({ token, locale, onComplete }: Props) {
   // ---------------------------------------------------------------------------
 
   function toggleCondition(code: string) {
-    setNoneSelected(false);
+    setConditionResponse(null);
     setSelectedConditions((prev) =>
       prev.includes(code) ? prev.filter((c) => c !== code) : [...prev, code]
     );
   }
 
-  function selectNone() {
+  function selectConditionResponse(response: "none" | "private") {
     setSelectedConditions([]);
-    setNoneSelected(true);
+    setConditionResponse(current => current === response ? null : response);
   }
 
   // ---------------------------------------------------------------------------
@@ -189,6 +191,7 @@ export function HealthOnboarding({ token, locale, onComplete }: Props) {
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
+    if (step !== 4 || isSubmitting || !hasConditionResponse) return;
     setErrors({});
     setIsSubmitting(true);
 
@@ -358,6 +361,7 @@ export function HealthOnboarding({ token, locale, onComplete }: Props) {
               value={activityLevel}
               onChange={(e) => setActivityLevel(e.target.value)}
               options={ACTIVITY_LEVELS}
+              placeholder={t("errors.activityRequired")}
               error={errors.activity_level}
             />
 
@@ -382,6 +386,7 @@ export function HealthOnboarding({ token, locale, onComplete }: Props) {
               value={dietType}
               onChange={(e) => setDietType(e.target.value)}
               options={DIET_TYPES}
+              placeholder={t("errors.dietRequired")}
               error={errors.diet_type}
             />
 
@@ -463,12 +468,21 @@ export function HealthOnboarding({ token, locale, onComplete }: Props) {
                 <input
                   type="checkbox"
                   className="h-4 w-4 rounded border-peach/70 accent-berry"
-                  checked={noneSelected}
-                  onChange={selectNone}
+                  checked={conditionResponse === "none"}
+                  onChange={() => selectConditionResponse("none")}
                 />
                 <span className="text-sm text-ink group-hover:text-berry transition-colors">
                   {t("conditions.none")}
                 </span>
+              </label>
+              <label className="flex items-center gap-3 cursor-pointer">
+                <input
+                  type="checkbox"
+                  className="h-4 w-4 rounded border-peach/70 accent-berry"
+                  checked={conditionResponse === "private"}
+                  onChange={() => selectConditionResponse("private")}
+                />
+                <span className="text-sm text-ink">{t("conditions.preferNotToSay")}</span>
               </label>
             </div>
 
@@ -476,7 +490,7 @@ export function HealthOnboarding({ token, locale, onComplete }: Props) {
               <Button type="button" variant="secondary" onClick={() => setStep(2)} className="flex-1">
                 {t("onboarding.back")}
               </Button>
-              <Button type="button" onClick={handleNext} className="flex-1">
+              <Button type="button" onClick={handleNext} disabled={!hasConditionResponse} className="flex-1">
                 {t("onboarding.next")}
               </Button>
             </div>

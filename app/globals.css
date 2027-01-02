@@ -697,7 +697,9 @@ footer.signature-footer a:hover { color: #F1C98E; }
 .track-options button[aria-pressed=true],.track-tiles button[aria-pressed=true] { background:#963052; color:white; }
 .track-screen input { width:100%; min-width:0; border-radius:16px; padding:18px; background:#f6f1ed; font-size:18px; }
 .track-actions { display:flex; align-items:center; justify-content:space-between; gap:20px; }
-.track-actions button:first-child { color:#76283e; padding:12px; }
+.track-actions button[type="button"] { color:#76283e; padding:12px; }
+.track-actions button:only-child { margin-inline:auto; }
+.track-setup button:disabled { opacity:.5; cursor:not-allowed; }
 .track-actions .signature-onboarding-next { border-radius:40px; max-width:240px; }
 @media(max-width:480px) {
   .track-art { height:108px; }

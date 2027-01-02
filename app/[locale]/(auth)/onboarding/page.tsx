@@ -60,20 +60,20 @@ function OnboardingContent() {
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
-  const [goal, setGoal] = useState<Track>("cycle");
+  const [goal, setGoal] = useState<Track | null>(null);
   const [referral, setReferral] = useState("");
   const [drafts, setDrafts] = useState<Partial<Record<Track, Answers>>>({});
   const [report, setReport] = useState("");
   const [analyze, setAnalyze] = useState(false);
   const [consent, setConsent] = useState(false);
   const [birthDate, setBirthDate] = useState("");
-  const answers = drafts[goal] ?? {};
-  const questions = questionsFor(goal, answers, (ageOn(birthDate) ?? 0) >= 18);
+  const answers = goal ? drafts[goal] ?? {} : {};
+  const questions = goal ? questionsFor(goal, answers, (ageOn(birthDate) ?? 0) >= 18) : [];
   const flow = [1, 2, ...questions.map((_, index) => index + 20), 11];
   const activeIndex = flow.indexOf(step);
   const question = questions[step - 20];
-  const plan = tracks[goal];
-  const planHref = prefix + plan.destination;
+  const plan = goal ? tracks[goal] : null;
+  const planHref = prefix + (plan?.destination ?? "/dashboard");
   const selectedAnswers: Answers = Object.fromEntries(questions.map(q => {
     const value = answers[q.id];
     return [q.id, q.choices && value ? value.split(" · ").filter(item => q.choices?.includes(item)).join(" · ") : value];
@@ -81,8 +81,9 @@ function OnboardingContent() {
   const estimatedDue = goal === "pregnancy" ? timelineDate(selectedAnswers) : "";
   const reportFields = ["regularity", "symptoms", "today", "sleepGoals", "sleepHours", "activity", "duration", "length", "flow", "dietType", "pregnancyTopics", "pregnancyToday"];
   const reportAnswers = Object.fromEntries(Object.entries(selectedAnswers).filter(([key]) => reportFields.includes(key)));
-  const startingAssessment = evaluateAnswers(goal, { ...selectedAnswers, due: estimatedDue }, Object.keys(selectedAnswers).length);
+  const startingAssessment = goal ? evaluateAnswers(goal, { ...selectedAnswers, due: estimatedDue }, Object.keys(selectedAnswers).length) : null;
   function changeAnswer(value: string) {
+    if (!goal || !question) return;
     setAnalyze(false);
     setDrafts(current => {
       const next = { ...current[goal], [question.id]: value };
@@ -113,7 +114,7 @@ function OnboardingContent() {
   const computedAgeGroup: AgeGroup = calculatedAge !== null && calculatedAge < 18 ? "14-18" : "18+";
 
   async function save(anonymous: boolean) {
-    if (loading || !eligible) return;
+    if (loading || !eligible || !plan || questions.some(q => q.choices && !selectedAnswers[q.id])) return;
     if (!consent) {
       setErrorMsg("Please confirm that you want to save your setup.");
       return;
@@ -225,7 +226,7 @@ function OnboardingContent() {
           </div>
 
           <Link
-            href={`${prefix}/login?redirect=${encodeURIComponent(redirectTarget || prefix + plan.destination)}`}
+            href={`${prefix}/login?redirect=${encodeURIComponent(redirectTarget || planHref)}`}
             className="text-xs font-semibold text-ink/65 hover:text-berry underline underline-offset-2 transition-colors"
           >
             Already have an account? Log In
@@ -278,7 +279,8 @@ function OnboardingContent() {
               </label>
               <button
                 type="button"
-                onClick={() => setStep(2)}
+                disabled={!goal}
+                onClick={() => { if (goal) setStep(2); }}
                 className="w-full rounded-2xl bg-berry py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-berry/90 transition-all flex items-center justify-center gap-2"
               >
                 <span>Continue</span>
@@ -321,12 +323,12 @@ function OnboardingContent() {
             </div>
           )}
 
-          {question && (
+          {goal && question && (
             <QuestionScreen key={question.id} track={goal} question={question} answers={answers}
               onChange={changeAnswer} next={() => setStep(flow[activeIndex + 1])} />
           )}
 
-          {step === 99 && (
+          {step === 99 && plan && (
             <section className="space-y-5">
               <h1>Your onboarding report</h1>
               <p className="whitespace-pre-line leading-relaxed">{report}</p>
@@ -334,7 +336,7 @@ function OnboardingContent() {
               <Link className="block text-center text-berry" href={prefix + "/health/journal"}>Open health journal</Link>
             </section>
           )}
-          {step === 11 && (
+          {step === 11 && plan && startingAssessment && (
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-2 text-center">
                 <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
@@ -553,7 +555,7 @@ function OnboardingContent() {
               {/* Already have an account */}
               <div className="text-center pt-2">
                 <Link
-                  href={`${prefix}/login?redirect=${encodeURIComponent(redirectTarget || prefix + plan.destination)}`}
+                  href={`${prefix}/login?redirect=${encodeURIComponent(redirectTarget || planHref)}`}
                   className="text-xs text-ink/60 hover:text-berry underline underline-offset-2"
                 >
                   Already have an account? Log in directly

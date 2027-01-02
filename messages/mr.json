@@ -221,6 +221,7 @@
       "add": "Add"
     },
     "conditions": {
+      "preferNotToSay": "उत्तर द्यायचे नाही",
       "title": "Anything you'd like Sakhi to know?",
       "hint": "This is completely optional. You can change this at any time.",
       "disclaimer": "These are self-reported and are not used to diagnose you.",
