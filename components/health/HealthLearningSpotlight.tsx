@@ -22,8 +22,9 @@ const topics: Record<string, RegExp> = {
 };
 
 export function HealthLearningSpotlight({ goal, cycleDay, pregnancyWeek, recentLogKinds }: { goal?: string; cycleDay?: number; pregnancyWeek?: number; recentLogKinds?: string }) {
-  const token = useAuthStore(s => s.token);
+  const { token, user } = useAuthStore();
   const locale = useLocale();
+  const preferredLanguage = user?.language || locale || "en";
   const [content, setContent] = useState<LearningContent | null>(null);
 
   useEffect(() => {
@@ -31,17 +32,25 @@ export function HealthLearningSpotlight({ goal, cycleDay, pregnancyWeek, recentL
     setContent(null);
     if (!token) return;
     // Match in memory so neither journal categories nor pregnancy weeks appear in URLs.
-    learningApi.getFeed(token, { language: locale, limit: 24 }).then(({ items }) => {
-      if (!active || !items.length) return;
+    const load = async () => {
+      try {
+        const recommendations = await learningApi.getRecommendations(token, 24, true, preferredLanguage);
+        let items = recommendations.items.map(item => item.content);
+        if (!items.length) items = (await learningApi.getFeed(token, { language: preferredLanguage, limit: 24 })).items;
+        if (!active || !items.length) return;
       const signals = [goal, ...(recentLogKinds || "").split(",")];
       const matches = items.filter(item => signals.some(key =>
         key && topics[key]?.test([item.title, item.category, ...(item.tags ?? [])].join(" "))));
       const pool = matches.length ? matches : items;
       const day = Date.parse(localDate()) / 86400000;
-      setContent(pool[day % pool.length]);
-    }).catch(() => { if (active) setContent(null); });
+        setContent(pool[day % pool.length]);
+      } catch {
+        if (active) setContent(null);
+      }
+    };
+    void load();
     return () => { active = false; };
-  }, [goal, locale, token, cycleDay, pregnancyWeek, recentLogKinds]);
+  }, [goal, locale, preferredLanguage, token, cycleDay, pregnancyWeek, recentLogKinds]);
 
   if (!content) return null;
   return (
