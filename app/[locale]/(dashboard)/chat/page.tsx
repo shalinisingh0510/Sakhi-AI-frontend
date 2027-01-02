@@ -4,7 +4,7 @@ import { FormEvent, useEffect, useState, useRef, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { useAuthStore } from "@/lib/auth-store";
+import { useAuthStore, type SupportedLanguage } from "@/lib/auth-store";
 import { useAuthModalStore } from "@/lib/auth-modal-store";
 import { useAnonymousModalStore } from "@/lib/anonymous-modal-store";
 import { useAnonymousTimerStore } from "@/lib/anonymous-timer-store";
@@ -39,11 +39,12 @@ function ChatInner() {
   const locale = useLocale();
   
   const { user, token, login } = useAuthStore();
+  const preferredLocale = user?.language || locale || "en";
   const openAnonymousModal = useAnonymousModalStore((s) => s.openModal);
   const { isExpired, isPaid, openPaywall } = useAnonymousTimerStore();
   const { messages, isTyping, sessionId, setMessages, setTyping, clearChat, setSessionId } = useChatStore();
-  // We keep useVoice for TTS, but use useAudioRecorder for STT
-  const { speak } = useVoice();
+  // Use the account language selected during onboarding for synthesized speech.
+  const { speak } = useVoice((preferredLocale in LOCALE_TO_LANG ? preferredLocale : "en") as SupportedLanguage);
   
   const sending = useRef(false);
   const selection = useRef(0);
@@ -55,7 +56,7 @@ function ChatInner() {
 
 
   // Determine active language from locale or user profile
-  const activeLanguage = LOCALE_TO_LANG[locale] || (user?.language ? user.language.toLowerCase() : "english");
+  const activeLanguage = LOCALE_TO_LANG[preferredLocale] || "english";
 
   // Pre-populate input if URL contains ?prompt=
   useEffect(() => {
@@ -69,7 +70,7 @@ function ChatInner() {
     let activeToken = token;
     if (!activeToken) {
       try {
-        const anonRes = await authApi.createAnonymous();
+        const anonRes = await authApi.createAnonymous(activeLanguage);
         activeToken = anonRes.access_token;
         const normalized = normalizeUser(anonRes.user, "");
         normalized.onboardingComplete = true;
@@ -80,7 +81,7 @@ function ChatInner() {
       }
     }
     try {
-      const langCode = locale || (user?.language ? LOCALE_TO_LANG[user.language.toLowerCase()] || "en" : "en");
+      const langCode = preferredLocale;
       
       const res = await chatApi.transcribeVoice(audioBlob, activeToken, langCode);
       if (res.text) {
@@ -181,7 +182,7 @@ function ChatInner() {
     // Auto-create Sakhi AI Anonymous session if not signed in
     if (!activeToken) {
       try {
-        const anonRes = await authApi.createAnonymous();
+        const anonRes = await authApi.createAnonymous(activeLanguage);
         activeToken = anonRes.access_token;
         const normalized = normalizeUser(anonRes.user, "");
         normalized.onboardingComplete = true;
@@ -353,7 +354,7 @@ function ChatInner() {
                   <button
                     type="button"
                     onClick={() => {
-                      authApi.createAnonymous().then((res) => {
+                      authApi.createAnonymous(activeLanguage).then((res) => {
                         const normalized = normalizeUser(res.user, "");
                         normalized.onboardingComplete = true;
                         login(normalized, res.access_token, res.refresh_token);
